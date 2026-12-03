@@ -1,0 +1,713 @@
+<h2 id="vector-spaces-1"><span class="secnum">2.1</span> Vector Spaces</h2>
+<div id="definition-2-1" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 2.1
+</div>
+<p>A <strong>vector space</strong> (or linear space) consists of the following:</p>
+<ol type="i">
+<li><p>a field <span class="math inline">F</span> of scalars;</p></li>
+<li><p>a set <span class="math inline">V</span> of objects called vectors;</p></li>
+<li><p>a rule (or operation) called vector addition, which associates with each pair of vectors <span class="math inline">\alpha, \beta</span> in <span class="math inline">V</span> a vector <span class="math inline">\alpha + \beta</span> in <span class="math inline">V</span>, called the sum of <span class="math inline">\alpha</span> and <span class="math inline">\beta</span>, in such a way that</p>
+<ol type="a">
+<li><p>addition is commutative, <span class="math inline">\alpha + \beta = \beta + \alpha</span> ;</p></li>
+<li><p>addition is associative, <span class="math inline">\alpha + (\beta + \gamma) = (\alpha + \beta) + \gamma</span> ;</p></li>
+<li><p>there is a unique vector <span class="math inline">0</span> in <span class="math inline">V</span>, called the zero vector, such that <span class="math inline">\alpha + 0 = \alpha</span> for all <span class="math inline">\alpha</span> in <span class="math inline">V</span>;</p></li>
+<li><p>for each vector <span class="math inline">\alpha</span> in <span class="math inline">V</span> there is a unique vector <span class="math inline">- \alpha</span> in <span class="math inline">V</span> such that <span class="math inline">\alpha + (-\alpha) = 0</span> ;</p></li>
+</ol></li>
+<li><p>a rule (or operation), called vector multiplication, which associates with each scalar <span class="math inline">c</span> in <span class="math inline">F</span> and vector <span class="math inline">\alpha</span> in <span class="math inline">V</span> a vector <span class="math inline">c \alpha</span> in <span class="math inline">V</span>, called the product of <span class="math inline">c</span> and <span class="math inline">\alpha</span>, in such a way that</p>
+<ol type="a">
+<li><p><span class="math inline">1\alpha = \alpha</span> for every <span class="math inline">\alpha</span> in <span class="math inline">V</span> ;</p></li>
+<li><p><span class="math inline">(c_1c_2)\alpha = c_1(c_2\alpha)</span> ;</p></li>
+<li><p><span class="math inline">c(\alpha + \beta) = c\alpha + c\beta</span> ;</p></li>
+<li><p><span class="math inline">(c_1 + c_2)\alpha = c_1\alpha + c_2\alpha</span>.</p></li>
+</ol></li>
+</ol>
+</div>
+<p>A vector space is a composite object consisting of a field, a set of vectors, and two operations with certain special properties. The same set of vectors may be part of a number of distinct vector spaces. We may simply refer to the vector space as <span class="math inline">V</span>, or when it is desirable ot specify the field, we shall say <span class="math inline">V</span> is a <strong>vector space over the field <span class="math inline">F</span></strong> .</p>
+<div id="example-2-2" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 2.2
+</div>
+<p><strong>The <span class="math inline">n</span>-tuple space, <span class="math inline">F^n</span></strong>. Let <span class="math inline">F</span> be any field, and let <span class="math inline">V</span> be the set of all <span class="math inline">n</span>-tuples <span class="math inline">\alpha = (x_1, x_2, \ldots, x_n)</span> of scalars <span class="math inline">x_i</span> in <span class="math inline">F</span>. If <span class="math inline">\beta = (y_1, y_2, \ldots, y_n)</span> with <span class="math inline">y_i</span> in <span class="math inline">F</span>, the sum of <span class="math inline">\alpha</span> and <span class="math inline">\beta</span> is defined by <span class="math display">\alpha + \beta = (x_1 + y_1, x_2 + y_2, \ldots, x_n + y_n).</span> The product of a scalar <span class="math inline">c</span> and a vector <span class="math inline">\alpha</span> is defined by <span class="math display">c\alpha = (cx_1,cx_2,\ldots, cx_n).</span></p>
+</div>
+<div id="definition-2-3" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 2.3
+</div>
+<p>A vector <span class="math inline">\beta \in V</span> is said to be a <strong>linear combination</strong> of the vectors <span class="math inline">\alpha_1, \ldots, \alpha_n \in V</span> provided there exists scalars <span class="math inline">c_1, \ldots , c_n \in F</span> such that <span class="math display">\begin{aligned}
+        \beta &amp; = c_1 \alpha_1 + \cdots + c_n \alpha_n \\
+              &amp; = \sum_{i=1}^n c_i \alpha_i.
+    
+\end{aligned}</span></p>
+</div>
+<h2 class="unnumbered" id="exercises">Exercises</h2>
+<div id="exercise-2-4" class="callout callout--example" role="note">
+<div class="callout__label">
+Exercise 2.4
+</div>
+<p>If <span class="math inline">F</span> is a field, verify that <span class="math inline">F^n</span> is a vector space over the field <span class="math inline">F</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Solution
+</div>
+<p>Let <span class="math inline">F</span> be a field. Then <span class="math inline">F^n</span> is the set of all ordered <span class="math inline">n</span>-tuples from <span class="math inline">F</span> : <span class="math display">F^n = \{ (a_1, a_2, \ldots, a_n) \mid a_i \in F \text{ for } i = 1, 2, \ldots, n\}.</span> We define two operations,</p>
+<ul>
+<li><p>Vector addition: <span class="math display">(a_1, \ldots, a_n) + (b_1, \ldots, b_n) = (a_1 + b_1, \ldots,
+                  a_n + b_n).</span></p></li>
+<li><p>Scalar multiplication for <span class="math inline">c \in F</span>. <span class="math display">c \cdot (a_1, \ldots, a_n) = (ca_1, \ldots, ca_n).</span></p></li>
+</ul>
+<p>We now verify that <span class="math inline">F^n</span> satisfies all the axioms of a vector space over <span class="math inline">F</span>.</p>
+<ol type="i">
+<li><p>Closure under addition.</p>
+<p>If <span class="math inline">u = (u_1,\ldots,u_n)</span> and <span class="math inline">v = (v_1, \ldots v_n)</span> are in <span class="math inline">F^n</span>, then <span class="math display">u + v = (u_1+v_1, \ldots, u_n + v_n).</span> Since <span class="math inline">F</span> is closed under addition, each <span class="math inline">u_i + v_i \in F</span>, so <span class="math inline">u+v \in F^n</span>.</p></li>
+<li><p>Associativity of addition.</p>
+<p>For <span class="math inline">u,v,w \in F^n</span> : <span class="math display">(u+v) + w = u + (v + w).</span> This follows from the associativity of addition in <span class="math inline">F</span>.</p></li>
+<li><p>Commutativity of addition.</p>
+<p>For <span class="math inline">u,v \in F^n</span>, <span class="math display">u + v = v + u.</span> This follows from the commutativity of addition in <span class="math inline">F</span>.</p></li>
+<li><p>Existence of an additive identity.</p>
+<p>The zero vector is <span class="math display">0 = (0,0,\ldots,0).</span> For any <span class="math inline">u \in F^n</span>, <span class="math display">u + 0 =  (u_1+0, u_2+0, \ldots, u_n+0) = (u_1,u_2,\ldots,u_n) =  u.</span></p></li>
+<li><p>Existence of additive inverses.</p>
+<p>For any <span class="math inline">u = (u_1, u_2, \ldots, u_n) \in F^n</span>, define <span class="math display">-u = (-u_1,-u_2, \ldots, -u_n).</span> Then, <span class="math display">u + (-u) = (u_1 + (-u_1), u_2 + (-u_2), \ldots, u_n + (-u_n)) =
+                  (0,0,\ldots,0) = 0.</span></p></li>
+<li><p>Closure under scalar multiplication.</p>
+<p>For <span class="math inline">c \in F</span> and <span class="math inline">u \in F^n</span>, <span class="math display">c \cdot u = (cu_1, cu_2, \ldots, cu_n).</span> Since <span class="math inline">F</span> is closed under multiplication, each <span class="math inline">c \cdot u_i \in F</span>, so <span class="math inline">c \cdot u \in F^n</span>.</p></li>
+<li><p>Distributivity of scalar multiplication over vector addition.</p>
+<p>For <span class="math inline">c \in F</span> and <span class="math inline">u,v \in F^n</span>, <span class="math display">\begin{aligned}
+                  c \cdot (u+v) &amp; = c \cdot (u_1+v_1, u_2+v_2, \ldots, u_n + v_n)          \\
+                                &amp; = (c(u_1+v_1), c(u_2+v_2), \ldots, c(u_n + v_n))         \\
+                                &amp; = (cu_1 + cv_1, cu_2 + cv_2, \ldots, cu_n + cv_n)
+                  = c \cdot u + c \cdot v.
+              
+\end{aligned}</span></p></li>
+<li><p>Distributivity of scalar multiplication over field addition.</p>
+<p>For <span class="math inline">c,d \in F</span> and <span class="math inline">u \in F^n</span>, <span class="math display">(c+d) \cdot u = ((c+d)u_1,(c+d)u_2, \ldots, (c+d)u_n)</span> <span class="math display">=(cu_1 + du_1, cu_2 + du_2, \ldots, cu_n + du_n) =
+                  c \cdot u + c \cdot d.</span></p></li>
+<li><p>Associativity of scalar multiplication.</p>
+<p>For <span class="math inline">c,d \in F</span> and <span class="math inline">u \in F^n</span>, <span class="math display">c \cdot (d \cdot u) = c \cdot (du_1, du_2, \ldots,
+                  du_n)</span> <span class="math display">= (c(du_1),c(du_2), \ldots, c(du_n)) = ((cd)u_1,
+                  (cd)u_2, \ldots, (cd)u_n)</span> <span class="math display">= (cd) \cdot u.</span></p></li>
+<li><p>Identity element for scalar multiplication.</p>
+<p>For <span class="math inline">u \in F^n</span>, <span class="math display">1 \cdot u = (1u_1,1u_2, \ldots, 1u_n) = (u_1,u_2,\ldots,u_n) = u</span> where <span class="math inline">1</span> is the multiplicative identity in <span class="math inline">F</span>.</p></li>
+</ol>
+<p>Since all the vector space axioms are satisfied, <span class="math inline">F^n</span> is a vector space over the field <span class="math inline">F</span>.</p>
+</div>
+<div id="exercise-2-5" class="callout callout--example" role="note">
+<div class="callout__label">
+Exercise 2.5
+</div>
+<p>If <span class="math inline">V</span> is a vector space over the field <span class="math inline">F</span>, verify that <span class="math display">(\alpha_1 + \alpha_2) + (\alpha_3 + \alpha_4) = [\alpha_2 + (\alpha_3 + \alpha_1) ] + \alpha_4</span> for vectors <span class="math inline">\alpha_1, \alpha_2, \alpha_3</span> and <span class="math inline">\alpha_4</span> in <span class="math inline">V</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Solution
+</div>
+<p>In a vector space <span class="math inline">V</span> over a field <span class="math inline">F</span>, vector addition satisfies:</p>
+<ul>
+<li><p>Commutativity: <span class="math inline">\alpha + \beta = \beta + \alpha</span>.</p></li>
+<li><p>Associativity: <span class="math inline">(\alpha + \beta) + \gamma = \alpha + (\beta + \gamma).</span></p></li>
+</ul>
+<p>These properties allow us to rearrange and regroup vectors in sums. We want to verify that <span class="math display">(\alpha_1 + \alpha_2) + (\alpha_3 + \alpha_4) = [\alpha_2 + (\alpha_3 + \alpha_1) ] + \alpha_4.</span> Let us start with the right hand side: <span class="math display">[\alpha_2 + (\alpha_3 + \alpha_1)] + \alpha_4.</span></p>
+<ol type="i">
+<li><p>Apply commutativity inside the brackets.</p>
+<p>Since <span class="math inline">\alpha_3 + \alpha_1 = \alpha_1 + \alpha_3</span>, we have <span class="math display">\alpha_2 + (\alpha_3 + \alpha_1) = \alpha_2 + (\alpha_1 + \alpha_3).</span></p></li>
+<li><p>Apply associativity.</p>
+<p><span class="math display">\alpha_2 + (\alpha_1 + \alpha_3) = (\alpha_2 + \alpha_1) + \alpha_3.</span> So the expression becomes, <span class="math display">[(\alpha_2 + \alpha_1) + \alpha_3] + \alpha_4.</span></p></li>
+<li><p>Apply associativity again, <span class="math display">[(\alpha_2 + \alpha_1) + \alpha_3]+ \alpha_4 = (\alpha_2 + \alpha_1) + (\alpha_3 + \alpha_4).</span></p></li>
+<li><p>Apply commutativity, <span class="math display">(\alpha_2 + \alpha_1) + (\alpha_3 + \alpha_4) =
+                  (\alpha_1 + \alpha_2) + (\alpha_3 + \alpha_4).</span></p></li>
+</ol>
+<p>We have shown that <span class="math display">[\alpha_2 + (\alpha_3 + \alpha_1)] + \alpha_4 = (\alpha_1 + \alpha_2) +
+        (\alpha_3 + \alpha_4)</span> as desired.</p>
+</div>
+<div id="exercise-2-6" class="callout callout--example" role="note">
+<div class="callout__label">
+Exercise 2.6
+</div>
+<p>If <span class="math inline">\mathbb{C}</span> is the field of complex numbers, which vectors in <span class="math inline">\mathbb{C}^3</span> are linear combinations of <span class="math inline">(1,0,-1), (0,1,1)</span> and <span class="math inline">(1,1,1)</span>?</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Solution
+</div>
+<p>Let the vectors be, <span class="math display">v_1 = (1,0,-1),</span> <span class="math display">v_2 = (0,1,1),</span> <span class="math display">v_3 = (1,1,1).</span> We want to determine which vectors in <span class="math inline">\mathbb{C}^3</span> can be written as linear combinations of these three vectors. To span, the vectors must be linearly independent. Form the matrix with these vectors as rows: <span class="math display">A = \begin{bmatrix} 1 &amp; 0 &amp; -1 \\ 0 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 1 \end{bmatrix}.</span> Compute the determinant: <span class="math display">\det(A) = 1 \cdot \det \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix} -
+        0 \cdot \det \begin{bmatrix} 0&amp;1 \\ 1 &amp; 1 \end{bmatrix} + (-1) \cdot \det
+        \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}</span> <span class="math display">= 1 \cdot (1 \cdot 1 - 1 \cdot 1) - 0 + (-1) \cdot (0 \cdot 1 - 1 \cdot 1) =
+        0 + (-1)(-1) = 1.</span> Since <span class="math inline">\det(A) \neq 0</span>, the vectors are linearly independent. Three linearly independent form a basis for the space. Therefore, any vector in <span class="math inline">\mathbb{C}^3</span> can be expressed as linear combinations of <span class="math inline">v_1,v_2</span> and <span class="math inline">v_3</span>.</p>
+</div>
+<div id="exercise-2-7" class="callout callout--example" role="note">
+<div class="callout__label">
+Exercise 2.7
+</div>
+<p>Let <span class="math inline">V</span> be the set of all pairs <span class="math inline">(x,y)</span> of real numbers, and let <span class="math inline">F</span> be the field of real numbers. Define <span class="math display">(x,y) + (x_1,y_1) = (x + x_1, y + y_1)</span> <span class="math display">c(x,y) = (cx,y).</span> Is <span class="math inline">V</span>, with these operations, a vector space over the field of real numbers?</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Solution
+</div>
+<p>The set <span class="math inline">V</span> consists of all pairs <span class="math inline">(x,y)</span> of real numbers. The operations are defined as: <span class="math display">(x,y) + (x_1,y_1) = (x+x_1,y+y_1)</span> <span class="math display">c(x,y) = (cx,y).</span> We verify whether <span class="math inline">V</span> satisfies the axioms of a vector space over <span class="math inline">\mathbb{R}</span>.</p>
+<p><strong>Addition Axioms:</strong></p>
+<ol type="i">
+<li><p>Closure under addition:</p>
+<p>If <span class="math inline">(x,y),(x_1,y_1) \in V</span>, then <span class="math inline">(x+x_1,y+y_1) \in V</span>.</p></li>
+<li><p>Associativity of addition: <span class="math display">\begin{aligned}
+                  [(x,y) + (x_1 , y_1)] + (x_2, y_2) &amp; = (x+x_1+x_2,y+y_1+y_2)          \\
+                                                     &amp; = (x,y) + [(x_1,y_1) + (x_2,y_2)].
+              
+\end{aligned}</span></p></li>
+<li><p>Commutativity of addition: <span class="math display">(x,y)+(x_1,y_1) = (x+x_1,y+y_1) = (x_1 + x, y_1 + x) =
+                  (x_1,y_1) + (x,y).</span></p></li>
+<li><p>Additive identity:</p>
+<p>The zero vector is <span class="math inline">(0,0)</span>, since <span class="math display">(x,y) + (0,0) = (x+0,y+0) = (x,y).</span></p></li>
+<li><p>Additive inverses:</p>
+<p>For any <span class="math inline">(x,y) \in V</span>, the inverse is <span class="math inline">(-x,-y)</span> since <span class="math display">(x,y) + (-x,-y) = (x+(-x),y+(-x)) = (0,0).</span></p></li>
+</ol>
+<p><strong>Scalar Multiplication Axioms:</strong></p>
+<ol type="i">
+<li><p>Closure under scalar multiplication:</p>
+<p>For <span class="math inline">c \in \mathbb{R}</span> and <span class="math inline">(x,y) \in V</span>, <span class="math display">c(x,y) = (cx,y) \in V.</span></p></li>
+<li><p>Identity element: <span class="math display">1 \cdot (x,y) = (1x,y) = (x,y).</span></p></li>
+<li><p>Distributivity of scalar multiplication over vector addition: <span class="math display">c[(x,y) + (x_1,y_1)] = c(x+x_1,y+y_1) = (c(x+x_1), y+y_1) =
+                  (cx + cx_1, y+y_1).</span> <span class="math display">c(x,y) + c(x_1,y_1) = (cx,y) + (cx_1,y_1) =
+                  (cx+cx_1 , y + y_1).</span></p></li>
+<li><p>Distributivity of scalar multiplication over field addition:</p>
+<p>Let <span class="math inline">c,d \in \mathbb{R}</span>. Then: <span class="math display">(c+d)(x,y) = ((c+d)x,y) = (cx + dx,y).</span> <span class="math display">c(x,y) + d(x,y) = (cx,y) + (dx,y) = (cx + dx, y+y) =
+                  (cx+dx,2y).</span> These are equal only if <span class="math inline">y = 0</span>.</p></li>
+</ol>
+<p>The axiom of distributivity of scalar multiplication over field addition fails for any <span class="math inline">y \neq 0</span>. Therefore, <span class="math inline">V</span> is not a vector space over <span class="math inline">\mathbb{R}</span>.</p>
+</div>
+<div id="exercise-2-8" class="callout callout--example" role="note">
+<div class="callout__label">
+Exercise 2.8
+</div>
+<p>On <span class="math inline">\mathbb{R}^n</span>, define two operations <span class="math display">\alpha \oplus \beta = \alpha - \beta</span> <span class="math display">c \cdot \alpha = -c\alpha.</span> The operations on the right are the usual ones. Which of the axioms for a vector space are satisfied by <span class="math inline">(\mathbb{R}^n,\oplus,\cdot)</span>?</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Solution
+</div>
+<p>Let <span class="math inline">V = \mathbb{R}^n</span> and define two operations: <span class="math display">\alpha \oplus \beta = \alpha - \beta</span> <span class="math display">c \cdot \alpha = -c\alpha.</span> We now check which axioms of a vector space are satisfied by <span class="math inline">(V,\oplus,\cdot)</span>.</p>
+<p><strong>Axiom 1:</strong> Closure under addition.</p>
+<p>For any <span class="math inline">\alpha, \beta \in V</span>, <span class="math display">\alpha \oplus \beta = \alpha - \beta \in V,</span> which is satisfied.</p>
+<p><strong>Axiom 2:</strong> Associativity of addition.</p>
+<p><span class="math display">(\alpha \oplus \beta) \oplus \gamma = (\alpha - \beta) - \gamma =
+        \alpha - \beta - \gamma.</span> <span class="math display">\alpha \oplus (\beta \oplus \gamma) = \alpha - (\beta - \gamma) = \alpha - \beta + \gamma.</span> These are not equal in general and therefore is not satisfied.</p>
+<p><strong>Axiom 3:</strong> Commutavivity of addition. <span class="math display">\alpha \oplus \beta = \alpha - \beta.</span> <span class="math display">\beta \oplus \alpha = \beta - \alpha.</span> These are not equal in general and therefore is not satisfied.</p>
+<p><strong>Axiom 4:</strong> Existence of an additive identity.</p>
+<p>Suppose there exists <span class="math inline">0 \in V</span> such that <span class="math display">\alpha \oplus 0 = \alpha \text{ and } 0 \oplus \alpha = \alpha.</span> Then, <span class="math display">\alpha - 0 = \alpha \implies 0 = 0</span> but, <span class="math display">0 \oplus \alpha = 0 - \alpha = -\alpha \neq \alpha.</span> Therefore, it is not satisfied.</p>
+<p><strong>Axiom 5:</strong> Existence of additive inverses.</p>
+<p>If an additive identity <span class="math inline">0</span> existed, then for each <span class="math inline">\alpha</span>, there should exist <span class="math inline">-\alpha</span> such that <span class="math display">\alpha \oplus (-\alpha) = 0.</span> But since no additive identity exists, this axiom fails.</p>
+<p><strong>Axiom 6:</strong> Closure under scalar multiplication.</p>
+<p>For any <span class="math inline">c \in \mathbb{R}, \alpha \in V</span>, <span class="math display">c \cdot \alpha = -c\alpha \in V</span> which is satisfied.</p>
+<p><strong>Axiom 7:</strong> Distributivity of scalar multiplication over vector addition. <span class="math display">c \cdot (\alpha \oplus \beta) = c \cdot (\alpha - \beta) = -c(\alpha - \beta)
+        = -c\alpha + c\beta.</span> <span class="math display">c \cdot \alpha \oplus c \cdot \beta = (-c\alpha) \oplus (-c\beta) =
+        -c\alpha + c\beta.</span> Therefore it is satisfied.</p>
+<p><strong>Axiom 8:</strong> Distributivity of scalar multiplication over field addition.</p>
+<p><span class="math display">(c+d)\cdot \alpha = -(c+d)\alpha = -c\alpha - d\alpha.</span> <span class="math display">c\alpha \oplus d\alpha = (-c\alpha) \oplus (-d\alpha) = -c\alpha + d\alpha.</span> These are not equal in general and therefore is not satisfied.</p>
+<p><strong>Axiom 9:</strong> Commutativity of scalar multiplication. <span class="math display">(cd)\cdot \alpha = -(cd)\alpha = -cd\alpha.</span> <span class="math display">c \cdot (d \cdot \alpha) = c \cdot (-d\alpha) = -c(-d\alpha) =cd\alpha.</span> These are not equal in general and therefore is not satisfied.</p>
+<p><strong>Axiom 10:</strong> Identity element of scalar multiplication. <span class="math display">1 \cdot \alpha = -1\alpha = -\alpha \neq \alpha.</span> Therefore this is not satisfied.</p>
+</div>
+<div id="exercise-2-9" class="callout callout--example" role="note">
+<div class="callout__label">
+Exercise 2.9
+</div>
+<p>Let <span class="math inline">V</span> be the set of all complex-valued functions <span class="math inline">f</span> on the real line such that (for all <span class="math inline">t</span> in <span class="math inline">\mathbb{R}</span> ) <span class="math display">f(-t) = \overline{f(t)}.</span> The bar denotes complex conjugation. Show that <span class="math inline">V</span>, with the operations <span class="math display">(f+g)(t) = f(t) + g(t)</span> <span class="math display">(cf)(t) = cf(t)</span> is a vector space over the field of real numbers. Give an example of a function in <span class="math inline">V</span> which is not real-valued.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Solution
+</div>
+<p>Let <span class="math inline">V</span> be the set of all complex valued functions <span class="math inline">f: \mathbb{R}\to \mathbb{C}</span> such that for all <span class="math inline">t \in \mathbb{R}</span>, <span class="math display">f(-t) = \overline{f(t)}.</span> We define addition and scalar multiplication pointwise:</p>
+<ul>
+<li><p><span class="math inline">(f+g)(t) = f(t) + g(t).</span></p></li>
+<li><p><span class="math inline">(cf)(t) = cf(t).</span></p></li>
+</ul>
+<p>We check the vector space axioms.</p>
+<ol type="i">
+<li><p>Closure under addition.</p>
+<p>If <span class="math inline">f,g \in V</span>, then for all <span class="math inline">t \in \mathbb{R}</span> : <span class="math display">(f+g)(-t) = f(-t) + g(-t) = \overline{f(t)} + \overline{g(t)}
+                  = \overline{f(t) + g(t)} = \overline{(f+g)(t)}.</span> So <span class="math inline">f+g \in V</span>.</p></li>
+<li><p>Closure under scalar multiplication.</p>
+<p>If <span class="math inline">f \in V</span> and <span class="math inline">c \in \mathbb{R}</span>,then: <span class="math display">(cf)(-t) = cf(-t) = c\overline{f(t)} = \overline{cf(t)} =
+                  \overline{(cf)(t)}.</span> So <span class="math inline">cf \in V</span>.</p></li>
+<li><p>Zero vector.</p>
+<p>The zero function <span class="math inline">f(t) = 0</span> satisfies: <span class="math display">f(-t) = 0 = \overline{0} = \overline{f(t)},</span> so <span class="math inline">0 \in V</span>.</p></li>
+<li><p>Additive inverses.</p>
+<p>If <span class="math inline">f \in V</span>, define <span class="math inline">-f</span> by <span class="math inline">(-f)(t) = -f(t)</span>. Then: <span class="math display">(-f)(-t) = -f(-t) = -\overline{f(t)} = \overline{-f(t)} =
+                  \overline{(-f)(t)},</span> so <span class="math inline">-f \in V</span>.</p></li>
+</ol>
+<p>The remaining vector space axioms follow from the pointwise definitions and the fact that <span class="math inline">\mathbb{C}</span> is a field. Since the scalars are real, and the operations are defined pointwise, <span class="math inline">V</span> is a vector space over <span class="math inline">\mathbb{R}</span>.</p>
+<p>Now we want a function <span class="math inline">f \in V</span> such that <span class="math inline">f(t) \notin \mathbb{R}</span> for some <span class="math inline">t</span>. Consider, <span class="math display">f(t) = it.</span> <span class="math display">f(-t) = i(-t) = -it, \quad \overline{f(t)} = \overline{it} = -it.</span> So, <span class="math inline">f(-t) = \overline{f(t)}</span>, hence <span class="math inline">f \in V</span>.</p>
+</div>
+<div id="exercise-2-10" class="callout callout--example" role="note">
+<div class="callout__label">
+Exercise 2.10
+</div>
+<p>Let <span class="math inline">V</span> be the set of pairs <span class="math inline">(x,y)</span> of real numbers and let <span class="math inline">F</span> be the field of real numbers. Define <span class="math display">(x,y) + (x_1,y_1) = (x+x_1,0)</span> <span class="math display">c(x,y) = (cx,0).</span> Is <span class="math inline">V</span>, with these operations, a vector space.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Solution
+</div>
+<p>The set <span class="math inline">V</span> of pairs of real numbers with the given operations is not a vector space over the field of real numbers because it fails to satisfy the axioms for an additive identity and for scalar multiplication by <span class="math inline">1</span>.</p>
+<p><strong>Additive identity axiom:</strong> There must exist a vector <span class="math inline">0 \in V</span> such that for any <span class="math inline">v = (x,y) \in V</span>, <span class="math inline">v + 0 = v</span>. Suppose <span class="math inline">0 = (a,b)</span>. Then <span class="math inline">v+0 =
+        (x+a,0)</span>. For this to equal <span class="math inline">(x,y)</span>, we must have <span class="math inline">x + a = x</span> and <span class="math inline">0 = y</span>. The first equation implies <span class="math inline">a = 0</span>, but the second equation requires <span class="math inline">y = 0</span> for all <span class="math inline">v</span>, which is not true since <span class="math inline">y</span> can be any real number. Thus, no additive identity exists.</p>
+<p><strong>Scalar multiplication by 1 axiom:</strong> For any <span class="math inline">v = (x,y) \in V</span>, <span class="math inline">1 \cdot v = v</span>. However, <span class="math inline">1 \cdot (x,y) = (1 \cdot x,0) = (x,0)</span>, which is not equal to <span class="math inline">(x,y)</span> unless <span class="math inline">y = 0</span>. Thus, the axiom fails.</p>
+<p>Since these axioms are violated, <span class="math inline">V</span> with the given operations is not a vector space.</p>
+</div>
+<h2 id="subspaces"><span class="secnum">2.2</span> Subspaces</h2>
+<div id="definition-2-11" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 2.11
+</div>
+<p>Let <span class="math inline">V</span> be a vector space over the field <span class="math inline">F</span>. A <strong>subspace</strong> of <span class="math inline">V</span> is a subset <span class="math inline">W</span> of <span class="math inline">V</span> which is itself a vector space over <span class="math inline">F</span> with the operations of vector addition and scalar multiplication on <span class="math inline">V</span>.</p>
+</div>
+<p>A direct check of the axioms for a vector space shows that the subset <span class="math inline">W</span> of <span class="math inline">V</span> is a subspace if for each <span class="math inline">\alpha</span> and <span class="math inline">\beta</span> in <span class="math inline">W</span> the vector <span class="math inline">\alpha + \beta</span> is again in <span class="math inline">W</span> ; the <span class="math inline">0</span> vector is in <span class="math inline">W</span> ; for each <span class="math inline">\alpha</span> in <span class="math inline">W</span> the vector <span class="math inline">(-\alpha)</span> is in <span class="math inline">W</span> ; for each <span class="math inline">\alpha</span> in <span class="math inline">W</span> and each scalar <span class="math inline">c</span> the vector <span class="math inline">c\alpha</span> is in <span class="math inline">W</span>.</p>
+<div id="th-2_1" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 2.12
+</div>
+<p>A non-empty subset <span class="math inline">W</span> of <span class="math inline">V</span> is a subspace of <span class="math inline">V</span> if and only if for each pair of vectors <span class="math inline">\alpha,\beta</span> in <span class="math inline">W</span> and each scalar <span class="math inline">c</span> in <span class="math inline">F</span> the vector <span class="math inline">c\alpha + \beta</span> is again in <span class="math inline">W</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Suppose that <span class="math inline">W</span> is a non-empty subset of <span class="math inline">V</span> such that <span class="math inline">c\alpha + \beta</span> belongs to <span class="math inline">W</span> for all vectors <span class="math inline">\alpha, \beta</span> in <span class="math inline">W</span> and all scalars <span class="math inline">c</span> in <span class="math inline">F</span>. Since <span class="math inline">W</span> is nonempty, there is a vector <span class="math inline">\rho</span> in <span class="math inline">W</span>, and hence <span class="math inline">(-1)\rho + \rho = 0</span> is in <span class="math inline">W</span>. Then if <span class="math inline">\alpha</span> is any vector in <span class="math inline">W</span> and <span class="math inline">c</span> any scalar, the vector <span class="math inline">c\alpha = c\alpha + 0</span> is in <span class="math inline">W</span>. In particular, <span class="math inline">(-1)\alpha = -\alpha</span> is in <span class="math inline">W</span>. Finally, if <span class="math inline">\alpha + \beta</span> are in <span class="math inline">W</span>, then <span class="math inline">\alpha + \beta = 1\alpha + \beta</span> is in <span class="math inline">W</span>. Thus <span class="math inline">W</span> is a subspace of <span class="math inline">V</span>.</p>
+<p>Conversely, if <span class="math inline">W</span> is a subspace of <span class="math inline">V</span>, <span class="math inline">\alpha</span> and <span class="math inline">\beta</span> are in <span class="math inline">W</span>, and <span class="math inline">c</span> is a scalar, certainly <span class="math inline">c\alpha + \beta</span> is in <span class="math inline">W</span>.</p>
+</div>
+<p>Some people prefer to use the <span class="math inline">c\alpha + \beta</span> property in Theorem <a href="#th-2_1">2.12</a> as the definition of a subspace. The important point is that, if <span class="math inline">W</span> is a non-empty subset of <span class="math inline">V</span> such that <span class="math inline">c\alpha + \beta</span> is in <span class="math inline">V</span> for all <span class="math inline">\alpha,\beta</span> in <span class="math inline">W</span> and all <span class="math inline">c</span> in <span class="math inline">F</span>, then (with the operations inherited from <span class="math inline">V</span> ) <span class="math inline">W</span> is a vector space.</p>
+<div id="example-2-13" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 2.13
+</div>
+<p> </p>
+<ol type="i">
+<li><p>If <span class="math inline">V</span> is any vector space, <span class="math inline">V</span> is a subspace of <span class="math inline">V</span> ; the subset consisting of the zero vector alone is a subspace of <span class="math inline">V</span>, called the <strong>the zero subspace</strong> of <span class="math inline">V</span>.</p></li>
+<li><p>In <span class="math inline">F^n</span>, the set of <span class="math inline">n</span>-tuples <span class="math inline">(x_1,\ldots,x_n)</span> with <span class="math inline">x_1 = 0</span> is a subspace; however, the set of <span class="math inline">n</span>-tuples with <span class="math inline">x_1 = 1 + x_2</span> is not a subspace <span class="math inline">(n \geq 2)</span>.</p></li>
+<li><p>The space of polynomial functions over the field <span class="math inline">F</span> is a subspace of the space of all functions from <span class="math inline">F</span> into <span class="math inline">F</span>.</p></li>
+<li><p>An <span class="math inline">n \times n</span> (square) matrix <span class="math inline">A</span> over the field <span class="math inline">F</span> is <strong>symmetric</strong> if <span class="math inline">A_{ij} = A_{ji}</span> for each <span class="math inline">i</span> and <span class="math inline">j</span>. The symmetric matrices form a subspace of the space of all <span class="math inline">n \times n</span> matrices over <span class="math inline">F</span>.</p></li>
+<li><p>An <span class="math inline">n \times n</span> (square) matrix <span class="math inline">A</span> over the field <span class="math inline">\mathbb{C}</span> of complex numbers is <strong>Hermitian</strong> (or <strong>self-adjoint</strong>) if <span class="math display">A_{jk} = \overline{A_{kj}}</span> for each <span class="math inline">j,k</span>, the bar denoting the complex conjugation.</p></li>
+</ol>
+</div>
+<div id="lemma-2-14" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Lemma 2.14
+</div>
+<p>If <span class="math inline">A</span> is an <span class="math inline">m \times n</span> matrix over <span class="math inline">F</span> and <span class="math inline">B,C</span> are <span class="math inline">n \times p</span> matrices over <span class="math inline">F</span> then <span id="eq-2_2_11"></span><span class="math display">A(dB+C) = d(AB) + AC \tag{2.1}</span> for each scalar <span class="math inline">d</span> in <span class="math inline">F</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p><span class="math display">\begin{aligned}
+        [A(dB + C)]_{ij} &amp; = \sum_k A_{ik} (dB + C)_{kj}                   \\
+                         &amp; = \sum_k (dA_{ik}B_{kj} + A_{ik} C_{kj})        \\
+                         &amp; = d \sum_k A_{ik} B_{kj} + \sum_k A_{ik} C_{kj} \\
+                         &amp; = d(AB)_{ij} + (AC)_{ij}                        \\
+                         &amp; = [d(AB) + AC]_{ij}
+    
+\end{aligned}</span></p>
+</div>
+<div id="th-2_2" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 2.15
+</div>
+<p>Let <span class="math inline">V</span> be a vector space over the field <span class="math inline">F</span>. The intersection of any collection of subspaces of <span class="math inline">V</span> is a subspace of <span class="math inline">V</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Let <span class="math inline">\{W_a\}</span> be a collection of subspaces of <span class="math inline">V</span>, and let <span class="math inline">W = \bigcap_a W_a</span> be their intersection. Recall that <span class="math inline">W</span> is defined as the set of all elements belonging to every <span class="math inline">W_a</span>. Since each <span class="math inline">W_a</span> is a subspace, each contains the zero vector. Thus the zero vector is in the intersection <span class="math inline">W</span>, and <span class="math inline">W</span> is non-empty. Let <span class="math inline">\alpha</span> and <span class="math inline">\beta</span> be vectors in <span class="math inline">W</span> and let <span class="math inline">c</span> be a scalar. By definition of <span class="math inline">W</span>, both <span class="math inline">\alpha \text{ and } \beta</span> belong to each <span class="math inline">W_a</span>, and because each <span class="math inline">W_a</span> is a subspace, the vector <span class="math inline">(c\alpha + \beta)</span> is in every <span class="math inline">W_a</span>. Thus <span class="math inline">(c\alpha + \beta)</span> is again in <span class="math inline">W</span>. By Theorem <a href="#th-2_1">2.12</a>, <span class="math inline">W</span> is a subspace of <span class="math inline">V</span>.</p>
+</div>
+<p>From Theorem <a href="#th-2_2">2.15</a> it follows that if <span class="math inline">S</span> is any collection of vectors in <span class="math inline">V</span>, then there is a smallest subspace of <span class="math inline">V</span> which contains <span class="math inline">S</span>, that is, a subspace which contains <span class="math inline">S</span> and which is contained in every other subspace containing <span class="math inline">S</span>.</p>
+<div id="definition-2-16" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 2.16
+</div>
+<p>Let <span class="math inline">S</span> be a set of vectors in a vector space <span class="math inline">V</span>. The <strong>subspace spanned</strong> by <span class="math inline">S</span> is defined to be the intersection <span class="math inline">W</span> of all subspaces of <span class="math inline">V</span> which contain <span class="math inline">S</span>. When <span class="math inline">S</span> is a finite set of vectors, <span class="math inline">S = \{\alpha_1,\alpha_2
+        ,\ldots,\alpha_n\}</span>, we shall simply call <span class="math inline">W</span> the <strong>subspace spanned by the vectors</strong> <span class="math inline">\alpha_1, \alpha_2, \ldots, \alpha_n</span>.</p>
+</div>
+<div id="th-2_3" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 2.17
+</div>
+<p>The subspace spanned by a non-empty subset <span class="math inline">S</span> of a vector space <span class="math inline">V</span> is the set of all linear combinations of vectors in <span class="math inline">S</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Let <span class="math inline">W</span> be the subspace spanned by <span class="math inline">S</span>. Then each linear combination <span class="math display">\alpha = x_1 \alpha_1 + x_2 \alpha_2 + \cdots + x_m \alpha_m</span> of vectors <span class="math inline">\alpha_1,\alpha_2, \ldots, \alpha_m</span> in <span class="math inline">S</span> is clearly in <span class="math inline">W</span>. Thus <span class="math inline">W</span> contains the set <span class="math inline">L</span> of all linear combinations of vectors in <span class="math inline">S</span>. The set <span class="math inline">L</span>, on the other hand, contains <span class="math inline">S</span> and is non-empty. If <span class="math inline">\alpha,\beta</span> belong to <span class="math inline">L</span> then <span class="math inline">\alpha</span> is a linear combination, <span class="math display">\alpha = x_1 \alpha_1 + x_2 \alpha_2 + \cdots + x_m \alpha_m</span> of vectors <span class="math inline">\alpha_i</span> in <span class="math inline">S</span>, and <span class="math inline">\beta</span> is a linear combination, <span class="math display">\beta = y_1 \beta_1 + y_2 \beta_2 + \cdots + y_n \beta_n</span> of vectors <span class="math inline">\beta_j</span> in <span class="math inline">S</span>. For each scalar <span class="math inline">c</span>, <span class="math display">c\alpha + \beta = \sum_{i=1}^m (cx_i)\alpha_i + \sum_{j=1}^n y_i \beta_j.</span> Hence <span class="math inline">c\alpha + \beta</span> belongs to <span class="math inline">L</span>. Thus <span class="math inline">L</span> is a subspace of <span class="math inline">V</span>.</p>
+<p>Now we have shown that <span class="math inline">L</span> is a subspace of <span class="math inline">V</span> which contains <span class="math inline">S</span>, and also that any subspace which contains <span class="math inline">S</span> contains <span class="math inline">L</span>. It follows that <span class="math inline">L</span> is the intersection of all subspaces containing <span class="math inline">S</span>, i.e., that <span class="math inline">L</span> is the subspace spanned by the set <span class="math inline">S</span>.</p>
+</div>
+<div id="definition-2-18" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 2.18
+</div>
+<p>If <span class="math inline">S_1, S_2, \ldots, S_k</span> are subsets of a vector space <span class="math inline">V</span>, the set of all sums <span class="math display">\alpha_1 + \alpha_2 + \cdots + \alpha_k</span> of vectors <span class="math inline">\alpha_i</span> in <span class="math inline">S_i</span> is called the <strong>sum</strong> of the subsets <span class="math inline">S_1, S_2, \ldots, S_k</span> and is denoted by <span class="math display">S_1 + S_2 + \cdots + S_k</span> or by <span class="math display">\sum_{i=1}^k S_i.</span></p>
+</div>
+<h2 class="unnumbered" id="exercises-1">Exercises</h2>
+<div id="exercise-2-19" class="callout callout--example" role="note">
+<div class="callout__label">
+Exercise 2.19
+</div>
+<p>Which of the following sets of vectors <span class="math inline">\alpha = (a_1, \ldots, a_n)</span> in <span class="math inline">\mathbb{R}^n</span> are subspaces of <span class="math inline">\mathbb{R}^n</span> <span class="math inline">(n \geq 3)</span>?</p>
+<ol type="i">
+<li><p>all <span class="math inline">\alpha</span> such that <span class="math inline">a_1 \geq 0</span>;</p></li>
+<li><p>all <span class="math inline">\alpha</span> such that <span class="math inline">a_1 + 3a_2 = a_3</span> ;</p></li>
+<li><p>all <span class="math inline">\alpha</span> such that <span class="math inline">a_2 = a_1^2</span> ;</p></li>
+<li><p>all <span class="math inline">\alpha</span> such that <span class="math inline">a_1a_2 = 0</span> ;</p></li>
+<li><p>all <span class="math inline">\alpha</span> such that <span class="math inline">a_2</span> is rational.</p></li>
+</ol>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Solution
+</div>
+<p>A subset <span class="math inline">V \subseteq \mathbb{R}^n</span> is a subspace if it satisfies:</p>
+<ul>
+<li><p>Zero vector: <span class="math inline">0 \in V</span>.</p></li>
+<li><p>Closed under addition: If <span class="math inline">v,w \in V</span>, then <span class="math inline">v+w \in V</span>.</p></li>
+<li><p>Closed under scalar multiplication: If <span class="math inline">v \in V</span> and <span class="math inline">c \in \mathbb{R}</span>, then <span class="math inline">cv \in V</span>.</p></li>
+</ul>
+<ol type="i">
+<li><p>all <span class="math inline">\alpha</span> such that <span class="math inline">a_1 \geq 0</span>.</p>
+<ul>
+<li><p>Zero vector: <span class="math inline">(0,0,\ldots,0)</span> has <span class="math inline">a_1 = 0 \geq 0</span>.</p></li>
+<li><p>Scalar multiplication:</p>
+<p>Let <span class="math inline">v = (1,0,\ldots,0) \in V</span>. Then <span class="math inline">-1 \cdot v = (-1,0,\ldots,0)</span>, but <span class="math inline">a_1 = -1 &lt; 0</span>.</p></li>
+</ul>
+<p>Therefore, this is not a subspace.</p></li>
+<li><p>all <span class="math inline">\alpha</span> such that <span class="math inline">a_1 + 3a_2 = a_3</span>.</p>
+<ul>
+<li><p>Zero vector: <span class="math inline">(0,0,\ldots,0)</span> satisfies <span class="math inline">0 +
+                            3 \cdot 0 = 0</span>.</p></li>
+<li><p>Addition:</p>
+<p>Let <span class="math inline">v = (a_1, \ldots, a_n)</span>, <span class="math inline">w =
+                            (b_1,\ldots,b_n) \in V</span>. Then <span class="math inline">a_1 + 3a_2 = a_3, b_1 + 3b_2 = b_3</span>. So <span class="math inline">(a_1 + b_1) + 3(a_2 + b_2) = a_3 + b_3</span>.</p></li>
+<li><p>Scalar multiplication:</p>
+<p>For <span class="math inline">c \in \mathbb{R}</span>, <span class="math inline">ca_1 + 3(ca_2) = c(a_1 + 3a_2) = ca_3</span>.</p></li>
+</ul>
+<p>Therefore, this is a subspace.</p></li>
+<li><p>all <span class="math inline">\alpha</span> such that <span class="math inline">a_2 = a_1^2</span>.</p>
+<ul>
+<li><p>Zero vector: <span class="math inline">(0,0,\ldots,0)</span> satisfies <span class="math inline">0 = 0^2</span>.</p></li>
+<li><p>Addition:</p>
+<p>Let <span class="math inline">v = (1,1,0,\ldots,0), w = (2,4,0,\ldots,0)
+                            \in V</span>. Then <span class="math inline">v+w = (3,5,0,\ldots,0)</span>, but <span class="math inline">5 \neq 3^2 = 9</span>.</p></li>
+</ul>
+<p>Therefore, this is not a subspace.</p></li>
+<li><p>all <span class="math inline">\alpha</span> such that <span class="math inline">a_1 a_2 = 0</span>.</p>
+<ul>
+<li><p>Zero vector: <span class="math inline">(0,0,\ldots,0)</span> satisfies <span class="math inline">0 \cdot 0
+                            = 0</span>.</p></li>
+<li><p>Addition:</p>
+<p>Let <span class="math inline">v = (1,0,\ldots,0), w = (0,1,0,\ldots,0)\in V</span>. Then <span class="math inline">v+w = (1,1,0,\ldots,0)</span>, but <span class="math inline">1 \cdot 1 = 1 \neq 0</span>.</p></li>
+</ul>
+<p>Therefore, this is not a subspace.</p></li>
+<li><p>all <span class="math inline">\alpha</span> such that <span class="math inline">a_2</span> is rational.</p>
+<ul>
+<li><p>Zero vector: <span class="math inline">(0,0,\ldots,0)</span> has <span class="math inline">a_2 = 0 \in \mathbb{Q}</span>.</p></li>
+<li><p>Scalar multiplication:</p>
+<p>Let <span class="math inline">v = (0,1,0,\ldots,0) \in V</span>. Then <span class="math inline">\pi \cdot v = (0,\pi,0,\ldots,0)</span>, but <span class="math inline">\pi \notin \mathbb{Q}</span>.</p></li>
+</ul>
+<p>Therefore, this is not a subspace.</p></li>
+</ol>
+<p>Our solution is done.</p>
+</div>
+<div id="exercise-2-20" class="callout callout--example" role="note">
+<div class="callout__label">
+Exercise 2.20
+</div>
+<p>Let <span class="math inline">V</span> be the (real) vector space of all functions <span class="math inline">f</span> from <span class="math inline">\mathbb{R}</span> into <span class="math inline">\mathbb{R}</span>. Which of the following sets of functions are subsapces of <span class="math inline">V</span>?</p>
+<ol type="i">
+<li><p>all <span class="math inline">f</span> such that <span class="math inline">f(x^2) = f(x)^2</span> ;</p></li>
+<li><p>all <span class="math inline">f</span> such that <span class="math inline">f(0) = f(1)</span> ;</p></li>
+<li><p>all <span class="math inline">f</span> such that <span class="math inline">f(3) = 1 + f(-5)</span> ;</p></li>
+<li><p>all <span class="math inline">f</span> such that <span class="math inline">f(-1) = 0</span> ;</p></li>
+<li><p>all <span class="math inline">f</span> which are continuous.</p></li>
+</ol>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Solution
+</div>
+<p>A subset <span class="math inline">W \subseteq V</span> is a subspace if it satisfies:</p>
+<ul>
+<li><p>The zero function <span class="math inline">0(x) = 0</span> is in <span class="math inline">W</span>.</p></li>
+<li><p><span class="math inline">W</span> is closed under addition: if <span class="math inline">f,g \in W</span>, then <span class="math inline">f+g \in W</span>.</p></li>
+<li><p><span class="math inline">W</span> is closed under scalar multiplication: if <span class="math inline">f \in W</span> and <span class="math inline">c \in \mathbb{R}</span>, then <span class="math inline">cf \in W</span>.</p></li>
+</ul>
+<ol type="i">
+<li><p>All <span class="math inline">f</span> such that <span class="math inline">f(x^2) = f(x)^2</span>.</p>
+<ul>
+<li><p>Zero function: <span class="math inline">f(x) = 0</span> satisfies <span class="math inline">0 = 0^2</span>, so <span class="math inline">0 \in W</span>.</p></li>
+<li><p>Addition:</p>
+<p>Let <span class="math inline">f,g \in W</span>. Then, <span class="math display">(f+g)(x^2) = f(x^2)+g(x^2) = f(x)^2 + g(x)^2.</span> But, <span class="math display">(f+g)(x)^2 = (f(x)+g(x))^2 = f(x)^2 + 2f(x)g(x)
+                            + g(x)^2.</span> For these to be equal, we need <span class="math inline">2f(x)g(x) = 0</span> for all <span class="math inline">x</span>, which is not generally true.</p></li>
+</ul>
+<p>Therefore, this is not a subspace.</p></li>
+<li><p>all <span class="math inline">f</span> such that <span class="math inline">f(0) = f(1)</span>.</p>
+<ul>
+<li><p>Zero function: <span class="math inline">f(0) = 0 = f(1)</span>, so <span class="math inline">0 \in W</span>.</p></li>
+<li><p>Addition: If <span class="math inline">f(0) = f(1)</span> and <span class="math inline">g(0) = g(1)</span>, then <span class="math display">(f+g)(0) = f(0) + g(0) = f(1) + g(1) = (f+g)(1).</span></p></li>
+<li><p>Scalar multiplication: <span class="math display">(cf)(0) = cf(0) = cf(1) = (cf)(1).</span></p></li>
+</ul>
+<p>Therefore, this is a subspace.</p></li>
+<li><p>all <span class="math inline">f</span> such that <span class="math inline">f(3) = 1 + f(-5)</span>.</p>
+<ul>
+<li><p>Zero function: <span class="math display">f(3) = 0 \text{ but } 1 + f(-5) = 1 + 0 = 1.</span> So the zero function is not included.</p></li>
+</ul>
+<p>Therefore, this is not a subspace.</p></li>
+<li><p>all <span class="math inline">f</span> such that <span class="math inline">f(-1) = 0</span>.</p>
+<ul>
+<li><p>Zero function: <span class="math inline">f(-1) = 0</span> so <span class="math inline">0 \in W</span>.</p></li>
+<li><p>Addition: If <span class="math inline">f(-1) = 0</span> and <span class="math inline">g(-1) = 0</span>, then <span class="math display">(f+g)(-1) = 0 + 0 = 0.</span></p></li>
+<li><p>Scalar multiplication: <span class="math display">(cf)(-1) = cf(-1) = c \cdot 0 = 0.</span></p></li>
+</ul>
+<p>Therefore, this is a subspace.</p></li>
+<li><p>all <span class="math inline">f</span> which are continuous.</p>
+<ul>
+<li><p>Zero function: Constant function is continuous.</p></li>
+<li><p>Addition: Sum of continuous functions is continuous.</p></li>
+<li><p>Scalar multiplication: Scalar multiple of a continuous function is continuous.</p></li>
+</ul>
+<p>Therefore, this is a subspace.</p></li>
+</ol>
+<p>Our solution is done.</p>
+</div>
+<div id="exercise-2-21" class="callout callout--example" role="note">
+<div class="callout__label">
+Exercise 2.21
+</div>
+<p>Is the vector <span class="math inline">(3,-1,0,-1)</span> in the subspace of <span class="math inline">\mathbb{R}^4</span> spanned by the vectors <span class="math inline">(2,-1,3,2),(-1,1,1,-3)</span> and <span class="math inline">(1,1,9,-5)</span>?</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Solution
+</div>
+<p>We want to determine whether there exists scalars <span class="math inline">a,b,c \in \mathbb{R}</span> such that, <span class="math display">a(2,-1,3,2) + b(-1,1,1,-3) + c(1,1,9,-5) = (3,-1,0,-1).</span> This leads to the following system of equations: <span class="math display">\begin{aligned}
+        2a - b + c  &amp; = 3  \\
+        -a + b + c  &amp; = -1 \\
+        3a + b + 9c &amp; = 0  \\
+        2a -3b -5c  &amp; = -1
+    
+\end{aligned}</span> The augmented matrix for the system is, <span class="math display">\begin{bmatrix} 2  &amp; -1 &amp; 1  &amp; \bigm| &amp; 3  \\
+                -1 &amp; 1  &amp; 1  &amp; \bigm| &amp; -1 \\
+                3  &amp; 1  &amp; 9  &amp; \bigm| &amp; 0  \\
+                2  &amp; -3 &amp; -5 &amp; \bigm| &amp; -1
+        \end{bmatrix}.</span> We use Gaussian elimination to simplify the matrix.</p>
+<ol type="i">
+<li><p><span class="math inline">R_2 \to -R_2</span>.</p></li>
+<li><p><span class="math inline">R_1 \iff R_2</span>.</p></li>
+<li><p><span class="math inline">R_2 \to R_2 - 2R_1</span>.</p></li>
+<li><p><span class="math inline">R_3 \to R_3 - 3R_1</span>.</p></li>
+<li><p><span class="math inline">R_4 \to R_4-2R_1</span>.</p></li>
+<li><p><span class="math inline">R_1 \to R_1 + R_2</span>.</p></li>
+<li><p><span class="math inline">R_3 \to R_3 - 4R_2</span>.</p></li>
+<li><p><span class="math inline">R_4 \to R_4 + R_2</span>.</p></li>
+</ol>
+<p>We get the final matrix: <span class="math display">\begin{bmatrix}
+            1 &amp; 0 &amp; 2 &amp; \bigm| &amp; 2  \\
+            0 &amp; 1 &amp; 3 &amp; \bigm| &amp; 1  \\
+            0 &amp; 0 &amp; 0 &amp; \bigm| &amp; -7 \\
+            0 &amp; 0 &amp; 0 &amp; \bigm| &amp; -2
+        \end{bmatrix}.</span> The third and fourth rows now represent the equations: <span class="math display">\begin{aligned}
+        0a + 0b + 0c &amp; = -7 \implies 0 = -7  \\
+        0a + 0b + 0c &amp; = -2 \implies 0 = -2.
+    
+\end{aligned}</span> These are contradictions, meaning the system has no solution.</p>
+</div>
+<div id="exercise-2-22" class="callout callout--example" role="note">
+<div class="callout__label">
+Exercise 2.22
+</div>
+<p>Let <span class="math inline">W</span> be the set of all <span class="math inline">(x_1, x_2, x_3, x_4, x_5)</span> in <span class="math inline">\mathbb{R}^5</span> which satisfy <span class="math display">\begin{aligned}
+        2x_1 - x_2 + \frac{4}{3}x_3 - x_4 &amp; = 0  \\
+        x_1 + \frac{2}{3} x_3 - x_5       &amp; = 0  \\
+        9x_1 - 3x_2 + 6x_3 - 3x_4 - 3x_5  &amp; = 0.
+    
+\end{aligned}</span> Find a finite set of vectors which span <span class="math inline">W</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Solution
+</div>
+<p>The subspace <span class="math inline">W</span> consists of all vectors <span class="math inline">(x_1, x_2, x_3, x_4, x_5) \in \mathbb{R}^5</span> satisfying: <span class="math display">\begin{aligned}
+        2x_1 - x_2 + \frac{4}{3}x_3 - x_4 &amp; = 0  \\
+        x_1 + \frac{2}{3} x_3 - x_5       &amp; = 0  \\
+        9x_1 - 3x_2 + 6x_3 - 3x_4 - 3x_5  &amp; = 0.
+    
+\end{aligned}</span></p>
+<p>To eliminate fractions, multiply each equation by <span class="math inline">3</span>: <span class="math display">\begin{aligned}
+        6x_1 - 3x_2 + 4x_3 - 3x_4        &amp; = 0  \\
+        3x_1 + 2 x_3 - 3x_5              &amp; = 0  \\
+        9x_1 - 3x_2 + 6x_3 - 3x_4 - 3x_5 &amp; = 0.
+    
+\end{aligned}</span> The augmented matrix for the system is, <span class="math display">\begin{bmatrix} 6 &amp; -3 &amp; 4 &amp; -3 &amp; 0  &amp; \bigm| &amp; 0 \\
+                3 &amp; 0  &amp; 2 &amp; 0  &amp; -3 &amp; \bigm| &amp; 0 \\
+                9 &amp; -3 &amp; 6 &amp; -3 &amp; -3 &amp; \bigm| &amp; 0\end{bmatrix}.</span> We use Gaussian elimination to simplify the matrix.</p>
+<ol type="i">
+<li><p><span class="math inline">R_1 \to R_1 - 2R_2</span>.</p></li>
+<li><p><span class="math inline">R_3 \to R_3 - 3R_2</span>.</p></li>
+</ol>
+<p>The matrix becomes, <span class="math display">\begin{bmatrix} 0 &amp; -3 &amp; 0 &amp; -3 &amp; 6  &amp; \bigm| &amp; 0 \\
+                3 &amp; 0  &amp; 2 &amp; 0  &amp; -3 &amp; \bigm| &amp; 0 \\
+                0 &amp; -3 &amp; 0 &amp; -3 &amp; 6  &amp; \bigm| &amp; 0\end{bmatrix}.</span> Since row 1 and row 3 are identical, we can discard row 3. The system reduces to: <span class="math display">\begin{aligned}
+        \text{ (A) } -3x_2 -3x_4 + 6x_5 &amp; = 0 \\
+        \text{ (B) } 3x_1 + 2x_3 -3x_5  &amp; = 0
+    
+\end{aligned}</span></p>
+<p>Divide equation (A) by <span class="math inline">-3</span> : <span class="math display">x_2 + x_4 - 2x_5 = 0.</span> So the system simplifies to : <span class="math display">\begin{aligned}
+        \text{ (A&#39;) } 3x_1 + 2x_3 - 3x_5 &amp; = 0 \\
+        \text{ (B&#39;) } x_2 + x_4 - 2x_5   &amp; = 0
+    
+\end{aligned}</span> We have <span class="math inline">5</span> variables and <span class="math inline">2</span> independent equations <span class="math inline">\implies</span> <span class="math inline">3</span> free variables. Choose <span class="math inline">x_3,x_4,x_5</span> as free parameters. From (A’): <span class="math display">3x_1 = 3x_5 - 2x_3 \implies x_1 = x_5 - \frac{2}{3}x_3.</span> From (B’): <span class="math display">x_2 = 2x_5 - x_4.</span> So the general solution is: <span class="math display">(x_1, x_2, x_3, x_4, x_5) = (x_5 - \frac{2}{3}x_3, 2x_5 - x_4, x_3, x_4, x_5).</span> This can be written as a linear combination: <span class="math display">= x_3(-\frac{2}{3},0,1,0,0) + x_4(0,-1,0,1,0) + x_5(1,2,0,0,1).</span> To avoid fractions, multiply the first vector by <span class="math inline">3</span>: <span class="math display">(-2,0,3,0,0).</span> A finite set of vectors that span <span class="math inline">W</span> is: <span class="math display">(-2,0,3,0,0), \quad (0,-1,0,1,0), \quad (1,2,0,0,1).</span></p>
+</div>
+<div id="exercise-2-23" class="callout callout--example" role="note">
+<div class="callout__label">
+Exercise 2.23
+</div>
+<p>Let <span class="math inline">F</span> be a field and let <span class="math inline">n</span> be a positive integer <span class="math inline">(n \geq 2)</span>. Let <span class="math inline">V</span> be the vector space of all <span class="math inline">n \times n</span> matrices over <span class="math inline">F</span>. Which of the following sets of matrices <span class="math inline">A</span> in <span class="math inline">V</span> are subspaces of <span class="math inline">V</span>?</p>
+<ol type="i">
+<li><p>all invertible <span class="math inline">A</span> ;</p></li>
+<li><p>all non-invertible <span class="math inline">A</span> ;</p></li>
+<li><p>all <span class="math inline">A</span> such that <span class="math inline">AB = BA</span>, where <span class="math inline">B</span> is some fixed matrix in <span class="math inline">V</span> ;</p></li>
+<li><p>all <span class="math inline">A</span> such that <span class="math inline">A^2 = A</span>.</p></li>
+</ol>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Solution
+</div>
+<p> </p>
+<ol type="i">
+<li><p>all invertible <span class="math inline">A</span>.</p>
+<ul>
+<li><p>The zero matrix <span class="math inline">0</span> is not invertible.</p></li>
+</ul>
+<p>Therefore, this is not a subspace.</p></li>
+<li><p>all non-invertible <span class="math inline">A</span>.</p>
+<ul>
+<li><p>The zero matrix is non-invertible, so <span class="math inline">0 \in W</span>.</p></li>
+<li><p>Consider two non-invertible matrices whose sum is invertible. <span class="math display">A = \begin{bmatrix}1&amp;0\\0&amp;0\end{bmatrix}, \quad
+                            B= \begin{bmatrix} 0&amp;0\\0&amp;1\end{bmatrix}.</span> Both are non-invertible, but, <span class="math display">A + B = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}</span> is invertible.</p></li>
+</ul>
+<p>Therefore, this is not a subspace.</p></li>
+<li><p>all <span class="math inline">A</span> such that <span class="math inline">AB = BA</span>, where <span class="math inline">B</span> is some fixed matrix in <span class="math inline">V</span>.</p>
+<ul>
+<li><p>Zero vector: <span class="math inline">0B = B0 = 0</span>.</p></li>
+<li><p>Addition: If <span class="math inline">A_1 B = BA_1</span> and <span class="math inline">A_2B = BA_2</span>, then <span class="math display">(A_1 + A_2)B = A_1 B + A_2 B = BA_1 + BA_2 =
+                            B(A_1 + A_2).</span></p></li>
+<li><p>Scalar multiplication: If <span class="math inline">AB = BA</span>, then <span class="math display">(cA)B = c(AB) = c(BA) = B(cA).</span></p></li>
+</ul>
+<p>Therefore, this is a subspace.</p></li>
+<li><p>all <span class="math inline">A</span> such that <span class="math inline">A^2 = A</span>.</p>
+<ul>
+<li><p>Zero vector: <span class="math inline">0^2 = 0</span>.</p></li>
+<li><p>If <span class="math inline">A^2 = A</span> and <span class="math inline">B^2 = B</span>, then, <span class="math display">(A+B)^2 = A^2 + AB + BA + B^2 = A + AB + BA + B.</span> For this to equal <span class="math inline">A+B</span>, we need <span class="math inline">AB + BA = 0</span>, which is generally not true.</p></li>
+</ul>
+<p>Therefore, this is not a subspace.</p></li>
+</ol>
+<p>Our solution is done.</p>
+</div>
+<div id="exercise-2-24" class="callout callout--example" role="note">
+<div class="callout__label">
+Exercise 2.24
+</div>
+<p> </p>
+<ol type="i">
+<li><p>Prove that the only subspaces of <span class="math inline">\mathbb{R}^1</span> are <span class="math inline">\mathbb{R}^1</span> and the zero subspace.</p></li>
+<li><p>Prove that a subspace of <span class="math inline">\mathbb{R}^2</span> is <span class="math inline">\mathbb{R}^2</span>, or the zero subspace, or consists of all scalar multiples of some fixed vector in <span class="math inline">\mathbb{R}^2</span>.</p></li>
+<li><p>Can you describe the subspaces of <span class="math inline">\mathbb{R}^3</span>?</p></li>
+</ol>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Solution
+</div>
+<p> </p>
+<ol type="i">
+<li><p>Let <span class="math inline">W \subseteq \mathbb{R}^1</span> be a subspace. If <span class="math inline">W = \{0\}</span>, then it is the zero subspace. If <span class="math inline">W</span> contains a non-zero vector <span class="math inline">v</span>, then since <span class="math inline">\mathbb{R}^1</span> is one-dimensional, every vector in <span class="math inline">\mathbb{R}^1</span> is of the form <span class="math inline">\alpha v</span> for some <span class="math inline">\alpha \in \mathbb{R}</span>. By closure under scalar multiplication, <span class="math inline">W = \mathbb{R}^1</span>.</p>
+<p>Therefore, the only subspaces of <span class="math inline">\mathbb{R}^1</span> are <span class="math inline">\mathbb{R}^1</span> itself and the zero subspace.</p></li>
+<li><p>Let <span class="math inline">W \subseteq \mathbb{R}^2</span> be a subspace. If <span class="math inline">W = \{0\}</span>, then it is the zero subspace. If <span class="math inline">W</span> contains a non-zero vector <span class="math inline">v</span>, then by closure under scalar multiplication, <span class="math inline">W</span> contains all vectors <span class="math inline">\alpha v</span>, i.e., the line through the origin in the direction of <span class="math inline">v</span>. If <span class="math inline">W</span> contains another vector <span class="math inline">w</span> that is not a scalar multiple of <span class="math inline">v</span>, then <span class="math inline">v</span> and <span class="math inline">w</span> are linearly independent. Since <span class="math inline">\mathbb{R}^2</span> is two-dimensional, <span class="math inline">\text{span}\{v,w\} = \mathbb{R}^2</span>. By closure under linear combinations, <span class="math inline">W = \mathbb{R}^2</span>.</p>
+<p>Therefore the subspaces of <span class="math inline">\mathbb{R}^2</span> are:</p>
+<ul>
+<li><p>The zero subspace.</p></li>
+<li><p>Lines through the origin.</p></li>
+<li><p><span class="math inline">\mathbb{R}^2</span> itself.</p></li>
+</ul></li>
+<li><p>Let <span class="math inline">W \subseteq \mathbb{R}^3</span> be a subspace. If <span class="math inline">W = \{0\}</span>, then it is the zero subspace. If <span class="math inline">W</span> contains a nonzero vector <span class="math inline">v</span>, then by closure under scalar multiplication, <span class="math inline">W</span> contains all vectors <span class="math inline">\alpha v</span>, i.e., the line through the origin in the direction of <span class="math inline">v</span>. If <span class="math inline">W</span> contains two linearly independent vectors <span class="math inline">v</span> and <span class="math inline">w</span>, then <span class="math inline">\text{span}\{v,w\}</span> is a plane through the origin. By closure under linear combinations, <span class="math inline">W</span> contains this entire plain. If <span class="math inline">W</span> contains three linearly independent vectors, then <span class="math inline">W = \mathbb{R}^3</span>. Therefore, the subspaces of <span class="math inline">\mathbb{R}^3</span> are:</p>
+<ul>
+<li><p>The zero subspace.</p></li>
+<li><p>Lines through the origin.</p></li>
+<li><p>Planes through the origin.</p></li>
+<li><p><span class="math inline">\mathbb{R}^3</span> itself.</p></li>
+</ul></li>
+</ol>
+<p>Our solution is done.</p>
+</div>
+<h2 id="bases-and-dimension"><span class="secnum">2.3</span> Bases and Dimension</h2>
+<div id="definition-2-25" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 2.25
+</div>
+<p>Let <span class="math inline">V</span> be a vector space over <span class="math inline">F</span>. A subset <span class="math inline">S</span> of <span class="math inline">V</span> is said to be <strong>linearly dependent</strong> if there exist distinct vectors <span class="math inline">\alpha_1, \ldots, \alpha_n</span> in <span class="math inline">S</span> and scalars <span class="math inline">c_1, c_2, \ldots, c_n</span> in <span class="math inline">F</span>, not all of which are <span class="math inline">0</span>, such that <span class="math display">c_1 \alpha_1 + c_2 \alpha_2 + \cdots + c_n \alpha_n = 0.</span> A set which is not linearly dependent is called <strong>linearly independent</strong>. If the set <span class="math inline">S</span> contains only finitely many vectors <span class="math inline">\alpha_1, \alpha_2, \ldots,
+        \alpha_n</span>, we sometimes say that <span class="math inline">\alpha_1, \alpha_2, \ldots, \alpha_n</span> are dependent (or independent) instead of saying <span class="math inline">S</span> is dependent (or independent).</p>
+</div>
+<p>The following are easy consequences of the definition.</p>
+<ol type="i">
+<li><p>Any set which contains a linearly dependent set is linearly dependent.</p></li>
+<li><p>Any subset of a linearly independent set is linearly independent.</p></li>
+<li><p>Any set which contains the <span class="math inline">0</span> vector is linearly dependentl for <span class="math inline">1 \cdot 0 = 0</span>.</p></li>
+<li><p>A set <span class="math inline">S</span> of vectors is linearly independent if and only if each finite subset subset of <span class="math inline">S</span> is linearly independent, i.e., if and only if for any distinct vectors <span class="math inline">\alpha_1, \ldots, \alpha_n</span> of <span class="math inline">S</span>, <span class="math inline">c_1 \alpha_1 + \cdots + c_n \alpha_n = 0</span> implies each <span class="math inline">c_i = 0</span>.</p></li>
+</ol>
+<div id="definition-2-26" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 2.26
+</div>
+<p>Let <span class="math inline">V</span> be a vector space. A <strong>basis</strong> for <span class="math inline">V</span> is a linearly independent set of vectors in <span class="math inline">V</span> which spans the space <span class="math inline">V</span>. The space <span class="math inline">V</span> is <strong>finite dimensional</strong> if it has a finite basis.</p>
+</div>
+<div id="th-2_4" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 2.27
+</div>
+<p>Let <span class="math inline">V</span> be a vector space which is spanned by a finite set of vectors <span class="math inline">\beta_1, \beta_2, \ldots, \beta_m</span>. Then any independent set of vectors in <span class="math inline">V</span> is finite and contains no more than <span class="math inline">m</span> elements.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>To prove this theorem it suffices to show that every subset <span class="math inline">S</span> of <span class="math inline">V</span> which contains more than <span class="math inline">m</span> vectors is linearly dependent. Let <span class="math inline">S</span> be such a set. In <span class="math inline">S</span> there are distinct vectors <span class="math inline">\alpha_1, \alpha_2, \ldots, \alpha_n</span> where <span class="math inline">n &gt; m</span>. Since <span class="math inline">\beta_1, \ldots, \beta_m</span> span <span class="math inline">V</span>, there exist scalars <span class="math inline">A_{ij}</span> in <span class="math inline">F</span> such that <span class="math display">\alpha_j = \sum_{i=1}^m A_{ij}\beta_i.</span> For any <span class="math inline">n</span> scalars <span class="math inline">x_1, x_2, \ldots, x_n</span> we have <span class="math display">\begin{aligned}
+        x_1 \alpha_1 + \cdots + x_n \alpha_n &amp; = \sum_{j=1}^n x_j \alpha_j                                  \\
+                                             &amp; = \sum_{j=1}^n x_j \sum_{i=1}^m A_{ij} \beta_i               \\
+                                             &amp; = \sum_{j=1}^n \sum_{i = 1}^m (A_{ij}x_j)\beta_i             \\
+                                             &amp; = \sum_{i=1}^m \left(\sum_{j=1}^n A_{ij}x_j \right) \beta_i.
+    
+\end{aligned}</span> Since <span class="math inline">n&gt;m</span>, Theorem <a href="/note.html?n=math/Linear_Alg_Notes_and_Problems&amp;ch=1#th-1_6">1.12</a> of Chapter 1 implies that there exists scalars <span class="math inline">x_1, x_2, \ldots, x_n</span> not all <span class="math inline">0</span> such that <span class="math display">\sum_{j=1}^n A_{ij} x_j = 0, \quad 1 \leq i \leq m.</span> Hence <span class="math inline">x_1 \alpha_1 + x_2 \alpha_2 + \cdots + x_n \alpha_n = 0</span>. This shows that <span class="math inline">S</span> is a linearly dependent set.</p>
+</div>
+<div id="corollary-2-28" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Corollary 2.28
+</div>
+<p>Let <span class="math inline">V</span> be a finite-dimensional vector space and let <span class="math inline">n = \dim V</span>. Then</p>
+<ol type="i">
+<li><p>any subset of <span class="math inline">V</span> which contains more than <span class="math inline">n</span> vectors is linearly dependent.</p></li>
+<li><p>no subset of <span class="math inline">V</span> which contains fewer than <span class="math inline">n</span> vectors can span <span class="math inline">V</span>.</p></li>
+</ol>
+</div>
+<div id="lemma-2-29" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Lemma 2.29
+</div>
+<p>Let <span class="math inline">S</span> be a linearly independent subset of a vector space <span class="math inline">V</span>. Suppose <span class="math inline">\beta</span> is a vector in <span class="math inline">V</span> which is not in the subspace spanned by <span class="math inline">S</span>. Then the set obtained by adjoining <span class="math inline">\beta</span> to <span class="math inline">S</span> is linearly independent.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Suppose <span class="math inline">\alpha_1, \ldots, \alpha_m</span> are distinct vectors in <span class="math inline">S</span> and that <span class="math display">c_1 \alpha_1 + \cdots + c_m \alpha_m + b \beta = 0.</span> Then <span class="math inline">b = 0</span> ; otherwise, <span class="math display">\beta = \left( -\frac{c_1}{b} \right) \alpha_1 + \cdots + \left( - \frac{c_m}{b} \right) \alpha_m</span> and <span class="math inline">\beta</span> is in the subspace spanned by <span class="math inline">S</span>. Thus <span class="math inline">c_1 \alpha_1 + \cdots + c_m\alpha_m = 0</span>, and since <span class="math inline">S</span> is a linearly independent set each <span class="math inline">c_i = 0</span>.</p>
+</div>
+<h2 id="to-be-continued..."><span class="secnum">2.4</span> To be Continued...</h2>

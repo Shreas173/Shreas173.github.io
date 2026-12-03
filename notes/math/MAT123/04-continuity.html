@@ -1,0 +1,61 @@
+<h2 id="the-definition"><span class="secnum">3.1</span> The definition</h2>
+<div id="def-continuous" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 3.1 <span class="callout__title">Continuity at a point</span>
+</div>
+<p>A function <span class="math inline">f</span> is continuous at a point if: <span class="math display">\lim_{x \to a} f(x) = f(a)</span></p>
+<ul>
+<li><p><span class="math inline">\lim_{x\to a} f(x)</span> has to exist.</p></li>
+<li><p>The function must be defined at <span class="math inline">a</span>.</p></li>
+<li><p>The limit and function value must agree at <span class="math inline">a</span>.</p></li>
+</ul>
+</div>
+<div id="def-continuous-formal" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 3.2 <span class="callout__title">Continuity, formally</span>
+</div>
+<p>A function <span class="math inline">f</span> is continuous at a point <span class="math inline">a</span> if: <span class="math display">\forall \: \epsilon &gt; 0 \: \exists \: \delta &gt; 0: |x-a| &lt; \delta \implies |f(x)-f(a)| &lt; \epsilon</span></p>
+</div>
+<h2 id="building-continuous-functions"><span class="secnum">3.2</span> Building continuous functions</h2>
+<div id="thm-cont-algebra" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 3.3
+</div>
+<p>Let <span class="math inline">f</span> and <span class="math inline">g</span> are continuous functions at <span class="math inline">a</span>. Then the following functions are also continuous.</p>
+<ol type="i">
+<li><p><span class="math inline">f+g</span></p></li>
+<li><p><span class="math inline">f \cdot g</span></p></li>
+<li><p><span class="math inline">\frac{1}{g}</span>, <span class="math inline">g(a) \neq 0</span></p></li>
+</ol>
+</div>
+<div id="cor-cont-quotient" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Corollary 3.4
+</div>
+<p>Under the same hypotheses, <span class="math inline">\frac{f}{g}</span> is also continuous at <span class="math inline">a</span> when <span class="math inline">g(a) \neq 0</span>.</p>
+</div>
+<div id="thm-cont-compose" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 3.5
+</div>
+<p>If <span class="math inline">f</span> is a continuous function at <span class="math inline">a</span> and <span class="math inline">g</span> is a continuous function at <span class="math inline">f(a)</span> then <span class="math inline">g \cdot f</span> is continuous at <span class="math inline">a</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p><span class="math display">\lim_{x \to a} (g \cdot f)(x) = (g\cdot f)(a)</span> <span class="math display">\forall \: \epsilon &gt; 0 \: \exists \: \delta &gt; 0 : |x-a|&lt;\delta \implies |(g \cdot f)(x) - (g \cdot f)(a)| &lt; \epsilon</span> Given <span class="math inline">g</span> is continuous at <span class="math inline">f(a)</span>: <span class="math display">\forall \: \epsilon &gt; 0 \: \exists \: \delta&#39; &gt; 0: |y-f(a)| &lt; \delta&#39; \implies |g(y) - g(f(a))| &lt; \epsilon</span> Equivalently: <span class="math display">|f(x)-f(a)| &lt; \delta&#39; \implies |g(f(x))- g(f(a))| &lt; \epsilon</span> We know <span class="math inline">f</span> is continuous at <span class="math inline">a</span>: <span class="math display">\forall \: \epsilon &gt; 0 \: \exists \: \delta&gt; 0 : |x-a| &lt; \delta \implies |f(x)-f(a)| &lt; \epsilon</span> Since <span class="math inline">\delta&#39; &gt; 0</span> we can choose <span class="math inline">\epsilon=\delta&#39;</span> for the case of the continuity of the function <span class="math inline">f</span> at <span class="math inline">a</span>.</p>
+<p>From the definition of continuity we know that there exist <span class="math inline">\delta&gt;0</span> such that: <span class="math display">|x-a| &lt; \delta \implies |f(x)-f(a)| &lt; \delta&#39;</span> Hence <span class="math inline">f \cdot g</span> is continuous at <span class="math inline">a</span>.</p>
+</div>
+<div id="thm-cont-positive" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 3.6
+</div>
+<p>Suppose <span class="math inline">f</span> is continuous at <span class="math inline">a</span> and <span class="math inline">f(a)&gt;0</span>. Then there exist a <span class="math inline">\delta&gt;0</span> such that <span class="math inline">f(x)&gt;0</span> for all <span class="math inline">x</span> satisfying <span class="math inline">|x-a|&lt;\delta</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>If <span class="math inline">f</span> is continuous at <span class="math inline">a</span>: <span class="math display">\forall \: \epsilon &gt; 0 \: \exists \: \delta &gt; 0 : |x-a| &lt; \delta \implies |f(x)-f(a)| &lt; \epsilon</span> Let <span class="math inline">\epsilon = f(a) &gt; 0</span>. Then there exists <span class="math inline">\delta&gt;0</span> such that: <span class="math display">|x-a| &lt; \delta \implies |f(x)-f(a)|&lt;f(a)</span> <span class="math display">-f(a) &lt; f(x)-f(a) &lt; f(a)</span> <span class="math display">0 &lt; f(x) &lt; 2f(a)</span> <span class="math display">\therefore |x-a|&lt;\delta \implies f(x)&gt;0</span></p>
+</div>

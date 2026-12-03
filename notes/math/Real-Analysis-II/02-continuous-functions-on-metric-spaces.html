@@ -1,0 +1,138 @@
+<h2 id="continuous-functions"><span class="secnum">2.1</span> Continuous functions</h2>
+<div id="definition-2-1" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 2.1 <span class="callout__title">Continuous functions</span>
+</div>
+<p>Let <span class="math inline">(X,d_X)</span> be a metric space, and let <span class="math inline">(Y,d_Y)</span> be another metric space, and let <span class="math inline">f : X \to Y</span> be a function. If <span class="math inline">x_0 \in X</span>, we say that <span class="math inline">f</span> is continuous at <span class="math inline">x_0</span> iff for every <span class="math inline">\varepsilon &gt; 0</span>, there exists a <span class="math inline">\delta &gt; 0</span> such that <span class="math inline">d_Y(f(x), f(x_0)) &lt; \varepsilon</span> whenever <span class="math inline">d_X(x,x_0) &lt; \delta</span>. We say that <span class="math inline">f</span> is continuous iff it is continuous at every point <span class="math inline">x \in X</span>.</p>
+</div>
+<div id="remark-2-2" class="callout callout--note" role="note">
+<div class="callout__label">
+Remark 2.2
+</div>
+<p>Continuous functions are also sometimes called continuous maps. Mathematically, there is no distinction between the two terminologies.</p>
+</div>
+<div id="remark-2-3" class="callout callout--note" role="note">
+<div class="callout__label">
+Remark 2.3
+</div>
+<p>If <span class="math inline">f: X \to Y</span> is continuous, and <span class="math inline">K</span> is any subset of <span class="math inline">X</span>, then the restriction <span class="math inline">f|_K : K \to Y</span> of <span class="math inline">f</span> to <span class="math inline">K</span> is also continuous.</p>
+</div>
+<div id="theorem-2-4" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 2.4 <span class="callout__title">Continuity preserves convergence</span>
+</div>
+<p>Suppose that <span class="math inline">(X,d_X)</span> and <span class="math inline">(Y,d_Y)</span> are metric spaces. Let <span class="math inline">f: X \to Y</span> be a function, and let <span class="math inline">x_0 \in X</span> be a point in <span class="math inline">X</span>. Then the following three statements are logically equivalent:</p>
+<ol type="i">
+<li><p><span class="math inline">f</span> is continuous at <span class="math inline">x_0</span>.</p></li>
+<li><p>Whenever <span class="math inline">(x^{(n)})_{n=m}^\infty</span> is a sequence in <span class="math inline">X</span> which converges to <span class="math inline">x_0</span> w.r.t the metric <span class="math inline">d_X</span>, the sequence <span class="math inline">(f(x^{(n)}))_{n=1}^\infty</span> converges to <span class="math inline">f(x_0)</span> w.r.t the metric <span class="math inline">d_Y</span>.</p></li>
+<li><p>For every open set <span class="math inline">V \subset Y</span> that contains <span class="math inline">f(x_0)</span>, there exists an open set <span class="math inline">U \subset X</span> containing <span class="math inline">x_0</span> such that <span class="math inline">f(U) \subseteq V</span>.</p></li>
+</ol>
+</div>
+<div id="theorem-2-5" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 2.5
+</div>
+<p>Let <span class="math inline">(X,d_X)</span> be a metric space, and let <span class="math inline">(Y,d_Y)</span> be another metric space. Let <span class="math inline">f: X \to Y</span> be a function. Then the following four statements are equivalent:</p>
+<ol type="i">
+<li><p><span class="math inline">f</span> is continuous.</p></li>
+<li><p>Whenever <span class="math inline">(x^{(n)})_{n=1}^\infty</span> is a sequence in <span class="math inline">X</span> which converges to some point <span class="math inline">x_0 \in X</span> w.r.t the metric <span class="math inline">d_X</span>, the sequence <span class="math inline">(f(x^{(n)}))_{n=1}^\infty</span> converges to <span class="math inline">f(x_0)</span> w.r.t the metric <span class="math inline">d_Y</span>.</p></li>
+<li><p>Whenever <span class="math inline">V</span> is an open set in <span class="math inline">Y</span>, the set <span class="math inline">f^{-1}(V) := \{x \in X \mid f(x)
+                  \in V\}</span> is an open set in <span class="math inline">X</span>.</p></li>
+<li><p>Whenever <span class="math inline">F</span> is a closed set in <span class="math inline">Y</span>, the set <span class="math inline">f^{-1}(F) := \{x \in X \mid f(x)
+                  \in F\}</span> is a closed set in <span class="math inline">X</span>.</p></li>
+</ol>
+</div>
+<div id="corollary-2-1-7" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Corollary 2.6 <span class="callout__title">Continuity preserved by composition</span>
+</div>
+<p>Let <span class="math inline">(X,d_X), (Y,d_Y)</span>, and <span class="math inline">(Z,d_Z)</span> be metric spaces.</p>
+<ol type="i">
+<li><p>If <span class="math inline">f : X \to Y</span> is continuous at a point <span class="math inline">x_0 \in X</span>, and <span class="math inline">g: Y \to Z</span> is continuous at <span class="math inline">f(x_0)</span>, then the composition <span class="math inline">g \circ f : X \to Z</span>, defined by <span class="math inline">g \circ f(x) := g(f(x))</span>, is continuous at <span class="math inline">x_0</span>.</p></li>
+<li><p>If <span class="math inline">f : X \to Y</span> is continuous, and <span class="math inline">g: Y \to Z</span> is continuous, then <span class="math inline">g \circ
+                  f: X \to Z</span> is also continuous.</p></li>
+</ol>
+</div>
+<div id="example-2-7" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 2.7
+</div>
+<p>If <span class="math inline">f : X \to \mathbb{R}</span> is a continuous function, then the function <span class="math inline">f^2 : X \to \mathbb{R}</span> defined by <span class="math inline">f^2(x) := f(x)^2</span> is automatically continuous also. This is because we have <span class="math inline">f^2 = g \circ f</span>, were <span class="math inline">g : \mathbb{R}\to \mathbb{R}</span> is the squaring function <span class="math inline">g(x) := x^2</span>, and <span class="math inline">g</span> is a continuous function.</p>
+</div>
+<h2 id="continuity-and-product-spaces"><span class="secnum">2.2</span> Continuity and product spaces</h2>
+<p>Given two functions <span class="math inline">f: X \to Y</span> and <span class="math inline">G : X \to Z</span>, one can define their direct sum <span class="math inline">f \oplus g : X \to Y \times Z</span> defined by <span class="math inline">f \oplus g(x) := (f(x),g(x))</span>, i.e., this is the function taking values in the Cartesian product <span class="math inline">Y \times Z</span> whose first co-ordinate is <span class="math inline">f(x)</span> and whose second co-ordinate is <span class="math inline">g(x)</span>. For instance, if <span class="math inline">f: \mathbb{R}\to \mathbb{R}</span> is the function <span class="math inline">f(x) := x^2 + 3</span>, and <span class="math inline">g: \mathbb{R}\to
+    \mathbb{R}</span> is the function <span class="math inline">g(x) = 4x</span>, then <span class="math inline">f \oplus g : \mathbb{R}\to \mathbb{R}^2</span> is the function <span class="math inline">f \oplus g(x) := (x^2 +3, 4x)</span>. The direct sum operation preserves continuity:</p>
+<div id="lemma-2-2-1" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Lemma 2.8
+</div>
+<p>Let <span class="math inline">f : X \to \mathbb{R}</span> and <span class="math inline">g: X \to \mathbb{R}</span> be functions, and let <span class="math inline">f \oplus g: X \to \mathbb{R}^2</span> be their direct sum. We give <span class="math inline">\mathbb{R}^2</span> the Euclidean metric.</p>
+<ol type="i">
+<li><p>If <span class="math inline">x_0 \in X</span>, then <span class="math inline">f</span> and <span class="math inline">g</span> are both continuous functions at <span class="math inline">x_0</span> iff <span class="math inline">f
+                  \oplus g</span> is continuous at <span class="math inline">x_0</span>.</p></li>
+<li><p><span class="math inline">f</span> and <span class="math inline">g</span> are both continuous iff <span class="math inline">f \oplus g</span> is continuous.</p></li>
+</ol>
+</div>
+<div id="lemma-2-2-2" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Lemma 2.9
+</div>
+<p>The addition function <span class="math inline">(x,y) \mapsto x + y</span>, the subtraction function <span class="math inline">(x,y) \mapsto x - y</span>, the multiplication function <span class="math inline">(x,y) \mapsto xy</span>, the maximum function <span class="math inline">(x,y) \mapsto \text{max}(x,y)</span>, and the minimum function <span class="math inline">(x,y) \mapsto \text{min}(x,y)</span>, are all continuous functions from <span class="math inline">\mathbb{R}^2 \to \mathbb{R}</span>. The division function <span class="math inline">(x,y) \mapsto x/y</span> is a continuous function from <span class="math inline">\mathbb{R}\times \{\mathbb{R}\backslash \{0\}\} = \{ (x,y) \in \mathbb{R}^2 \mid y \neq 0\} \to \mathbb{R}</span>. For any real number <span class="math inline">c</span>, the function <span class="math inline">x \mapsto cx</span> is a continuous function from <span class="math inline">\mathbb{R}\to \mathbb{R}</span>.</p>
+</div>
+<p>Combining these lemmas we obtain</p>
+<div id="corollary-2-10" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Corollary 2.10
+</div>
+<p>Let <span class="math inline">(X,d)</span> be a metric space, let <span class="math inline">f : X \to \mathbb{R}</span> and <span class="math inline">g: X \to \mathbb{R}</span> be functions. Let <span class="math inline">c</span> be a real number.</p>
+<ol type="i">
+<li><p>If <span class="math inline">x_0 \in X</span> and <span class="math inline">f</span> and <span class="math inline">g</span> are continuous at <span class="math inline">x_0</span>, then the functions <span class="math inline">f+g : X \to \mathbb{R}</span>, <span class="math inline">f-g: X \to \mathbb{R}</span>, <span class="math inline">fg: X \to \mathbb{R}</span>, <span class="math inline">\text{max}(f,g) : X \to \mathbb{R}</span>, <span class="math inline">\text{min}(f,g) : X \to \mathbb{R}</span>, and <span class="math inline">cf: X \to \mathbb{R}</span> are also continuous at <span class="math inline">x_0</span>. If <span class="math inline">g(x) \neq 0</span> for all <span class="math inline">x \in X</span>, then <span class="math inline">f/g : X \to \mathbb{R}</span> is also continuous at <span class="math inline">x_0</span>.</p></li>
+<li><p>If <span class="math inline">f</span> and <span class="math inline">g</span> are continuous, then the functions <span class="math inline">f+g : X \to \mathbb{R}</span>, <span class="math inline">f-g : X \to \mathbb{R}</span>, <span class="math inline">fg : X \to \mathbb{R}</span>, <span class="math inline">\text{max}(f,g) : X \to \mathbb{R}</span>, <span class="math inline">\text{min}(f,g):X \to \mathbb{R}</span>, and <span class="math inline">cf : X \to \mathbb{R}</span> are also continuous at <span class="math inline">x_0</span>. If <span class="math inline">g(x) \neq 0</span> for all <span class="math inline">x \in X</span>, then <span class="math inline">f/g : X \to \mathbb{R}</span> is also continuous at <span class="math inline">x_0</span>.</p></li>
+</ol>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>We first prove (1). Since <span class="math inline">f</span> and <span class="math inline">g</span> are continuous at <span class="math inline">x_0</span>, then by Lemma <a href="#lemma-2-2-1">2.8</a> <span class="math inline">f \oplus g : X \to \mathbb{R}^2</span> is also continuous at <span class="math inline">x_0</span>. On the other hand, from Lemma <a href="#lemma-2-2-2">2.9</a> the function <span class="math inline">(x,y) \mapsto x+y</span> is continuous at every point in <span class="math inline">\mathbb{R}^2</span>, and in particular is continuous at <span class="math inline">f \oplus g(x_0)</span>. If we then compose these functions using Corollary <a href="#corollary-2-1-7">2.6</a> we conclude that <span class="math inline">f+g : X \to \mathbb{R}</span> is continuous. A similar argument gives the continuity of <span class="math inline">f-g, fg, \text{max}(f,g), \text{min}(f,g)</span> and <span class="math inline">cf</span>. To prove the claim for <span class="math inline">f/g</span>, we restrict the range of <span class="math inline">g</span> from <span class="math inline">\mathbb{R}\to \mathbb{R}\backslash \{0\}</span>, and then one can argue as before. The claim (2) follows immediately from (1).</p>
+</div>
+<h2 id="continuity-and-compactness"><span class="secnum">2.3</span> Continuity and compactness</h2>
+<div id="theorem-2-11" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 2.11 <span class="callout__title">Continuous maps preserve compactness</span>
+</div>
+<p>Let <span class="math inline">f : X \to Y</span> be a continuous map from one metric space <span class="math inline">(X,d_X)</span> to another <span class="math inline">(Y,d_Y)</span>. Let <span class="math inline">K \subseteq X</span> be any compact subset of <span class="math inline">X</span>. Then the image <span class="math inline">f(K) := \{f(x) \mid x \in K\}</span> of <span class="math inline">K</span> is also compact.</p>
+</div>
+<div id="proposition-2-12" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Proposition 2.12 <span class="callout__title">Maximum principle</span>
+</div>
+<p>Let <span class="math inline">(X,d)</span> be a compact metric space, and let <span class="math inline">f : X \to \mathbb{R}</span> be a continuous function. Then <span class="math inline">f</span> is bounded. Furthermore, <span class="math inline">f</span> attains its maximum at some point <span class="math inline">x_\text{max} \in X</span>, and also attains its minimum at some point <span class="math inline">x_\text{min} \in X</span>.</p>
+</div>
+<div id="remark-2-13" class="callout callout--note" role="note">
+<div class="callout__label">
+Remark 2.13
+</div>
+<p>This principle can fail if <span class="math inline">X</span> is not compact.</p>
+</div>
+<p>Another advantage of continuous functions on compact sets is that they are uniformly continuous.</p>
+<div id="definition-2-14" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 2.14 <span class="callout__title">Uniform continuity</span>
+</div>
+<p>Let <span class="math inline">f : X \to Y</span> be a map from one metric space <span class="math inline">(X,d_X)</span> to another <span class="math inline">(Y,d_Y)</span>. We say that <span class="math inline">f</span> is uniformly continuous if, for every <span class="math inline">\varepsilon &gt; 0</span>, there exists a <span class="math inline">\delta &gt; 0</span> such that <span class="math inline">d_Y(f(x), f(x&#39;)) &lt; \varepsilon</span> whenever <span class="math inline">x,x&#39; \in X</span> are such that <span class="math inline">d_X(x,x&#39;) &lt; \delta</span>.</p>
+</div>
+<p>Every uniformly continuous function is continuous, but not conversely.</p>
+<div id="theorem-2-15" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 2.15
+</div>
+<p>Let <span class="math inline">(X,d_X)</span> and <span class="math inline">(Y,d_Y)</span> be metric spaces, and suppose that <span class="math inline">(X,d_X)</span> is compact. If <span class="math inline">f : X \to Y</span> is a function, then <span class="math inline">f</span> is continuous if and only if it is uniformly continuous.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>If <span class="math inline">f</span> is uniformly continuous then it is also continuous. Now suppose that <span class="math inline">f</span> is continuous. Fix <span class="math inline">\varepsilon &gt; 0</span>. For every <span class="math inline">x_0 \in X</span>, the function <span class="math inline">f</span> is continuous at <span class="math inline">x_0</span>. Thus there exists a <span class="math inline">\delta(x_0) &gt; 0</span>, depending on <span class="math inline">x_0</span>, such that <span class="math inline">d_Y(f(x),f(x_0)) &lt; \varepsilon/2</span> whenever <span class="math inline">d_X(x,x_0) &lt; \delta(x_0)</span>. In particular, by the triangle inequality this implies that <span class="math inline">d_Y(f(x),f(x&#39;)) &lt; \varepsilon</span> whenever <span class="math inline">x \in B_{(X,d_X)} (x_0, \delta(x_0)/2)</span> and <span class="math inline">d_X(x&#39;,x) &lt; \delta(x_0)/2</span>.</p>
+<p>Now consider the (possibly infinite) collection of balls <span class="math display">\{B_{(X,d_X)} (x_0, \delta(x_0)/2) \mid x_0 \in X\}.</span> Each ball in this collection is of course open, and the union of all these balls covers <span class="math inline">X</span>, since each point <span class="math inline">x_0 \in X</span> is contained in its own ball <span class="math inline">B_{(X,d_X)} (x_0, \delta(x_0)/2)</span>. Hence, there exist a finite number of points <span class="math inline">x_1, \ldots, x_n</span> such that the balls <span class="math inline">B_{(X,d_X)} (x_j, \delta(x_j)/2)</span> for <span class="math inline">j = 1, \ldots, n</span> cover <span class="math inline">X</span>: <span class="math display">X \subseteq \bigcup_{j=1}^n B_{(X,d_X)}(x_j, \delta(x_j)/2).</span> Now let <span class="math inline">\delta := \min_{j=1}^n \delta(x_j)/2</span>. Since each of the <span class="math inline">\delta(x_j)</span> are positive, and there are only a finite number of <span class="math inline">j</span>, we see that <span class="math inline">\delta &gt; 0</span>. Now let <span class="math inline">x,x&#39;</span> be any two points in <span class="math inline">X</span> such that <span class="math inline">d_X(x,x&#39;) &lt; \delta</span>. Since the balls <span class="math inline">B_{(X,d_X)}(x_j, \delta(x_j)/2)</span> cover <span class="math inline">X</span>, we see that there must exist <span class="math inline">1 \leq j \leq n</span> such that <span class="math inline">x \in B_{(X,d_X)}(x_j,\delta(x_j)/2)</span>. Since <span class="math inline">d_X(x,x&#39;) &lt; \delta</span>, we have <span class="math inline">d_X(x,x&#39;) &lt; \delta(x_j)/2</span>, and so by the previous discussion we have <span class="math inline">d_Y(f(x), f(x&#39;)) &lt; \varepsilon</span>. We have thus found a <span class="math inline">\delta</span> such that <span class="math inline">d_Y(f(x),f(x&#39;)) &lt; \varepsilon</span> whenever <span class="math inline">d(x,x&#39;) &lt; \delta</span>, and this proves uniform continuity as desired.</p>
+</div>

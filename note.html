@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Note | Shreas's Notes</title>
+  <meta name="description" content="Lecture notes from a math and computer science double major.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Shreas's Notes">
+  <meta property="og:description" content="Lecture notes from a math and computer science double major. Free to read.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Shreas's Notes">
+  <meta property="og:image" content="https://shreas173.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Shreas's Notes: a manga-style splash page with a meter reading 100%">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/reader.css">
+  <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+  <link rel="modulepreload" href="/assets/js/markdown.js">
+  <script>document.documentElement.classList.add("js");try{if(localStorage.getItem("motion")==="paused")document.documentElement.classList.add("motion-paused")}catch(e){}</script>
+  <script type="module" src="/assets/js/reader.js"></script>
+</head>
+<body class="reader-page">
+  <a class="skip-link" href="#note-body">Skip to the note</a>
+
+  <svg class="fx-defs" aria-hidden="true" focusable="false">
+    <filter id="ink-wobble" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="11" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="paper-halo" x="-4%" y="-12%" width="108%" height="124%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="9" result="grown"/>
+      <feFlood flood-color="#ffffff"/>
+      <feComposite in2="grown" operator="in" result="halo"/>
+      <feMerge><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </svg>
+
+  <header class="masthead">
+    <a class="wordmark" href="/">Shreas's Notes</a>
+    <nav aria-label="Main">
+      <a href="/?subject=math#library">Math</a>
+      <a href="/?subject=cs#library">CS</a>
+      <a href="https://github.com/Shreas173/Shreas173.github.io">GitHub</a>
+    </nav>
+  </header>
+
+  <main class="reader">
+    <a class="back" href="/#library">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      All notes
+    </a>
+
+    <header class="chapter is-loading">
+      <svg class="chapter__lines" aria-hidden="true" focusable="false"></svg>
+      <p class="sfx chapter__splash" aria-hidden="true"></p>
+      <div class="chapter__stamp"></div>
+      <p class="chapter__kicker"></p>
+      <h1 class="chapter__title" id="note-title">Loading note</h1>
+      <p class="chapter__tagline"></p>
+      <p class="chapter__meta"></p>
+    </header>
+
+    <noscript><p class="caption">Notes open here with JavaScript. Without it, every note is in the <a href="https://github.com/Shreas173/Shreas173.github.io/tree/main/notes">notes folder on GitHub</a>.</p></noscript>
+
+    <div class="reader__layout" hidden>
+      <nav class="toc" aria-label="On this page" hidden>
+        <details>
+          <summary>Contents</summary>
+          <h2 class="toc__heading">On this page</h2>
+          <ol></ol>
+        </details>
+      </nav>
+      <article class="prose" id="note-body" tabindex="-1"></article>
+    </div>
+
+    <section class="pdf-view" id="pdf-view" aria-label="PDF" tabindex="-1" hidden>
+      <div class="pdf-view__actions"></div>
+      <div class="pdf-view__frame"></div>
+    </section>
+  </main>
+
+  <div class="meter meter--reader" data-level="low" aria-hidden="true" hidden>
+    <div class="meter__burst"></div>
+    <div class="meter__spirit"></div>
+    <span class="meter__value">0%</span>
+    <span class="meter__label">read</span>
+    <p class="sfx meter__sfx">ドンッ</p>
+  </div>
+
+  <footer class="site-footer">
+    <p class="visually-hidden">Notes by Shreas, written for courses in mathematics and computer science.</p>
+    <p class="footer-ja" lang="ja" aria-hidden="true" title="Notes by Shreas, written for courses in mathematics and computer science.">数学と計算機科学の講義のために書いた、<span class="footer-ja__name">Shreas</span>のノート。</p>
+    <p>Found a mistake? <a href="https://github.com/Shreas173/Shreas173.github.io/issues">Open an issue on GitHub</a></p>
+    <p><button class="motion-toggle" type="button" aria-pressed="false">Pause animation</button></p>
+  </footer>
+</body>
+</html>

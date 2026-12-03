@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes Studio</title>
+  <meta name="robots" content="noindex">
+  <meta name="studio-token" content="__STUDIO_TOKEN__">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="studio.css">
+  <script>document.documentElement.classList.add("js");try{if(localStorage.getItem("motion")==="paused")document.documentElement.classList.add("motion-paused")}catch(e){}</script>
+  <script type="module" src="studio.js"></script>
+</head>
+<body>
+  <svg class="fx-defs" aria-hidden="true" focusable="false">
+    <filter id="ink-wobble" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="11" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <header class="masthead">
+    <a class="wordmark" href="/" target="_blank">Shreas's Notes</a>
+    <nav aria-label="Studio">
+      <a href="/#library" target="_blank">Library</a>
+      <button class="masthead__stop" id="stop" type="button" hidden>Stop the studio</button>
+    </nav>
+  </header>
+
+  <main class="studio" id="main">
+    <div class="studio__head">
+      <h1 class="studio__title">Add a LaTeX note</h1>
+      <p class="studio__lede">Drop a project written with mangamath. Each chapter becomes a page on the site, like the other notes, and the PDF stays as a download.</p>
+    </div>
+
+    <div class="notice" id="offline" hidden>
+      <p class="notice__title">The studio isn't running</p>
+      <p>This page works only on your own computer, while the studio runs there. Open <strong>Notes Studio</strong> from the app menu, or run this in the site's folder:</p>
+      <pre><code>python3 scripts/studio.py</code></pre>
+    </div>
+
+    <section class="step step--drop" id="step-drop" aria-labelledby="drop-title" hidden>
+      <h2 class="step__title" id="drop-title"><span class="step__n" aria-hidden="true">1</span>The project</h2>
+      <div class="dropzone" id="drop">
+        <svg class="dropzone__lines" id="drop-lines" aria-hidden="true" focusable="false"></svg>
+        <span class="web web--dropzone" id="drop-web" aria-hidden="true"></span>
+        <p class="dropzone__big" id="drop-big">Drop the project folder here</p>
+        <p class="dropzone__small">The folder with <code>main.tex</code>, <code>chapters/</code>, <code>macros.tex</code> and <code>mangamath.cls</code>. A .zip of it works too.</p>
+        <div class="dropzone__buttons">
+          <button class="btn btn--ink" id="pick-folder" type="button">Choose folder</button>
+          <button class="btn" id="pick-zip" type="button">Choose .zip</button>
+        </div>
+        <input type="file" id="folder-input" webkitdirectory multiple hidden>
+        <input type="file" id="zip-input" accept=".zip,application/zip" hidden>
+      </div>
+      <p class="upload-status" id="upload-status" role="status"></p>
+    </section>
+
+    <section class="step step--check" id="step-check" aria-labelledby="check-title" hidden>
+      <h2 class="step__title" id="check-title" tabindex="-1"><span class="step__n" aria-hidden="true">2</span>Check it and name it</h2>
+
+      <div class="found">
+        <div class="found__cover">
+          <p class="found__kicker" id="found-kicker"></p>
+          <p class="found__title" id="found-title"></p>
+          <p class="found__sub" id="found-sub"></p>
+        </div>
+        <div class="found__body">
+          <p class="found__label" id="found-count"></p>
+          <ol class="found__chapters" id="found-chapters"></ol>
+          <ul class="checks" id="checks"></ul>
+        </div>
+      </div>
+
+      <div class="problems" id="problems" role="alert" hidden>
+        <p class="problems__title">Fix these in the project, then drop it again</p>
+        <ul id="problem-list"></ul>
+      </div>
+
+      <form class="form" id="form" novalidate hidden>
+        <fieldset class="form__group">
+          <legend>Where it goes</legend>
+          <div class="choices" role="radiogroup" aria-label="New or replace">
+            <label class="choice"><input type="radio" name="mode" value="new" checked><span>New note</span></label>
+            <label class="choice"><input type="radio" name="mode" value="replace"><span>Replace a note</span></label>
+          </div>
+
+          <div class="field" id="field-replace" hidden>
+            <label for="replace">Note to replace</label>
+            <select id="replace"></select>
+          </div>
+
+          <div class="form__row" id="new-fields">
+            <div class="field">
+              <span class="field__label" id="subject-label">Subject</span>
+              <div class="choices" role="radiogroup" aria-labelledby="subject-label">
+                <label class="choice"><input type="radio" name="subject" value="math" checked><span>Math</span></label>
+                <label class="choice"><input type="radio" name="subject" value="cs"><span>CS</span></label>
+              </div>
+            </div>
+            <div class="field field--grow">
+              <label for="name">File name</label>
+              <input id="name" name="name" autocomplete="off" spellcheck="false" required aria-describedby="name-hint name-error">
+              <p class="field__error" id="name-error" hidden></p>
+            </div>
+          </div>
+          <p class="field__hint path" id="name-hint"></p>
+
+          <label class="tick" id="pdf-field" hidden><input type="checkbox" id="pdf" checked> Rebuild the PDF too</label>
+        </fieldset>
+
+        <fieldset class="form__group">
+          <legend>Library panel</legend>
+          <p class="field__hint">What the note's panel in the library shows. You can change these later in the note's <code>.yml</code> file.</p>
+          <div class="field">
+            <label for="title">Title</label>
+            <input id="title" name="title" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="course">Course</label>
+            <input id="course" name="course" autocomplete="off" placeholder="MAT321, Fall 2026">
+          </div>
+          <div class="field">
+            <label for="summary">Summary</label>
+            <textarea id="summary" name="summary" rows="3"></textarea>
+          </div>
+          <div class="form__row">
+            <div class="field field--grow">
+              <label for="tags">Tags</label>
+              <input id="tags" name="tags" autocomplete="off" aria-describedby="tags-hint" placeholder="metric spaces, topology">
+              <p class="field__hint" id="tags-hint">Separate them with commas.</p>
+            </div>
+            <div class="field">
+              <label for="date">Date</label>
+              <input id="date" name="date" type="date" aria-describedby="date-hint">
+              <p class="field__hint" id="date-hint">Empty: the date of its last commit.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form__go">
+          <button class="btn btn--ink btn--go" type="submit" id="convert">Convert</button>
+          <p class="field__error" id="form-error" role="alert" hidden></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="step step--run" id="step-run" aria-labelledby="run-title" hidden>
+      <h2 class="step__title" id="run-title" tabindex="-1"><span class="step__n" aria-hidden="true">3</span><span id="run-heading">Converting</span></h2>
+      <div class="run">
+        <div class="meter run__meter" id="meter" data-level="unknown">
+          <span class="meter__value" aria-hidden="true">???%</span>
+        </div>
+        <p class="run__label" id="run-label" role="status">Starting</p>
+      </div>
+
+      <div class="problems" id="run-error" role="alert" hidden>
+        <p class="problems__title">The conversion stopped</p>
+        <p class="problems__detail" id="run-error-text"></p>
+        <p>Nothing on the site changed. Fix the LaTeX, then drop the project again.</p>
+      </div>
+
+      <div class="result" id="result" hidden>
+        <p class="result__title" id="result-title"></p>
+        <p class="result__facts" id="result-facts"></p>
+        <div class="result__warnings" id="result-warnings" hidden>
+          <p><strong>Worth a look:</strong></p>
+          <ul id="warning-list"></ul>
+        </div>
+        <div class="result__actions">
+          <a class="btn btn--ink" id="open-note" target="_blank">Open the note</a>
+          <button class="btn" id="again" type="button">Add another</button>
+        </div>
+        <div class="publish">
+          <h3 class="publish__title">Put it online</h3>
+          <p>The note is only on this computer so far. To publish it, commit these files and push:</p>
+          <pre class="publish__code" tabindex="0"><code id="git-lines"></code></pre>
+          <button class="btn btn--small" id="copy" type="button">Copy the commands</button>
+        </div>
+      </div>
+
+      <details class="log" id="log-box">
+        <summary>Importer output</summary>
+        <pre class="log__text" id="log" tabindex="0"></pre>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

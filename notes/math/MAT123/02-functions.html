@@ -1,0 +1,179 @@
+<h2 id="introduction"><span class="secnum">1.1</span> Introduction</h2>
+<p><span class="math display">\mathbb{R} = \text{Rational Numbers} \cup \text{Irrational Numbers}</span></p>
+<p>Real Number Set is an uncountably infinite set.</p>
+<div id="def-function" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 1.1 <span class="callout__title">Function</span>
+</div>
+<ol type="i">
+<li><p>Function is a relation.</p></li>
+<li><p>All the elements of the domain must be related to the elements of the co-domain.</p></li>
+<li><p>For all <span class="math inline">a \in A</span> there exists an element <span class="math inline">b \in B</span> such that <span class="math inline">(a,b) \in f</span>.</p></li>
+</ol>
+<p><span class="math display">\forall \: a \in A \: \exists \: b \in B : (a,b) \in f</span> For <span class="math inline">a \in A</span> if there exists <span class="math inline">(b,c) \in B</span> such that <span class="math inline">(a,b) \in f</span> and <span class="math inline">(a,c) \in f</span> then <span class="math inline">b=c</span>.</p>
+</div>
+<div id="example-1-2" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 1.2
+</div>
+<ol type="i">
+<li><p><span class="math inline">f: \mathbb{R} \xrightarrow{} \mathbb{R} \: f(x) = x</span></p></li>
+<li><p><span class="math inline">f: \mathbb{R} \xrightarrow{} \mathbb{R} \: f(x) = x^2</span></p></li>
+<li><p><span class="math inline">f: \mathbb{R} \xrightarrow{} \mathbb{R} \: f(x) = |x|</span></p></li>
+</ol>
+</div>
+<h2 id="injective-functions"><span class="secnum">1.2</span> Injective functions</h2>
+<div id="def-injective" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 1.3 <span class="callout__title">Injective</span>
+</div>
+<p>If <span class="math inline">f(x) = f(y)</span> then <span class="math inline">x=y</span>.</p>
+</div>
+<figure id="figure-1-1">
+<img src="/notes/math/MAT123/fig/13.svg" width="310" height="158" loading="lazy" alt="An injective function." />
+<figcaption><span class="figure__label">Figure 1.1</span> An injective function.</figcaption>
+</figure>
+<div id="ex-square-not-injective" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 1.4
+</div>
+<p><span class="math display">\begin{aligned}
+    f(x)        &amp; = f(y)                            \\
+    x^2         &amp; = y^2                             \\
+    x^2 - y^2   &amp; = 0                               \\
+    (x+y)(x-y)  &amp; = 0                               \\
+    x = y \: \text{or}  \: x &amp; = -y
+\end{aligned}</span> Therefore <span class="math inline">f(x) = x^2</span> is not injective.</p>
+</div>
+<h2 id="surjective-functions"><span class="secnum">1.3</span> Surjective functions</h2>
+<div id="def-surjective" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 1.5 <span class="callout__title">Surjective</span>
+</div>
+<p><span class="math display">f: A \xrightarrow[]{} B</span> <span class="math display">f(A) = B</span></p>
+</div>
+<figure id="figure-1-2">
+<img src="/notes/math/MAT123/fig/14.svg" width="310" height="158" loading="lazy" alt="A surjective function." />
+<figcaption><span class="figure__label">Figure 1.2</span> A surjective function.</figcaption>
+</figure>
+<h2 id="bijective-functions"><span class="secnum">1.4</span> Bijective functions</h2>
+<div id="def-bijective" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 1.6 <span class="callout__title">Bijective</span>
+</div>
+<p>Both injective and surjective.</p>
+</div>
+<h2 id="inverse-function"><span class="secnum">1.5</span> Inverse function</h2>
+<p>If a function is bijective then there exists an inverse of that function. <a href="/note.html?n=math/MAT123&amp;ch=6">Chapter 6</a> comes back to this.</p>
+<h2 id="graphs-of-functions"><span class="secnum">1.6</span> Graphs of functions</h2>
+<div class="graphpair">
+<figure id="figure-1-3">
+<img src="/notes/math/MAT123/fig/01.svg" width="250" height="180" loading="lazy" alt="f(x) = x" />
+<figcaption><span class="figure__label">Figure 1.3</span> <span class="math inline">f(x) = x</span></figcaption>
+</figure>
+<figure id="figure-1-4">
+<img src="/notes/math/MAT123/fig/02.svg" width="250" height="206" loading="lazy" alt="f(x)=x^2" />
+<figcaption><span class="figure__label">Figure 1.4</span> <span class="math inline">f(x)=x^2</span></figcaption>
+</figure>
+</div>
+<div class="graphpair">
+<figure id="figure-1-5">
+<img src="/notes/math/MAT123/fig/03.svg" width="250" height="180" loading="lazy" alt="f(x) = x^3" />
+<figcaption><span class="figure__label">Figure 1.5</span> <span class="math inline">f(x) = x^3</span></figcaption>
+</figure>
+<figure id="figure-1-6">
+<img src="/notes/math/MAT123/fig/04.svg" width="250" height="210" loading="lazy" alt="f(x) = x^4" />
+<figcaption><span class="figure__label">Figure 1.6</span> <span class="math inline">f(x) = x^4</span></figcaption>
+</figure>
+</div>
+<div class="graphpair">
+<figure id="figure-1-7">
+<img src="/notes/math/MAT123/fig/05.svg" width="250" height="180" loading="lazy" alt="f(x) = x^5" />
+<figcaption><span class="figure__label">Figure 1.7</span> <span class="math inline">f(x) = x^5</span></figcaption>
+</figure>
+<figure id="figure-1-8">
+<img src="/notes/math/MAT123/fig/06.svg" width="250" height="202" loading="lazy" alt="f(x) = \frac{1}{x}" />
+<figcaption><span class="figure__label">Figure 1.8</span> <span class="math inline">f(x) = \frac{1}{x}</span></figcaption>
+</figure>
+</div>
+<figure id="figure-1-9">
+<img src="/notes/math/MAT123/fig/15.svg" width="628" height="190" loading="lazy" alt="f(x) = \sin{x}" />
+<figcaption><span class="figure__label">Figure 1.9</span> <span class="math inline">f(x) = \sin{x}</span></figcaption>
+</figure>
+<figure id="figure-1-10">
+<img src="/notes/math/MAT123/fig/16.svg" width="628" height="190" loading="lazy" alt="f(x) = \cos{x} = \sin{(\frac{\pi}{2}-x)}" />
+<figcaption><span class="figure__label">Figure 1.10</span> <span class="math inline">f(x) = \cos{x} = \sin{(\frac{\pi}{2}-x)}</span></figcaption>
+</figure>
+<div class="graphpair">
+<figure id="figure-1-11">
+<img src="/notes/math/MAT123/fig/07.svg" width="250" height="216" loading="lazy" alt="f(x)=x^2+2" />
+<figcaption><span class="figure__label">Figure 1.11</span> <span class="math inline">f(x)=x^2+2</span></figcaption>
+</figure>
+<figure id="figure-1-12">
+<img src="/notes/math/MAT123/fig/08.svg" width="274" height="206" loading="lazy" alt="f(x) = {(x-2)}^2" />
+<figcaption><span class="figure__label">Figure 1.12</span> <span class="math inline">f(x) = {(x-2)}^2</span></figcaption>
+</figure>
+</div>
+<div class="graphpair">
+<figure id="figure-1-13">
+<img src="/notes/math/MAT123/fig/09.svg" width="250" height="180" loading="lazy" alt="f(x)=x^3-3x" />
+<figcaption><span class="figure__label">Figure 1.13</span> <span class="math inline">f(x)=x^3-3x</span></figcaption>
+</figure>
+<figure id="figure-1-14">
+<img src="/notes/math/MAT123/fig/10.svg" width="250" height="206" loading="lazy" alt="f(x) =|{x}|" />
+<figcaption><span class="figure__label">Figure 1.14</span> <span class="math inline">f(x) =|{x}|</span></figcaption>
+</figure>
+</div>
+<div class="graphpair">
+<figure id="figure-1-15">
+<img src="/notes/math/MAT123/fig/11.svg" width="251" height="217" loading="lazy" alt="f(x) = e^x" />
+<figcaption><span class="figure__label">Figure 1.15</span> <span class="math inline">f(x) = e^x</span></figcaption>
+</figure>
+<figure id="figure-1-16">
+<img src="/notes/math/MAT123/fig/12.svg" width="293" height="180" loading="lazy" alt="f(x) = \ln(x)" />
+<figcaption><span class="figure__label">Figure 1.16</span> <span class="math inline">f(x) = \ln(x)</span></figcaption>
+</figure>
+</div>
+<figure id="figure-1-17">
+<img src="/notes/math/MAT123/fig/17.svg" width="618" height="247" loading="lazy" alt="f(x) = \sin{(\frac{1}{x})}" />
+<figcaption><span class="figure__label">Figure 1.17</span> <span class="math inline">f(x) = \sin{(\frac{1}{x})}</span></figcaption>
+</figure>
+<figure id="figure-1-18">
+<img src="/notes/math/MAT123/fig/18.svg" width="596" height="247" loading="lazy" alt="f(x) = x\sin{(\frac{1}{x})}" />
+<figcaption><span class="figure__label">Figure 1.18</span> <span class="math inline">f(x) = x\sin{(\frac{1}{x})}</span></figcaption>
+</figure>
+<figure id="figure-1-19">
+<img src="/notes/math/MAT123/fig/19.svg" width="596" height="247" loading="lazy" alt="f(x) = x^2\sin{(\frac{1}{x})}" />
+<figcaption><span class="figure__label">Figure 1.19</span> <span class="math inline">f(x) = x^2\sin{(\frac{1}{x})}</span></figcaption>
+</figure>
+<div id="ex-piecewise" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 1.7
+</div>
+<p><span class="math display">f(x) = \begin{cases}
+        x^2 &amp; \text{if } x \geq -1 \\
+        1   &amp; \text{if } x &lt; -1
+    \end{cases}</span></p>
+<div class="center">
+<p><img src="/notes/math/MAT123/fig/20.svg" width="357" height="263" alt="image" /></p>
+</div>
+</div>
+<div id="ex-xsin" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 1.8
+</div>
+<p><span class="math display">f(x) = \sin{\frac{1}{x}} \mid f: \mathbb{R} \backslash \{0\} \xrightarrow{} \mathbb{R}</span> <span class="math display">\begin{aligned}
+    |x|                                    &amp; &lt; a            \\
+    -a &lt; x                                 &amp; &lt; a            \\
+    -\frac{1}{10} &lt; x \sin{\frac{1}{x}}    &amp; &lt; \frac{1}{10} \\
+    |\sin{\frac{1}{x}}|                    &amp; \leq 1         \\
+    |x| |\sin{\frac{1}{x}}| \leq |x| = |x| &amp; &lt; \frac{1}{10} \\
+    |x \sin{\frac{1}{x}}|                  &amp; &lt; \frac{1}{10} \\
+    \therefore -\frac{1}{10} &lt; x           &amp; &lt; \frac{1}{10}
+\end{aligned}</span> <span class="math display">\begin{aligned}
+    -\frac{1}{100} &lt; x^2 \sin{\frac{1}{x}}                                 &amp; &lt; \frac{1}{100} \\
+    |\sin{\frac{1}{x}}|                                                    &amp; \leq 1          \\
+    |x^2| |\sin{\frac{1}{x}}| \leq |x^2| = |x^2| &lt; \frac{1}{100} = {|x|}^2 &amp; &lt; \frac{1}{100} \\
+    \therefore -\frac{1}{10} &lt; x                                           &amp; &lt; \frac{1}{10}
+\end{aligned}</span></p>
+</div>

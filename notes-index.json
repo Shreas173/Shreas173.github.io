@@ -1,0 +1,192 @@
+[
+  {
+    "id": "math/Real-Analysis-II",
+    "path": "notes/math/Real-Analysis-II.pdf",
+    "type": "web",
+    "subject": "math",
+    "title": "Analysis II",
+    "course": "Following Terence Tao",
+    "summary": "Metric spaces, point-set topology, completeness and compactness, and continuous functions on metric spaces.",
+    "tags": [
+      "real analysis",
+      "metric spaces",
+      "topology",
+      "compactness",
+      "Tao"
+    ],
+    "updated": "2026-12-03",
+    "size": "417 KB",
+    "book": "notes/math/Real-Analysis-II/book.json",
+    "pdf": "notes/math/Real-Analysis-II.pdf",
+    "chapters": [
+      {
+        "key": "1",
+        "number": "1",
+        "title": "Metric Spaces"
+      },
+      {
+        "key": "2",
+        "number": "2",
+        "title": "Continuous functions on metric spaces"
+      }
+    ],
+    "minutes": 34
+  },
+  {
+    "id": "math/MAT123",
+    "path": "notes/math/MAT123.pdf",
+    "type": "web",
+    "subject": "math",
+    "title": "Calculus I",
+    "course": "MAT123, Fall 2024",
+    "summary": "Functions and their inverses, limits, continuity, least upper bounds, derivatives and integrals.",
+    "tags": [
+      "calculus",
+      "functions",
+      "limits",
+      "continuity",
+      "derivatives",
+      "integrals"
+    ],
+    "updated": "2026-12-03",
+    "size": "522 KB",
+    "book": "notes/math/MAT123/book.json",
+    "pdf": "notes/math/MAT123.pdf",
+    "chapters": [
+      {
+        "key": "course-contents",
+        "number": "",
+        "title": "Course Contents"
+      },
+      {
+        "key": "1",
+        "number": "1",
+        "title": "Functions"
+      },
+      {
+        "key": "2",
+        "number": "2",
+        "title": "Limits"
+      },
+      {
+        "key": "3",
+        "number": "3",
+        "title": "Continuity"
+      },
+      {
+        "key": "4",
+        "number": "4",
+        "title": "Three Hard Theorems"
+      },
+      {
+        "key": "5",
+        "number": "5",
+        "title": "Derivatives"
+      },
+      {
+        "key": "6",
+        "number": "6",
+        "title": "Inverse Functions"
+      },
+      {
+        "key": "7",
+        "number": "7",
+        "title": "Integrals"
+      }
+    ],
+    "minutes": 23
+  },
+  {
+    "id": "math/Linear-Algebra",
+    "path": "notes/math/Linear-Algebra.pdf",
+    "type": "web",
+    "subject": "math",
+    "title": "Linear Algebra",
+    "course": "Lecture notes, 2025",
+    "summary": "A condensed companion to Hoffman and Kunze, covering linear equations and vector spaces. Best read after the book.",
+    "tags": [
+      "linear algebra",
+      "Hoffman Kunze",
+      "linear equations",
+      "vector spaces"
+    ],
+    "updated": "2026-12-03",
+    "size": "468 KB",
+    "book": "notes/math/Linear-Algebra/book.json",
+    "pdf": "notes/math/Linear-Algebra.pdf",
+    "chapters": [
+      {
+        "key": "preface",
+        "number": "",
+        "title": "Preface"
+      },
+      {
+        "key": "1",
+        "number": "1",
+        "title": "Linear Equations"
+      },
+      {
+        "key": "2",
+        "number": "2",
+        "title": "Vector Spaces"
+      },
+      {
+        "key": "bibliography",
+        "number": "",
+        "title": "Bibliography"
+      }
+    ],
+    "minutes": 63
+  },
+  {
+    "id": "math/Linear_Alg_Notes_and_Problems",
+    "path": "notes/math/Linear_Alg_Notes_and_Problems.pdf",
+    "type": "web",
+    "subject": "math",
+    "title": "Linear Algebra: Notes and Problems",
+    "course": "September 2025",
+    "summary": "Fields, systems of linear equations, row reduction, matrix multiplication and invertible matrices, then vector spaces.",
+    "tags": [
+      "linear algebra",
+      "problems",
+      "matrices",
+      "row reduction",
+      "vector spaces"
+    ],
+    "updated": "2026-12-03",
+    "size": "575 KB",
+    "book": "notes/math/Linear_Alg_Notes_and_Problems/book.json",
+    "pdf": "notes/math/Linear_Alg_Notes_and_Problems.pdf",
+    "chapters": [
+      {
+        "key": "1",
+        "number": "1",
+        "title": "Linear Equations"
+      },
+      {
+        "key": "2",
+        "number": "2",
+        "title": "Vector Spaces"
+      }
+    ],
+    "minutes": 91
+  },
+  {
+    "id": "math/Intro-to-Statistical-Learning",
+    "path": "notes/math/Intro-to-Statistical-Learning.pdf",
+    "type": "pdf",
+    "subject": "math",
+    "title": "Intro to Statistical Learning",
+    "course": "Data Science",
+    "summary": "A condensed companion to An Introduction to Statistical Learning, covering regression, classification, resampling and model selection. Best read after the book.",
+    "tags": [
+      "statistics",
+      "machine learning",
+      "regression",
+      "classification",
+      "ISLR"
+    ],
+    "updated": "2025-08-28",
+    "size": "558 KB"
+  }
+]

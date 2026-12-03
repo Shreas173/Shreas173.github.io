@@ -1,0 +1,6 @@
+# Python bytecode from running the scripts
+__pycache__/
+*.pyc
+
+# a LaTeX import still being built (scripts/import_tex.py)
+*.importing/

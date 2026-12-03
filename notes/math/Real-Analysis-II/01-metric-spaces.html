@@ -1,0 +1,311 @@
+<h2 id="definitions-and-examples"><span class="secnum">1.1</span> Definitions and Examples</h2>
+<div id="lemma-1-1" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Lemma 1.1
+</div>
+<p>Let <span class="math inline">(x_n)_{n=m}^\infty</span> be a sequence of real numbers, and let <span class="math inline">x</span> be another real number. Then <span class="math inline">(x_n)_{n=m}^\infty</span> converges to <span class="math inline">x</span> if and only if <span class="math inline">\lim_{n \to \infty} d(x_n,x) = 0</span>.</p>
+</div>
+<p>We would now like to generalize this notion of convergence, so that one can take limits not just of sequences of real numbers, but also sequences of complex numbers, or sequences of vectors, or sequences of matrices, or sequences of functions, even sequences of sequences.</p>
+<div id="definition-1-2" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 1.2 <span class="callout__title">Metric Spaces</span>
+</div>
+<p>Am metric space <span class="math inline">(X,d)</span> is a space <span class="math inline">X</span> of objects (called points), together with a distance function or metric <span class="math inline">d : X \times X \to [0, +\infty)</span>, which associates with each pair <span class="math inline">x,y</span> of points in <span class="math inline">X</span> a non-negative real number <span class="math inline">d(x,y) \geq 0</span>. Furthermore, the metric must satisfy the following four axioms:</p>
+<ol type="i">
+<li><p>For any <span class="math inline">x \in X</span>, we have <span class="math inline">d(x,x) = 0</span>.</p></li>
+<li><p>(Positivity) For any distinct <span class="math inline">x,y \in X</span>, we have <span class="math inline">d(x,y) &gt; 0</span>.</p></li>
+<li><p>(Symmetry) For any <span class="math inline">x, y \in X</span>, we have <span class="math inline">d(x,y) = d(y,x)</span>.</p></li>
+<li><p>(Triangle inequality) For any <span class="math inline">x,y,z \in X</span>, we have <span class="math inline">d(x,z) \leq d(x,y) + d(y,z)</span>.</p></li>
+</ol>
+</div>
+<div id="example-1-3" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 1.3
+</div>
+<p>Let <span class="math inline">\mathbb{R}</span> be the real numbers, and let <span class="math inline">d: \mathbb{R}\times \mathbb{R}\to [0,\infty)</span> be the metric <span class="math inline">d(x,y) := |x-y|</span>. Then <span class="math inline">(\mathbb{R},d)</span> is a metric space. We refer to <span class="math inline">d</span> as the standard metric on <span class="math inline">\mathbb{R}</span>, and if we refer to <span class="math inline">\mathbb{R}</span> as a metric space, we assume that the metric is given by the standard metric <span class="math inline">d</span> unless otherwise specified.</p>
+</div>
+<div id="example-1-4" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 1.4 <span class="callout__title">Induced metric spaces</span>
+</div>
+<p>Let <span class="math inline">(X,d)</span> be any metric space, and let <span class="math inline">Y</span> be a subset of <span class="math inline">X</span>. Then we can restric the metric function <span class="math inline">d: X \times X \to [0,+\infty)</span> to the subset <span class="math inline">Y \times Y</span> of <span class="math inline">X \times X</span> to create a restricted metric function <span class="math inline">d_{|Y \times Y} : Y \times Y \to [0, +\infty)</span> of <span class="math inline">Y</span>; this is known as the metric on <span class="math inline">Y</span> induced by the metric <span class="math inline">d</span> on <span class="math inline">X</span>. The pair <span class="math inline">(Y,d_{|Y \times Y})</span> is a metric space and is known as the subspace of <span class="math inline">(X,d)</span> induced by <span class="math inline">Y</span>. Thus for instance the metric on the real line induces a metric space structure on any subset of the reals, such as the integers <span class="math inline">\mathbb{Z}</span>, or an interval <span class="math inline">[a,b]</span>, etc.</p>
+</div>
+<div id="example-1-5" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 1.5 <span class="callout__title">Euclidean spaces</span>
+</div>
+<p>Let <span class="math inline">n \geq 1</span> be a natural number, and let <span class="math inline">\mathbb{R}^n</span> be the space of <span class="math inline">n</span>-tuples of real numbers: <span class="math display">\mathbb{R}^n = \{(x_1, x_1, \ldots, x_n) \mid x_1, \ldots, x_n \in \mathbb{R}\}.</span> We define the Euclidean metric (also called the <span class="math inline">l^2</span> metric) <span class="math inline">d_{l^2}: \mathbb{R}^n \times \mathbb{R}^n \to \mathbb{R}</span> by <span class="math display">\begin{aligned}
+        d_{l^2}((x_1, \ldots, x_n), (y_1, \ldots, y_n)) &amp; := \sqrt{(x_1 - y_1)^2 + \cdots + (x_n - y_n)^2}            \\
+                                                        &amp; = \left( \sum_{i = 1}^{n} (x_i - y_i)^2\right)^\frac{1}{2}.
+    
+\end{aligned}</span></p>
+</div>
+<div id="example-1-6" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 1.6 <span class="callout__title">Taxi-cab metric</span>
+</div>
+<p>Again let <span class="math inline">n \geq 1</span>, and let <span class="math inline">\mathbb{R}^n</span> be as before. But now we use a different metric <span class="math inline">d_{l^1}</span>, the so-called taxicab metric (or <span class="math inline">l^1</span> metric), defined by <span class="math display">\begin{aligned}
+        d_{l^1}((x_1, x_2, \ldots, x_n), (y_1, y_2, \ldots, y_n)) &amp; := |x_1 - y_1| + \cdots + |x_n - y_n| \\
+                                                                  &amp; = \sum_{i=1}^{n} |x_i - y_i|.
+    
+\end{aligned}</span></p>
+</div>
+<p>The metrics above are not quite the same, but we do have the inequalities <span class="math display">d_{l^2}(x,y) \leq d_{l^1}(x,y) \leq \sqrt{n} d_{l^2}(x,y)</span> for all <span class="math inline">x,y</span> .</p>
+<div id="example-1-7" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 1.7 <span class="callout__title">Sup norm metric</span>
+</div>
+<p>Again let <span class="math inline">n \geq 1</span>, and let <span class="math inline">\mathbb{R}^n</span> be as before. But now we use a different metric <span class="math inline">d_{l^\infty}</span>, the so-called sup norm metric (or <span class="math inline">l^\infty</span> metric), defined by <span class="math display">d_{l^\infty}((x_1, \ldots, x_n), (y_1, \ldots, y_n)) := \sup \{|x_i - y_i| \mid 1 \leq i \leq n\}.</span></p>
+</div>
+<div id="example-1-8" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 1.8 <span class="callout__title">Discrete metric</span>
+</div>
+<p>Let <span class="math inline">X</span> be an arbitrary set (finite or infinite), and define the discrete metric <span class="math inline">d_{\text{disc}}</span> by setting <span class="math inline">d_{\text{disc}}(x,y) := 0</span> when <span class="math inline">x = y</span>, and <span class="math inline">d_{\text{disc}}(x,y) := 1</span> when <span class="math inline">x \neq y</span>. Thus, in this metric, all points are equally far apart. The space <span class="math inline">(X, d_\text{disc})</span> is a metric space. Thus every set <span class="math inline">X</span> has atleast one metric on it.</p>
+</div>
+<div id="definition-1-9" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 1.9 <span class="callout__title">Convergence of sequences in metric spaces</span>
+</div>
+<p>Let <span class="math inline">m</span> be an integer, <span class="math inline">(X,d)</span> be a metric space and let <span class="math inline">(x^{(n)})_{n=m}^\infty</span> be a sequence of points in <span class="math inline">X</span> (i.e., for every natural number <span class="math inline">n \geq m</span>, we assume that <span class="math inline">x^{(n)}</span> is an element of <span class="math inline">X</span>). Let <span class="math inline">x</span> be a point in <span class="math inline">X</span>. We say that <span class="math inline">(x^{(n)})_{n=m}^\infty</span> converges to <span class="math inline">x</span> w.r.t the metric <span class="math inline">d</span>, if and only if the limit <span class="math inline">\lim_{n \to \infty} d(x^{(n)},x)</span> exists and is equal to <span class="math inline">0</span>. In other words, <span class="math inline">(x^{(n)})_{n=m}^\infty</span> converges to <span class="math inline">x</span> w.r.t <span class="math inline">d</span> if and only if for every <span class="math inline">\varepsilon &gt; 0</span>, there exists an <span class="math inline">N \geq m</span> such that <span class="math inline">d(x^{(n)},x) \leq \varepsilon</span> for all <span class="math inline">n \geq N</span>.</p>
+</div>
+<div id="example-1-10" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 1.10
+</div>
+<p>We work in the Euclidean space <span class="math inline">\mathbb{R}^2</span> with the standard Euclidean metric <span class="math inline">d_{l^2}</span>. Let <span class="math inline">(x^{(n)})_{n=1}^\infty</span> denote the sequence <span class="math inline">x^{(n)} := (1/n,1/n)</span> in <span class="math inline">\mathbb{R}^2</span>, i.e., we are considering the sequence <span class="math inline">(1,1),(1/2,1/2),(1/3,1/3), \ldots</span> . Then this sequence converges to <span class="math inline">(0,0)</span> w.r.t the Euclidean metric <span class="math inline">d_{l^2}</span>, since <span class="math display">\lim_{n \to \infty} d_{l^2}(x^{(n)},(0,0)) = \lim_{n \to \infty} \sqrt{\frac{1}{n^2} + \frac{1}{n^2}} = \lim_{n \to \infty} \frac{\sqrt{2}}{n} = 0.</span> The sequence <span class="math inline">(x^{(n)})_{n=1}^\infty</span> also converges to <span class="math inline">(0,0)</span> w.r.t the taxi-cab metric <span class="math inline">d_{l^1}</span>, since <span class="math display">\lim_{n \to \infty} d_{l^1}(x^{(n)},(0,0)) = \lim_{n \to \infty} \frac{1}{n} + \frac{1}{n} = \lim_{n \to \infty} \frac{2}{n} = 0.</span> Similarly the sequence converges to <span class="math inline">(0,0)</span> in the sup norm metric <span class="math inline">d_{l^\infty}</span>. However, the sequence <span class="math inline">(x^{(n)})_{n=1}^\infty</span> does not converge to <span class="math inline">(0,0)</span> in the discrete metric <span class="math inline">d_{\text{disc}}</span>, since <span class="math display">\lim_{n \to \infty} d_{\text{disc}}(x^{(n)},(0,0)) = \lim_{n \to \infty} 1 = 1 \neq 0.</span></p>
+</div>
+<p>In other words, a sequence converges in the Euclidean, taxi-cab, or sup norm metric if and only if each of its components converges individually.</p>
+<div id="proposition-1-11" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Proposition 1.11 <span class="callout__title">Convergence in the discrete metric</span>
+</div>
+<p>Let <span class="math inline">X</span> be any set, and let <span class="math inline">d_{\text{disc}}</span> be the discrete metric on <span class="math inline">X</span>. Let <span class="math inline">(x^{(n)})_{n=m}^\infty</span> be a sequence of points in <span class="math inline">X</span>, and let <span class="math inline">x</span> be a point in <span class="math inline">X</span>. Then <span class="math inline">(x^{(n)})_{n=m}^\infty</span> converges to <span class="math inline">x</span> w.r.t the discrete metric <span class="math inline">d_{\text{disc}}</span> if and only if there exists an <span class="math inline">N \geq m</span> such that <span class="math inline">x^{(n)} = x</span> for all <span class="math inline">n \geq N</span>.</p>
+</div>
+<div id="proposition-1-12" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Proposition 1.12 <span class="callout__title">Uniqueness of limits</span>
+</div>
+<p>Let <span class="math inline">(X,d)</span> be a metric space, and let <span class="math inline">(x^{(n)})_{n=m}^\infty</span> be a sequence in <span class="math inline">X</span>. Suppose that there are two points <span class="math inline">x,x&#39; \in X</span> such that <span class="math inline">(x^{(n)})_{n=m}^\infty</span> converges to <span class="math inline">x</span> w.r.t to <span class="math inline">d</span>, and <span class="math inline">(x^{(n)})_{n=m}^\infty</span> also converges to <span class="math inline">x&#39;</span> w.r.t <span class="math inline">d</span>. Then we have <span class="math inline">x = x&#39;</span>.</p>
+</div>
+<div id="notation-1-13" class="callout callout--definition" role="note">
+<div class="callout__label">
+Notation 1.13
+</div>
+<p>If <span class="math inline">(x^{(n)})_{n=m}^\infty</span> converges to <span class="math inline">x</span> in the metric <span class="math inline">d</span>, then we write <span class="math inline">d - \lim_{n \to \infty}x^{(n)} = x</span>, or simply <span class="math inline">\lim_{n \to \infty} x^{(n)} = x</span> when there is no confusion as to what <span class="math inline">d</span> is.</p>
+</div>
+<h2 id="some-point-set-topology-of-metric-spaces"><span class="secnum">1.2</span> Some point-set topology of metric spaces</h2>
+<p>Having defined the operation of convergence on metric spaces, we now define a couple other related notations, including that of open set, closed set, interior, exterior, boundary, and adherent point. The study of such notions is known as point-set topology.</p>
+<div id="definition-1-14" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 1.14 <span class="callout__title">Balls</span>
+</div>
+<p>Let <span class="math inline">(X,d)</span> be a metric space, let <span class="math inline">x_0</span> be a point in <span class="math inline">X</span>, and let <span class="math inline">r&gt;0</span>. We define the ball <span class="math inline">B_{(X,d)}(x_0,r)</span> in <span class="math inline">X</span>, centered at <span class="math inline">x_0</span>, and with radius <span class="math inline">r</span>, in the metric <span class="math inline">d</span>, to be the set <span class="math display">B_{(X,d)}(x_0,r) := \{x \in X \mid d(x,x_0) &lt; r\}.</span> When it is clear what the metric space <span class="math inline">(X,d)</span> is, we shall abbreviate <span class="math inline">B_{(X,d)}(x_0,r)</span> as just <span class="math inline">B(x_0,r)</span>.</p>
+</div>
+<div id="definition-1-15" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 1.15 <span class="callout__title">Interior, exterior, boundary</span>
+</div>
+<p>Let <span class="math inline">(X,d)</span> be a metric space, let <span class="math inline">E</span> be a subset of <span class="math inline">X</span>, and let <span class="math inline">x_0</span> be a point in <span class="math inline">X</span>. We say that <span class="math inline">x_0</span> is an interior point of <span class="math inline">E</span> if there exists a radius <span class="math inline">r &gt; 0</span> such that <span class="math inline">B(x_0,r) \subseteq E</span>. We say that <span class="math inline">x_0</span> is an exterior point of <span class="math inline">E</span> if there exists a radius <span class="math inline">r &gt; 0</span> such that <span class="math inline">B(x_0,r) \cap E = \emptyset</span>. We say that <span class="math inline">x_0</span> is a boundary point of <span class="math inline">E</span> if it is neither an interior point nor an exterior point of <span class="math inline">E</span>.</p>
+</div>
+<p>The set of all interior points of <span class="math inline">E</span> is called the interior of <span class="math inline">E</span> and is sometimes denoted <span class="math inline">\mathop{\mathrm{int}}(E)</span>. The set of exterior points of <span class="math inline">E</span> is called the exterior of <span class="math inline">E</span> and is sometimes denoted <span class="math inline">\mathop{\mathrm{ext}}(E)</span>. The set of boundary points of <span class="math inline">E</span> is called the boundary of <span class="math inline">E</span> and is sometimes denoted <span class="math inline">\partial E</span>.</p>
+<div id="example-1-16" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 1.16
+</div>
+<p>When we give a set <span class="math inline">X</span> the discrete metric <span class="math inline">d_{\text{disc}}</span>, and <span class="math inline">E</span> is any subset of <span class="math inline">X</span>, then every element of <span class="math inline">E</span> is an interior point of <span class="math inline">E</span>, every point not contained in <span class="math inline">E</span> is an exterior point of <span class="math inline">E</span>, and there are no boundary points.</p>
+</div>
+<div id="definition-1-17" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 1.17 <span class="callout__title">Closure</span>
+</div>
+<p>Let <span class="math inline">(X,d)</span> be a metric space, let <span class="math inline">E</span> be a subset of <span class="math inline">X</span>, and let <span class="math inline">x_0</span> be a point in <span class="math inline">X</span>. We say that <span class="math inline">x_0</span> iss an adherent point of <span class="math inline">E</span> if for every radius <span class="math inline">r &gt; 0</span>, the ball <span class="math inline">B(x_0,r)</span> has a non-empty intersection with <span class="math inline">E</span>. The set of all adherent points of <span class="math inline">E</span> is called the closure of <span class="math inline">E</span> and is denoted <span class="math inline">\overline{E}</span>.</p>
+</div>
+<div id="proposition-1-18" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Proposition 1.18
+</div>
+<p>Let <span class="math inline">(X,d)</span> be a metric space, let <span class="math inline">E</span> be a subset of <span class="math inline">X</span>, and let <span class="math inline">x_0</span> be a point in <span class="math inline">X</span>. Then the following statements are logically equivalent.</p>
+<ol type="i">
+<li><p><span class="math inline">x_0</span> is an adherent point of <span class="math inline">E</span>.</p></li>
+<li><p><span class="math inline">x_0</span> is either an interior point or a boundary point of <span class="math inline">E</span>.</p></li>
+<li><p>There exists a sequence <span class="math inline">(x_n)_{n=1}^\infty</span> in <span class="math inline">E</span> which converges to <span class="math inline">x_0</span> w.r.t the metric <span class="math inline">d</span>.</p></li>
+</ol>
+</div>
+<div id="corollary-1-19" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Corollary 1.19
+</div>
+<p>Let <span class="math inline">(X,d)</span> be a metric space, and let <span class="math inline">E</span> be a subset of <span class="math inline">X</span>. Then <span class="math inline">\overline{E} = \mathop{\mathrm{int}}(E) \cup \partial E = X \backslash \mathop{\mathrm{ext}}(E)</span>.</p>
+</div>
+<div id="definition-1-20" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 1.20 <span class="callout__title">Open and closed sets</span>
+</div>
+<p>Let <span class="math inline">(X,d)</span> be a metric space, and let <span class="math inline">E</span> be a subset of <span class="math inline">X</span>. We say that <span class="math inline">E</span> is closed if it contains all of its boundary points, i.e., <span class="math inline">\partial E \subseteq E</span>. We say that <span class="math inline">E</span> is open if it contains none of its boundary points, i.e., <span class="math inline">\partial E \cap E = \emptyset</span>. If <span class="math inline">E</span> contains some of its boundary points but not others, then it is neither open nor closed.</p>
+</div>
+<div id="example-1-21" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 1.21
+</div>
+<p>We work in the real line <span class="math inline">\mathbb{R}</span> with the standard metric <span class="math inline">d</span>. The set <span class="math inline">(1,2)</span> does not contain either of its boundary points <span class="math inline">1,2</span> and is hence open. The set <span class="math inline">[1,2]</span> contains both of its boundary points <span class="math inline">1,2</span> and is hence closed. The set <span class="math inline">[1,2)</span> contains one if its boundary points <span class="math inline">1</span>, but does not contain the other boundary point <span class="math inline">2</span>, so is neither open nor closed.</p>
+</div>
+<div id="proposition-1-22" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Proposition 1.22 <span class="callout__title">Basic properties of open and closed sets</span>
+</div>
+<p>Let <span class="math inline">(X,d)</span> be a metric space.</p>
+<ol type="i">
+<li><p>Let <span class="math inline">E</span> be a subset of <span class="math inline">X</span>. Then <span class="math inline">E</span> is open if and only if <span class="math inline">E = \mathop{\mathrm{int}}(E)</span>. In other words, <span class="math inline">E</span> is open if and only if for every <span class="math inline">x \in E</span>, there exists an <span class="math inline">r &gt; 0</span> such that <span class="math inline">B(x,r) \subseteq E</span>.</p></li>
+<li><p>Let <span class="math inline">E</span> be a subset of <span class="math inline">X</span>. Then <span class="math inline">E</span> is closed if and only if <span class="math inline">E</span> contains all its adherent points. In other words, <span class="math inline">E</span> is closed if and only if for every convergent sequence <span class="math inline">(x_n)_{n=m}^\infty</span> in <span class="math inline">E</span>, the limit <span class="math inline">\lim_{n \to \infty}x_n</span> of that sequence also lies in <span class="math inline">E</span>.</p></li>
+<li><p>For any <span class="math inline">x_0 \in X</span> and <span class="math inline">r &gt; 0</span>, then the ball <span class="math inline">B(x_0, r)</span> is an open set. The set <span class="math inline">\{x \in X \mid d(x,x_0) \leq r\}</span> is a closed set.</p></li>
+<li><p>Any singleton set <span class="math inline">\{x_0\}</span>, where <span class="math inline">x_0 \in X</span>, is automatically closed.</p></li>
+<li><p>If <span class="math inline">E</span> is a subset of <span class="math inline">X</span>, then <span class="math inline">E</span> is open if and only if the complement <span class="math inline">X \backslash E := \{x \in X \mid x \notin E\}</span> is closed.</p></li>
+<li><p>If <span class="math inline">E_1, \ldots, E_n</span> are a finite collection of open sets in <span class="math inline">X</span>, then <span class="math inline">E_1 \cap E_2 \cap \cdots \cap E_n</span> is also open. If <span class="math inline">F_1, \ldots, F_n</span> is a finite collection of closed sets in <span class="math inline">X</span>, then <span class="math inline">F_1 \cup F_2 \cup \cdots \cup F_n</span> is also closed.</p></li>
+<li><p>If <span class="math inline">\{E_\alpha\}_{\alpha \in I}</span> is a collection of open sets in <span class="math inline">X</span> (where the index set <span class="math inline">I</span> could be finite, countable or uncountable), then the union <span class="math inline">\bigcup_{\alpha \in I} E_\alpha := \{x \in X \mid x \in E_\alpha \text{ for some } \alpha \in I\}</span> is also open. If <span class="math inline">\{F_\alpha\}_{\alpha \in I}</span> is a collection of closed sets in <span class="math inline">X</span>, then the intersection <span class="math inline">\bigcap_{\alpha \in I} F_\alpha := \{x \in X \mid x \in F_\alpha \text{ for all } \alpha \in I\}</span> is also closed.</p></li>
+<li><p>If <span class="math inline">E</span> is any subset of <span class="math inline">X</span>, then <span class="math inline">\mathop{\mathrm{int}}(E)</span> is the largest open set which is contained in <span class="math inline">E</span>; in other words, <span class="math inline">\mathop{\mathrm{int}}(E)</span> is open, and given any other open set <span class="math inline">V \subseteq E</span>, we have <span class="math inline">V \subseteq \mathop{\mathrm{int}}(E)</span>. Similarly <span class="math inline">\overline{E}</span> is the smallest closed set which contains <span class="math inline">E</span>; in other words, <span class="math inline">\overline{E}</span> is closed, and given any other closed set <span class="math inline">K \supset E, K \supset \overline{E}</span>.</p></li>
+</ol>
+</div>
+<h2 id="relative-topology"><span class="secnum">1.3</span> Relative topology</h2>
+<div id="example-1-23" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 1.23
+</div>
+<p>Consider the plane <span class="math inline">\mathbb{R}^2</span> with the Euclidean metric <span class="math inline">d_{l^2}</span>. Inside the plane, we can find the <span class="math inline">x</span>-axis <span class="math inline">X := \{(x,0) \mid x \in \mathbb{R}\}</span>. The metric <span class="math inline">d_{l^2}</span> can be restricted to <span class="math inline">X</span>, creating a subspace <span class="math inline">(X,d_{l^2 \mid X \times X})</span> of <span class="math inline">(\mathbb{R}^2,d_{l^2})</span>. Now consider the set <span class="math display">E := \{(x,0) \mid -1 &lt; x &lt; 1\}</span> which is both a subset of <span class="math inline">X</span> and of <span class="math inline">\mathbb{R}^2</span>. Viewed as a subset of <span class="math inline">\mathbb{R}^2</span>, it is not open, because the point <span class="math inline">0</span>, for instance, lies in <span class="math inline">E</span>, but is not an interior point of <span class="math inline">E</span>. Any ball <span class="math inline">B_{\mathbb{R}^2,d_{l^2}}(0,r)</span> will contain atleast one point that lies outside of the <span class="math inline">x</span>-axis, and hence outside of <span class="math inline">E</span>. On the other hand, if viewed as a subset of <span class="math inline">X</span>, it is open; every point of <span class="math inline">E</span> is an interior point of <span class="math inline">E</span> w.r.t the metric space <span class="math inline">(X,d_{l^2 \mid X \times X})</span>.</p>
+</div>
+<div id="definition-1-24" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 1.24 <span class="callout__title">Relative topology</span>
+</div>
+<p>Let <span class="math inline">(X,d)</span> be a metric space, let <span class="math inline">Y</span> be a subset of <span class="math inline">X</span>, and let <span class="math inline">E</span> be a subset of <span class="math inline">Y</span>. We say that <span class="math inline">E</span> is relatively open w.r.t <span class="math inline">Y</span> if it is open in the metric subspace <span class="math inline">(Y,d_{|Y \times Y})</span>. Similarly, we say that <span class="math inline">E</span> is relatively closed w.r.t <span class="math inline">Y</span> if it is closed in the metric space <span class="math inline">(Y,d_{ \mid Y \times Y})</span>.</p>
+</div>
+<div id="proposition-1-25" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Proposition 1.25
+</div>
+<p>Let <span class="math inline">(X,d)</span> be a metric space, let <span class="math inline">Y</span> be a subset of <span class="math inline">X</span>, and let <span class="math inline">E</span> be a subset of <span class="math inline">Y</span>.</p>
+<ol type="i">
+<li><p><span class="math inline">E</span> is relatively open w.r.t <span class="math inline">Y</span> if and only if <span class="math inline">E = V \cap Y</span> for some set <span class="math inline">V \subseteq X</span> which is open in <span class="math inline">X</span>.</p></li>
+<li><p><span class="math inline">E</span> is relatively closed w.r.t <span class="math inline">Y</span> if and only if <span class="math inline">E = K \cap Y</span> for some set <span class="math inline">K \subseteq X</span> which is closed in <span class="math inline">X</span>.</p></li>
+</ol>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>We just prove <span class="math inline">(1)</span>. First suppose that <span class="math inline">E</span> is relatively open w.r.t <span class="math inline">Y</span>. Then <span class="math inline">E</span> is open in the metric space <span class="math inline">(Y,d_{\mid Y \times Y})</span>. Thus, for every <span class="math inline">x \in E</span>, there exists a radius <span class="math inline">r &gt; 0</span> such that the ball <span class="math inline">B_{(Y,d_{\mid Y \times Y})} (x,r)</span> is contained in <span class="math inline">E</span>. The radius <span class="math inline">r</span> depends on <span class="math inline">x</span>; to emphasize this we write <span class="math inline">r_x</span> instead of <span class="math inline">r</span>, thus for every <span class="math inline">x \in E</span> the ball <span class="math inline">B_{(Y,d_{\mid Y \times Y})}(x,r_x)</span> is contained in <span class="math inline">E</span>.</p>
+<p>Now consider the set <span class="math display">V := \bigcup_{x \in E} B_{(X,d)}(x,r_x).</span> This is a subset of <span class="math inline">X</span> and <span class="math inline">V</span> is open. Now we prove that <span class="math inline">E = V \cap Y</span>. Certainly any point <span class="math inline">x \in E</span> lies in <span class="math inline">V \cap Y</span>, since it lies in <span class="math inline">Y</span> and it also lies in <span class="math inline">B_{(X,d)}(x,r_x)</span>, and hence in <span class="math inline">V</span>. Now suppose that <span class="math inline">y</span> is a point in <span class="math inline">V \cap Y</span>. Then <span class="math inline">y \in V</span>, which implies that there exists an <span class="math inline">x \in E</span> such that <span class="math inline">y \in B_{(X,d)}(x,r_x)</span>. But since <span class="math inline">y</span> is also in <span class="math inline">Y</span>, this implies that <span class="math inline">y \in B_{(Y,d_{| Y \times Y})}(x,r_x)</span>. But by definition of <span class="math inline">r_x</span>, this means that <span class="math inline">y \in E</span>, as desired.</p>
+<p>Now we do the converse. Suppose that <span class="math inline">E = V \cap Y</span> for some open set <span class="math inline">V</span>; we have to show that <span class="math inline">E</span> is relatively open w.r.t <span class="math inline">Y</span>. Let <span class="math inline">x</span> be any point in <span class="math inline">E</span>; we have to show that <span class="math inline">x</span> is an interior point of <span class="math inline">E</span> in the metric space <span class="math inline">(Y,d_{|Y \times Y})</span>. Since <span class="math inline">x \in E</span>, we know <span class="math inline">x \in V</span>. Since <span class="math inline">V</span> is open in <span class="math inline">X</span>, we know that there is a radius <span class="math inline">r &gt; 0</span> such that <span class="math inline">B_{(X,d)}(x,r)</span> is contained in <span class="math inline">V</span>. Strictly speaking, <span class="math inline">r</span> depends on <span class="math inline">x</span>, and so we could write <span class="math inline">r_x</span> instead of <span class="math inline">r</span>, but for this argument we will only use a single choice of <span class="math inline">x</span> and so we will not bother to subscript <span class="math inline">r</span> here. Since <span class="math inline">E = V \cap Y</span>, this means that <span class="math inline">B_{(X,d)}(x,r) \cap Y</span> is contained in <span class="math inline">E</span>. But <span class="math inline">B_{(X,d)}(x,r) \cap Y</span> is exactly the same as <span class="math inline">B_{(Y,d_{| Y \times Y})}(x,r)</span>, and so <span class="math inline">B_{(Y,d_{|Y \times Y})}(x,r)</span> is contained in <span class="math inline">E</span>. Thus <span class="math inline">x</span> is an interior point of <span class="math inline">E</span> in the metric space <span class="math inline">(Y, d_{| Y \times Y})</span>, as desired.</p>
+</div>
+<h2 id="cauchy-sequences-and-complete-metric-spaces"><span class="secnum">1.4</span> Cauchy sequences and complete metric spaces</h2>
+<div id="definition-1-26" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 1.26 <span class="callout__title">Subsequences</span>
+</div>
+<p>Suppose that <span class="math inline">(x^{(n)})_{n=m}^\infty</span> is a sequence of points in a metric space <span class="math inline">(X,d)</span>. Suppose that <span class="math inline">n_1,n_2,n_3, \ldots</span> is an increasing sequence of integers which are at least as large as <span class="math inline">m</span>, thus <span class="math display">m \leq n_1 &lt; n_2 &lt; n_3 &lt; \cdots .</span> Then we call the sequence <span class="math inline">(x^{(n_j)})_{j=1}^\infty</span> a subsequence of the original sequence <span class="math inline">(x^{(n)})_{n=m}^\infty</span>.</p>
+</div>
+<div id="lemma-1-27" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Lemma 1.27
+</div>
+<p>Let <span class="math inline">(x^{(n)})_{n=m}^\infty</span> be a sequence in <span class="math inline">(X,d)</span> which converges to some limit <span class="math inline">x_0</span>. Then every subsequence <span class="math inline">(x^{(n_j)})_{j=1}^\infty</span> of that sequence also converges to <span class="math inline">x_0</span>.</p>
+</div>
+<div id="definition-1-28" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 1.28 <span class="callout__title">Limit points</span>
+</div>
+<p>Suppose that <span class="math inline">(x^{(n)})_{n=m}^\infty</span> is a sequence of points in a metric space <span class="math inline">(X,d)</span>, and let <span class="math inline">L \in X</span>. We say that <span class="math inline">L</span> is a limit point of <span class="math inline">( x^{(n)} )_{n=m}^\infty</span> iff for every <span class="math inline">N \geq m</span> and <span class="math inline">\varepsilon &gt; 0</span> there exists an <span class="math inline">n \geq N</span> such that <span class="math inline">d( x^{(n)},L ) \leq \varepsilon</span>.</p>
+</div>
+<div id="definition-1-29" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 1.29 <span class="callout__title">Cauchy sequences</span>
+</div>
+<p>Let <span class="math inline">(x^{(n)})_{n=m}^\infty</span> be a sequence of points in a metric space <span class="math inline">(X,d)</span>. We say that this sequence is a Cauchy sequence iff for every <span class="math inline">\varepsilon &gt; 0</span>, there exists an <span class="math inline">N \geq m</span> such that <span class="math inline">d(x^{(j)}, x^{(k)}) &lt; \varepsilon</span> for all <span class="math inline">j,k \geq N</span>.</p>
+</div>
+<div id="lemma-1-30" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Lemma 1.30 <span class="callout__title">Convergent sequences are Cauchy sequences</span>
+</div>
+<p>Let <span class="math inline">(x^{(n)})_{n=m}^\infty</span> be a sequence in <span class="math inline">(X,d)</span> which converges to some limit <span class="math inline">x_0</span>. Then <span class="math inline">(x^{(n)})_{n=m}^\infty</span> is also a Cauchy sequence.</p>
+</div>
+<div id="example-1-31" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 1.31
+</div>
+<p>Consider the sequence <span class="math display">3,3.1,3.14,3.141,3.1415,\ldots</span> in the metric space <span class="math inline">(\mathbb{Q},d)</span> (the rationals <span class="math inline">\mathbb{Q}</span> with the usual metric <span class="math inline">d(x,y) :=
+        |x - y|</span> ). While this sequence is convergent in <span class="math inline">\mathbb{R}</span> (it converges to <span class="math inline">\pi</span>), it does not converge in <span class="math inline">\mathbb{Q}</span> (since <span class="math inline">\pi \notin \mathbb{Q}</span>, and a sequence cannot converge to two different limits).</p>
+</div>
+<p>In certain metric spaces, Cauchy sequences do not necessarily converge. However, if even a part of a Cauchy sequence converges, then the entire Cauchy sequence must converge (to the same limit).</p>
+<div id="lemma-1-32" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Lemma 1.32
+</div>
+<p>Let <span class="math inline">(x^{(n)} )_{n=m}^\infty</span> be a Cauchy sequence in <span class="math inline">(X,d)</span>. Suppose that there is some subsequence <span class="math inline">(x^{(n_j)})_{j=1}^\infty</span> of this sequence which converges to a limit <span class="math inline">x_0</span> in <span class="math inline">X</span>. Then the original sequence <span class="math inline">(x^{(n)})_{n=m}^\infty</span> also converges to <span class="math inline">x_0</span>.</p>
+</div>
+<div id="definition-1-33" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 1.33 <span class="callout__title">Complete metric spaces</span>
+</div>
+<p>A metric space <span class="math inline">(X,d)</span> is said to be complete iff every Cauchy sequence in <span class="math inline">(X,d)</span> is infact convergent in <span class="math inline">(X,d)</span>.</p>
+</div>
+<div id="proposition-1-34" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Proposition 1.34
+</div>
+<p> </p>
+<ol type="i">
+<li><p>Let <span class="math inline">(X,d)</span> be a metric space, and let <span class="math inline">(Y,d_{|Y \times Y})</span> be a subspace of <span class="math inline">(X,d)</span>. If <span class="math inline">(Y,d_{|Y \times Y})</span> is complete, then <span class="math inline">Y</span> must be closed in <span class="math inline">X</span>.</p></li>
+<li><p>Conversely, suppose that <span class="math inline">(X,d)</span> is a complete metric space, and <span class="math inline">Y</span> is a closed subset of <span class="math inline">X</span>. Then the subspace <span class="math inline">(Y,d_{|Y \times Y})</span> is also complete.</p></li>
+</ol>
+</div>
+<h2 id="compact-metric-spaces"><span class="secnum">1.5</span> Compact metric spaces</h2>
+<div id="definition-1-35" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 1.35 <span class="callout__title">Compactness</span>
+</div>
+<p>A metric space <span class="math inline">(X,d)</span> is said to be compact iff every sequence in <span class="math inline">(X,d)</span> has at least one convergent subsequence. A subset <span class="math inline">Y</span> of a metric space <span class="math inline">X</span> is said to be compact if the subspace <span class="math inline">(Y,d_{|Y \times Y})</span> is compact.</p>
+</div>
+<div id="definition-1-36" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 1.36 <span class="callout__title">Bounded sets</span>
+</div>
+<p>Let <span class="math inline">(X,d)</span> be a metric space, and let <span class="math inline">Y</span> be a subset of <span class="math inline">X</span>. We say that <span class="math inline">Y</span> is bounded iff there exists a ball <span class="math inline">B(x,r)</span> in <span class="math inline">X</span> which contains <span class="math inline">Y</span>.</p>
+</div>
+<div id="proposition-1-37" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Proposition 1.37
+</div>
+<p>Let <span class="math inline">(X,d)</span> be a compact metric space. Then <span class="math inline">(X,d)</span> is both complete and bounded.</p>
+</div>
+<div id="corollary-1-38" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Corollary 1.38 <span class="callout__title">Compact sets are closed and bounded</span>
+</div>
+<p>Let <span class="math inline">(X,d)</span> be a metric space, and let <span class="math inline">Y</span> be a compact subset of <span class="math inline">X</span>. Then <span class="math inline">Y</span> is closed and bounded.</p>
+</div>
+<div id="theorem-1-39" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 1.39 <span class="callout__title">Heine-Borel theorem</span>
+</div>
+<p>Let <span class="math inline">(\mathbb{R}^n,d)</span> be a Euclidean space with either the Euclidean metric, the taxicab metric, or the sup norm metric. Let <span class="math inline">E</span> be a subset of <span class="math inline">\mathbb{R}^n</span>. Then <span class="math inline">E</span> is compact if and only if it is closed and bounded.</p>
+</div>
+<p>The Heine-Borel theorem is not true for more general metrics. For instance, the integers <span class="math inline">\mathbb{Z}</span> with the discrete metric is closed (indeed, it is complete) and bounded, but not compact, since the sequence <span class="math inline">1,2,3,4,\ldots</span> is in <span class="math inline">\mathbb{Z}</span> but has no convergent subsequence.</p>
+<div id="theorem-1-40" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 1.40
+</div>
+<p>Let <span class="math inline">(X,d)</span> be a metric space, and let <span class="math inline">Y</span> be a compact subset of <span class="math inline">X</span>. Let <span class="math inline">(V_\alpha)_{\alpha \in I}</span> be a collection of open sets in <span class="math inline">X</span>, and suppose that <span class="math display">Y \subseteq \bigcup_{\alpha \in I} V_\alpha.</span> Then there exists a finite subset <span class="math inline">F</span> of <span class="math inline">I</span> such that <span class="math display">Y \subseteq \bigcup_{\alpha \in F} V_\alpha.</span></p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>We assume for the sake of contradiction that there does not exist any finite subset <span class="math inline">F</span> of <span class="math inline">A</span> for which <span class="math inline">Y \subset \bigcup_{\alpha \in F} V_\alpha</span>.</p>
+<p>Let <span class="math inline">y</span> be any element of <span class="math inline">Y</span>. Then <span class="math inline">y</span> must lie in at least one of the sets <span class="math inline">V_\alpha</span>. Since each <span class="math inline">V_\alpha</span> is open, there must therefore be an <span class="math inline">r &gt; 0</span> such that <span class="math inline">B_{(X,d)}(y,r) \subseteq V_\alpha</span>. Now let <span class="math inline">r(y)</span> denote the quantity <span class="math display">r(y) := \sup \{ r \in (0,\infty) \mid B_{(X,d)}(y,r) \subseteq V_\alpha \text{ for some } \alpha \in A \}.</span> By the above discussion, we know that <span class="math inline">r(y) &gt; 0</span> for all <span class="math inline">y \in Y</span>. Now, let <span class="math inline">r_0</span> denote the quantity <span class="math display">r_0 := \inf \{r(y) \mid y \in Y\}.</span> Since <span class="math inline">r(y) &gt; 0</span> for all <span class="math inline">y \in Y</span>, we have <span class="math inline">r_0 \geq 0</span>. There are two cases: <span class="math inline">r_0 = 0</span> and <span class="math inline">r_0 &gt; 0</span>.</p>
+<ul>
+<li><p><strong>Case 1: <span class="math inline">r_0 = 0</span>.</strong> Then for every integer <span class="math inline">n \geq 1</span>, there is at least one point <span class="math inline">y</span> in <span class="math inline">Y</span> such that <span class="math inline">r(y) &lt; 1/n</span>. We thus choose, for each <span class="math inline">n \geq 1</span>, a point <span class="math inline">y^{(n)}</span> in <span class="math inline">Y</span> such that <span class="math inline">r(y^{(n)}) &lt; 1/n</span> (we can do this because of the axiom of choice). In particular we have <span class="math inline">\lim_{n \to \infty} r(y^{(n)}) = 0</span>, by the squeeze test. The sequence <span class="math inline">(y^{(n)})_{n=1}^\infty</span> is a sequence in <span class="math inline">Y</span>; since <span class="math inline">Y</span> is compact, we can thus find a subsequence <span class="math inline">(y^{(n_j)})_{j=1}^\infty</span> which converges to a point <span class="math inline">y_0 \in Y</span>.</p>
+<p>As before, we know that there exists some <span class="math inline">\alpha \in A</span> such that <span class="math inline">y_0 \in V_\alpha</span>, and hence (since <span class="math inline">V_\alpha</span> is open) there exists some <span class="math inline">\varepsilon &gt; 0</span> such that <span class="math inline">B(y_0, \varepsilon) \subseteq V_\alpha</span>. Since <span class="math inline">y^{(n_j)}</span> converges to <span class="math inline">0</span>, there must exist an <span class="math inline">N \geq 1</span> such that <span class="math inline">y^{(n_j)} \in B(y_0, \varepsilon/2)</span> for all <span class="math inline">n \geq N</span>. In particular, by the triangle inequality we have <span class="math inline">B(y^{(n_j)},\varepsilon/2) \subseteq B(y_0, \varepsilon)</span>, and thus <span class="math inline">B(y^{(n_j)},\varepsilon/2) \subseteq V_\alpha</span>. By definition of <span class="math inline">r(y^{(n_j)})</span>, this implies that <span class="math inline">r(y^{(n_j)}) \geq \varepsilon/2</span> for all <span class="math inline">n \geq N</span>. But this contradicts the fact that <span class="math inline">\lim_{n \to \infty} r(y^{(n)}) = 0</span>.</p></li>
+<li><p><strong>Case 2: <span class="math inline">r_0 &gt; 0</span>.</strong> In this case we now have <span class="math inline">r(y)&gt; r_0/2</span> for all <span class="math inline">y \in Y</span>. This implies that for every <span class="math inline">y \in Y</span> there exists an <span class="math inline">\alpha \in A</span> such that <span class="math inline">B(y,r_0/2) \in V_\alpha</span>.</p>
+<p>We now construct a sequence <span class="math inline">y^{(1)}, y^{(2)}, \ldots</span> by the following recursive procedure. We let <span class="math inline">y^{(1)}</span> be any point in <span class="math inline">Y</span>. The ball <span class="math inline">B(y^{(1)},r_0/2)</span> is contained in one of the <span class="math inline">V_\alpha</span> and thus cannot cover all of <span class="math inline">Y</span>, since then we would then obtain a finite cover, a contradiction. Thus there exists a point <span class="math inline">y^{(2)}</span> which does not lie in <span class="math inline">B(y^{(1)},r_0/2)</span>, so in particular <span class="math inline">d(y^{(2)},y^{(1)}) \geq r_0/2</span>. Choose such a point <span class="math inline">y^{(2)}</span>. The set <span class="math inline">B(y^{(1)},r_0/2) \cup B(y^{(2)},r_0/2)</span> cannot cover all of <span class="math inline">Y</span>, since we would then obtain two sets <span class="math inline">V_{\alpha_1}</span> and <span class="math inline">V_{\alpha_2}</span> which covered <span class="math inline">Y</span>, a contradiction again. So we can choose a point <span class="math inline">y^{(3)}</span> which does not lie in <span class="math inline">B(y^{(1)},r_0/2) \cup B(y^{(2)},r_0/2)</span>, so in particular <span class="math inline">d(y^{(3)},y^{(1)}) \geq r_0/2</span> and <span class="math inline">d(y^{(3)},y^{(2)}) \geq r_0/2</span>. Continuing in this fashion we obtain a sequence <span class="math inline">(y^{(n)})_{n=1}^\infty</span> in <span class="math inline">Y</span> with the property that <span class="math inline">d(y^{(k)},y^{(j)}) \geq r_0/2</span> for all <span class="math inline">k &gt; j</span>. In particular the sequence <span class="math inline">(y^{(n)})_{n=1}^\infty</span> is not a Cauchy sequence, and in fact no subsequence of <span class="math inline">(y^{(n)})_{n=1}^\infty</span> can be a Cauchy sequence either. But this contradicts the assumption that <span class="math inline">Y</span> is compact.</p></li>
+</ul>
+</div>

@@ -1,0 +1,39 @@
+<h2 id="partitions-and-sums"><span class="secnum">7.1</span> Partitions and sums</h2>
+<div id="def-partition" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 7.1 <span class="callout__title">Partition</span>
+</div>
+<p>Let <span class="math inline">a&lt;b</span>, A partition of the interval <span class="math inline">[a,b]</span> is a finite collection of points in <span class="math inline">[a,b]</span> such that one of which is <span class="math inline">a</span> and one of which is <span class="math inline">b</span>.</p>
+</div>
+<p>Suppose <span class="math inline">f</span> is bounded on <span class="math inline">[a,b]</span> and <span class="math inline">P = \{t_0,t_1,\ldots,t_n\}</span> is a partition of <span class="math inline">[a,b]</span>. Let: <span class="math display">m_i = \inf\{f(x) : t_{i-1} \leq x \leq t_i\}</span> <span class="math display">M_i = \sup\{f(x) : t_{i-1} \leq x \leq t_i\}</span></p>
+<div id="def-sums" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 7.2 <span class="callout__title">Lower and upper sums</span>
+</div>
+<p>The lower sum of <span class="math inline">f</span> for <span class="math inline">P</span>, denoted by <span class="math inline">L(f,P)</span> is defined as: <span class="math display">L(f,P) = \sum_{i=1}^{n} m_i (t_i - t_{i-1})</span> The upper sum of <span class="math inline">f</span> for <span class="math inline">P</span>, denoted by <span class="math inline">U(f,P)</span> is defined as: <span class="math display">U(f,P) = \sum_{i=1}^{n} M_i(t_i - t_{i-1})</span></p>
+</div>
+<p><span class="math display">\implies L(f,P) \leq U(f,P)</span></p>
+<div id="lem-refine" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Lemma 7.3
+</div>
+<p>If <span class="math inline">Q</span> contains <span class="math inline">P</span>, then: <span class="math display">L(f,P) \leq L(f,Q)</span> <span class="math display">U(f,P) \geq U(f,Q)</span></p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Let <span class="math inline">P</span> is a partition of <span class="math inline">[a,b]</span>, <span class="math inline">P = \{a=t_0,t_1,\ldots,t_n=b\}</span> and <span class="math inline">Q = \{a=t_0,t_1,\ldots,t_{k-1},\mu,t_k,\ldots,t_n=b\}</span>. <span class="math display">m_i = \inf\{f(x) : t_{i-1} \leq x \leq t_i\}</span> <span class="math display">m&#39; = \inf\{f(x) : t_{k-1} \leq x \leq \mu\}</span> <span class="math display">m&#39;&#39; = \inf\{f(x): \mu \leq x \leq t_k\}</span> <span class="math display">\begin{aligned}
+    L(f,P) &amp; = \sum_{i=1}^{n}m_i(t_i-t_{i-1})                                                                            \\
+           &amp; = \sum_{i=1}^{k-1} m_i(t_i-t_{i-1})+ m_k(t_k-t_{k-1}) + \sum_{i=k}^{n}m_i(t_i-t_{i-1})                      \\
+    L(f,Q) &amp; = \sum_{i=1}^{k-1}m_i(t_i-t_{i-1}) + m&#39;(\mu - t_{k-1}) + m&#39;&#39;(t_k-\mu) + \sum_{i=k}^{n}m_i(t_i-t_{i-1}) 
+\end{aligned}</span></p>
+</div>
+<p>Let <span class="math inline">P=P_1 \cup P_2</span>. So: <span class="math display">L(f,P_1) \leq L(f,P) \leq U(f,P) \leq U(f,P_2)</span> <span class="math display">\implies L(f,P_1) \leq U(f,P_2)</span></p>
+<h2 id="the-integral"><span class="secnum">7.2</span> The integral</h2>
+<div id="def-integrable" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 7.4 <span class="callout__title">Integrable</span>
+</div>
+<p>A function <span class="math inline">f</span> bounded on a close interval <span class="math inline">[a,b]</span> is said to be <em>integrable</em> if: <span class="math display">M = S</span> <span class="math display">\text{Lower Sum} = \text{Upper Sum}</span> Denoted by: <span class="math display">\int_{a}^{b} f \,dx</span> <span class="math display">L(f,P) \leq M = \int_{a}^{b} f \,dx = S \leq U(f,P)</span></p>
+</div>

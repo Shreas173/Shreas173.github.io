@@ -1,0 +1,38 @@
+<p>Let <span class="math inline">f:A \rightarrow B</span>.</p>
+<p>There exist a function <span class="math inline">f^{-1}</span> which is the inverse of <span class="math inline">f</span> if the function <span class="math inline">f</span> is bijective. A function <span class="math inline">f</span> is bijective if it is both surjective and injective (<a href="/note.html?n=math/MAT123&amp;ch=1#def-bijective">Definition 1.6</a>).</p>
+<div id="def-inverse" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 6.1 <span class="callout__title">Inverse</span>
+</div>
+<p>For any function <span class="math inline">f</span>, the inverse of <span class="math inline">f</span>, denoted by <span class="math inline">f^{-1}</span> is the set of all pairs <span class="math inline">(a,b)</span> for which the pair <span class="math inline">(b,a)</span> is in <span class="math inline">f</span>.</p>
+</div>
+<div id="thm-inverse-function" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 6.2
+</div>
+<p>If <span class="math inline">f^{-1}</span> is a function if <span class="math inline">f</span> is one-one.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Let <span class="math inline">f</span> is one-one. <span class="math display">(a,b) \mid (c,b)</span> <span class="math display">b = f(a) \mid b = f(c)</span> <span class="math display">f(a) = f(c)</span> <span class="math display">a = c</span></p>
+</div>
+<div id="thm-one-one-monotone" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 6.3
+</div>
+<p>If <span class="math inline">f</span> is continuous and one-one on an interval then <span class="math inline">f</span> is either decreasing or increasing.</p>
+</div>
+<div id="thm-inverse-continuous" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 6.4
+</div>
+<p>If <span class="math inline">f</span> is continuous and one-one on an interval, then <span class="math inline">f^{-1}</span> is also continuous.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p><span class="math display">\lim_{x \to b} f^{-1}(x) = f^{-1}(b)</span> <span class="math display">\forall \epsilon &gt; 0 \exists \delta &gt;0 : |x-b| &lt; \delta \implies |f^{-1}(x)-f^{-1}(b)|&lt;\epsilon</span> <span class="math display">\Rightarrow b-\delta &lt; x &lt; b+ \delta \implies -\epsilon + f^{-1}(b) &lt; f^{-1}(x) &lt; \epsilon + f^{-1}(b)</span> <span class="math display">\Rightarrow -\delta + f(a) &lt; x &lt; \delta + f(a) \implies -\epsilon + a &lt; f^{-1}(x) &lt; \epsilon + a</span> <span class="math display">\delta = min\{f(a)-f(a-\epsilon),f(a+\epsilon)-f(a)\}</span> <span class="math display">a-\epsilon &lt; a &lt; a + \epsilon</span> <span class="math display">\Rightarrow f(a-\epsilon) &lt; f(a) &lt; f(a+\epsilon)</span> <span class="math display">f(a-\epsilon) \leq f(a)-\delta \mid f(a)+\delta \leq f(a+\epsilon)</span> <span class="math display">f(a)-\delta &lt; x &lt; f(a) + \delta</span> <span class="math display">\Rightarrow f^{-1}(f(a-\epsilon)) &lt; f^{-1}(x) &lt; f^{-1}(f(a+\epsilon))</span> <span class="math display">\Rightarrow a- \epsilon &lt; f^{-1}(x) &lt; a+ \epsilon</span> <span class="math display">\Rightarrow -\epsilon &lt; f^{-1}(x) -a &lt; \epsilon</span> <span class="math display">\Rightarrow -\epsilon &lt; f^{-1}(x) - f^{-1}(b) &lt; \epsilon</span> <span class="math display">\Rightarrow |f^{-1}(x) - f^{-1}(b)| &lt; \epsilon</span></p>
+</div>

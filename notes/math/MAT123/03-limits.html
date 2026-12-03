@@ -1,0 +1,186 @@
+<h2 id="the-definition"><span class="secnum">2.1</span> The definition</h2>
+<div id="def-limit-informal" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 2.1 <span class="callout__title">Limit, informally</span>
+</div>
+<p>The function <span class="math inline">f</span> approaches the limit <span class="math inline">l</span> near <span class="math inline">a</span>, if we can make <span class="math inline">f(x)</span> as close as we like to <span class="math inline">l</span> by requiring that <span class="math inline">x</span> be sufficiently close to but unequal to <span class="math inline">a</span>.</p>
+</div>
+<div id="def-limit" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 2.2 <span class="callout__title">Limit</span>
+</div>
+<p>The function <span class="math inline">f</span> approaches <span class="math inline">l</span> near <span class="math inline">a</span> denoted: <span class="math display">\lim_{x\to a} f(x) = l</span> For all <span class="math inline">\epsilon &gt; 0</span> there exists a <span class="math inline">\delta &gt; 0</span> such that: <span class="math display">|f(x)-l| &lt; \epsilon \: \text{whenever} \: |x-a| &lt; \delta</span> <span class="math display">|x-a| &lt; \delta \implies |f(x)-l| &lt; \epsilon</span></p>
+</div>
+<div id="thm-limit-unique" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 2.3 <span class="callout__title">Limits are unique</span>
+</div>
+<p>If <span class="math inline">f</span> is a function that approaches to <span class="math inline">l</span> near <span class="math inline">a</span> then the limit <span class="math inline">l</span> is unique.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Let us consider: <span class="math display">\lim_{x\to a} f(x) = l \mid \lim_{x \to a} f(x) = m</span> Let us fix: <span class="math display">\epsilon &gt; 0 \mid \epsilon = |\frac{l-m}{2}|</span> Then there exists: <span class="math display">\delta_1 &gt; 0 \: \text{and} \: \delta_2 &gt; 0 \: \text{such that}:</span> <span class="math display">|x-a| &lt; \delta_1 \implies |f(x)-l| &lt; |\frac{l-m}{2}|</span> <span class="math display">|x-a| &lt; \delta_2 \implies |f(x)-m| &lt; |\frac{l-m}{2}|</span> Let: <span class="math display">\delta = \text{min}\{\delta_1,\delta_2\}</span> <span class="math display">\delta \leq \delta_1</span> <span class="math display">\delta \leq \delta_2</span> <span class="math display">|x-a| &lt; \delta \implies |f(x)-l| &lt; |\frac{l-m}{2}|</span> <span class="math display">|x-a| &lt; \delta \implies |f(x)-m| &lt; |\frac{l-m}{2}|</span> <span class="math display">\begin{aligned}
+    |l-m| &amp; = |l - f(x) + f(x) - m|                                           \\
+          &amp; = |l-f(x)| + |f(x)-m| &lt; |\frac{l-m}{2}| + |\frac{l-m}{2}| = |l-m| \\
+          &amp; = |l-m| &lt; |l-m|
+\end{aligned}</span></p>
+<div class="center">
+<p><strong>This is a contradiction!</strong></p>
+</div>
+<p><span class="math display">\therefore l = m</span></p>
+</div>
+<h2 id="three-limits-from-the-definition"><span class="secnum">2.2</span> Three limits from the definition</h2>
+<div id="ex-limit-x" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 2.4
+</div>
+<p><span class="math display">\lim_{x\to 1} x = 1</span></p>
+<p><em>Rough work.</em> <span class="math display">\begin{aligned}
+    |f(x) - l| &lt; \epsilon \\
+    |x-1| &lt; \epsilon
+\end{aligned}</span></p>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Let <span class="math inline">\epsilon &gt; 0</span> is given and <span class="math inline">\delta &gt; 0</span> such that <span class="math inline">\epsilon = \delta</span>. Now consider: <span class="math display">|x-1| &lt; \delta = \epsilon</span></p>
+</div>
+</div>
+<div id="ex-limit-linear" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 2.5
+</div>
+<p><span class="math display">f(x) = \frac{3}{5}x - 2</span> <span class="math display">\lim_{x\to 1} f(x) = -\frac{7}{5}</span></p>
+<p><em>Rough work.</em> <span class="math display">\begin{aligned}
+    |f(x) - l|                       &amp; &lt; \epsilon            \\
+    |\frac{3x}{5} - 2 + \frac{7}{5}| &amp; &lt; \epsilon            \\
+    |\frac{3x}{5} - \frac{3}{5}|     &amp; &lt; \epsilon            \\
+    \frac{3}{5}|x-1|                 &amp; &lt; \epsilon            \\
+    |x-1|                            &amp; &lt; \frac{5\epsilon}{3}
+\end{aligned}</span></p>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Let <span class="math inline">\epsilon &gt; 0</span> and <span class="math inline">\delta = \frac{5\epsilon}{3}</span> such that <span class="math inline">|x-1| &lt; \frac{5\epsilon}{3}</span>. <span class="math display">\begin{aligned}
+    |x-1|                            &amp; &lt; \frac{5\epsilon}{3} \\
+    |3x-3|                           &amp; &lt; 5\epsilon           \\
+    |\frac{3x}{5} - \frac{3}{5}|     &amp; &lt; \epsilon            \\
+    |\frac{3x}{5} - 2 + \frac{7}{5}| &amp; &lt; \epsilon            \\
+    |f(x) - (-\frac{7}{5})|          &amp; &lt; \epsilon 
+\end{aligned}</span></p>
+</div>
+</div>
+<div id="ex-limit-square" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 2.6
+</div>
+<p><span class="math display">\lim_{x \to 1} x^2 = 1</span></p>
+<p><em>Rough work.</em> <span class="math display">\begin{aligned}
+    |x^2 - 1|             &amp; &lt; \epsilon                                         \\
+    |(x+1)(x-1)|          &amp; &lt; \epsilon                                         \\
+    |x+1||x-1|            &amp; &lt; \epsilon                                         \\
+    |x-1|                 &amp; &lt; \frac{\epsilon}{|x+1|}                           \\
+    |x-1|                 &amp; &lt; \frac{1}{2}                                      \\
+    -\frac{1}{2} &lt; x - 1  &amp; &lt; \frac{1}{2}                                      \\
+    \frac{1}{2} &lt; x       &amp; &lt; \frac{3}{2}                                      \\
+    \delta                &amp; = min\{\frac{1}{2},\delta&#39; = \frac{2\epsilon}{3}\} \\
+    \text{Where} \: |x-1| &amp; &lt; \delta&#39;                                          \\
+    \delta                &amp; \leq \frac{1}{2}                                   \\
+    \delta                &amp; \leq \delta&#39;
+\end{aligned}</span></p>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Let <span class="math inline">\epsilon &gt; 0</span> such that <span class="math inline">\delta = min\{\frac{1}{2},\frac{2\epsilon}{3}\}</span>. <span class="math display">\begin{aligned}
+    |x-1|      &amp; &lt; \delta                                        \\
+    |x-1||x+1| &amp; &lt; \delta \cdot |x+1|                            \\
+    |x^2-1|    &amp; &lt; \delta \cdot |x+1| = \delta \cdot \frac{3}{2} \\
+    |x^2-1|    &amp; &lt; \frac{2\epsilon}{3} \times \frac{3}{2}        \\
+    |x^2-1|    &amp; &lt; \epsilon 
+\end{aligned}</span></p>
+</div>
+</div>
+<h2 id="limits-of-sums-products-and-quotients"><span class="secnum">2.3</span> Limits of sums, products and quotients</h2>
+<div id="thm-limit-laws" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 2.7 <span class="callout__title">Limit laws</span>
+</div>
+<p>Let: <span class="math display">\lim_{x \to a} f(x) = l</span> <span class="math display">\lim_{x \to a} g(x) = m</span> Then the following are true:</p>
+<ol type="i">
+<li><p><span class="math inline">\displaystyle\lim_{x \to a} (f+g)(x) = l + m</span></p></li>
+<li><p><span class="math inline">\displaystyle\lim_{x \to a} (f \cdot g)(x) = l \cdot m</span></p></li>
+<li><p><span class="math inline">\displaystyle\lim_{x \to a} (\frac{f}{g})(x) = \frac{l}{m}</span>, <span class="math inline">m \neq 0</span></p></li>
+</ol>
+</div>
+<div id="lem-approx" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Lemma 2.8
+</div>
+<ol type="i">
+<li><p>If <span class="math display">|x-x_0| &lt; \frac{\epsilon}{2} \: \text{and} \: |y-y_0| &lt; \frac{\epsilon}{2}</span> then <span class="math display">|(x+y) - (x_0+y_0)| &lt; \epsilon</span></p></li>
+<li><p>If <span class="math display">|x-x_0| &lt; min(1,\frac{\epsilon}{2(|y_0|+1)}) \: \text{and} \: |y-y_0| &lt; \frac{\epsilon}{2(|x_0|+1)}</span> then <span class="math display">|xy-x_0y_0|&lt;\epsilon</span></p></li>
+<li><p>If <span class="math display">|y-y_0| &lt; min(\frac{y_0}{2},\frac{\epsilon \cdot |y_0|^2}{2})</span> then <span class="math display">|\frac{1}{y} - \frac{1}{y_0}| &lt; \epsilon \mid y \neq 0</span></p></li>
+</ol>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof of (i)
+</div>
+<p><span class="math display">\begin{aligned}
+    |(x+y) - (x_0+y_0)| &amp; = |(x-x_0) + (y-y_0)|                                \\
+    |x-x_0| + |y-y_0|   &amp; &lt; \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon 
+\end{aligned}</span></p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof of (ii)
+</div>
+<p><span class="math display">\begin{aligned}
+    |xy - x_0 y_0|                                                                      &amp; = |xy - x y_0 + x y_0 - x_0 y_0|                     \\
+                                                                                        &amp; = |x(y-y_0) + y_0(x-x_0)|                            \\
+    |x(y-y_0) + y_0(x-x_0)|                                                             &amp; \leq |x||y-y_0| + |y_0||x-x_0|                       \\
+    |x-x_0|                                                                             &amp; &lt; 1                                                  \\
+    | |x| - |x_0| | \leq |x-x_0|                                                        &amp; &lt; 1                                                  \\
+    |x|                                                                                 &amp; \leq 1 + |x_0|                                       \\
+    (1+|x_0|) \cdot \frac{\epsilon}{2(|x_0|+1)} + |y| \cdot \frac{\epsilon}{2(|x_0|+1)} &amp; &lt; \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon 
+\end{aligned}</span></p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof of Theorem 2.7
+</div>
+<p><span class="math display">\lim_{x \to a} f(x) = l \mid \lim_{x\to a} g(x)=m</span></p>
+<p>(i) <span class="math display">\lim_{x\to a} (f+g)(x) = l+m</span> We know there exist <span class="math inline">\delta_1 &gt; 0 \: \text{and} \: \delta_2 &gt; 0</span> such that: <span class="math display">0 &lt; |x-a| &lt; \delta_1 \implies |f(x)-l| &lt; \frac{\epsilon}{2}</span> <span class="math display">0 &lt; |x-a| &lt; \delta_2 \implies |g(x)-m| &lt; \frac{\epsilon}{2}</span> <span class="math display">\begin{aligned}
+    \text{Let } \delta    &amp; = \text{min}(\delta_1,\delta_2)                                               \\
+    0 &lt; |x-a| &lt; \delta    &amp; \implies |f(x) - l| &lt; \frac{\epsilon}{2}                                      \\
+    0 &lt; |x-a| &lt; \delta    &amp; \implies |g(x) - m| &lt; \frac{\epsilon}{2}                                      \\
+    |f(x) + g(x) - (l+m)| &amp; = |f(x) - l + g(x) - m|                                                       \\
+    |f(x) - l + g(x) - m| &amp; \leq |f(x)-l| + |g(x)-m| &lt; \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon
+\end{aligned}</span></p>
+<p>(ii) <span class="math display">\lim_{x\to a} (f\cdot g)(x) = l \cdot m</span> Given <span class="math inline">\epsilon &gt; 0</span>, we know that there exists <span class="math inline">\delta_1&gt;0</span> and <span class="math inline">\delta_2&gt;0</span> such that: <span class="math display">0 &lt; |x-a| &lt; \delta_1 \implies |f(x)-l| &lt; \text{min}\left(1,\frac{\epsilon}{2(|m|+1)}\right)</span> <span class="math display">0 &lt; |x-a| &lt; \delta_2 \implies |g(x)-m|&lt; \frac{\epsilon}{2(|l|+2)}</span> <span class="math display">\begin{aligned}
+    \text{Define} \: \delta          &amp; = \text{min}(\delta_1,\delta_2)                                        \\
+                                     &amp; \text{Then:}                                                           \\
+    0 &lt; |x-a| &lt; \delta               &amp; \implies |f(x)-l| &lt; \text{min}\left(1,\frac{\epsilon}{2(|m|+1)}\right) \\
+    0 &lt; |x-a| &lt; \delta               &amp; \implies |g(x)-m| &lt; \frac{\epsilon}{2(|l|+1)}                          \\
+    \therefore |f(x)\cdot g(x) - lm| &amp; &lt; \epsilon \: [\text{\href{#lem-approx}{Lemma 2.8}\,(ii)}]
+\end{aligned}</span></p>
+<p>(iii) <span class="math display">\lim_{x \to a} (\frac{f}{g})(x) = \frac{l}{m} \implies \lim_{x \to a} (f \cdot \frac{1}{g})(x) = \frac{l}{m}</span> <span class="math display">\lim_{x\to a} (\frac{1}{g})(x) = \frac{1}{m}</span> Given <span class="math inline">\epsilon &gt; 0</span> there exist <span class="math inline">\delta &gt; 0</span> such that : <span class="math display">0 &lt; |x-a| &lt; \delta \implies |g(x)-m| &lt; \text{min}\left(\frac{|m|}{2},\frac{\epsilon |m|^2}{2}\right)</span> <span class="math display">\implies |\left(\frac{1}{g}\right)(x) - \frac{1}{m}| &lt; \epsilon \: [\text{\href{#lem-approx}{Lemma 2.8}\,(iii)}]</span></p>
+</div>
+<div id="ex-limit-laws" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 2.9
+</div>
+<p><span class="math display">f(x) = x + \frac{1}{x^3} \mid \lim_{x \to 1} f(x) = 2</span> <span class="math display">\begin{aligned}
+    g(x)                                        &amp; = x                     \\
+    \lim_{x \to 1} g(x)                         &amp; = 1                     \\
+    \lim_{x \to 1} x^3                          &amp; = 1                     \\
+    \lim_{x \to 1} x \cdot x \cdot x            &amp; = 1 \cdot 1 \cdot 1 = 1 \\
+    \lim_{x\to 1} \left(\frac{1}{g}\right)^3    &amp; = \frac{1}{1} = 1       \\
+    \lim_{x \to 1} (f+g)(x)                     &amp; = l + m                 \\
+    \therefore \lim_{x \to 1} x + \frac{1}{x^3} &amp; = 1 + 1 = 2
+\end{aligned}</span></p>
+</div>

@@ -1,0 +1,439 @@
+<h2 id="vector-spaces-1"><span class="secnum">2.1</span> Vector Spaces</h2>
+<div id="definition-2-1" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 2.1 <span class="callout__title">Vector Space</span>
+</div>
+<p>A <strong>vector space</strong> (or linear space) consists of the following:</p>
+<ol type="i">
+<li><p>a field <span class="math inline">F</span> of scalars;</p></li>
+<li><p>a set <span class="math inline">V</span> of objects, called vectors;</p></li>
+<li><p>a rule (or operation), called vector addition, which associates with each pair of vectors <span class="math inline">\alpha, \beta</span> in <span class="math inline">V</span> a vector <span class="math inline">\alpha + \beta</span> in <span class="math inline">V</span>, called the sum of <span class="math inline">\alpha</span> and <span class="math inline">\beta</span>, in such a way that</p>
+<ol type="a">
+<li><p>addition is commutative, <span class="math inline">\alpha + \beta = \beta + \alpha</span>;</p></li>
+<li><p>addition is associative, <span class="math inline">\alpha + (\beta + \gamma) = (\alpha + \beta) +
+                            \gamma</span>;</p></li>
+<li><p>there is a unique vector <span class="math inline">0</span> in <span class="math inline">V</span>, called the zero vector, such that <span class="math inline">\alpha
+                            + 0 = \alpha</span> for all <span class="math inline">\alpha</span> in <span class="math inline">V</span>;</p></li>
+<li><p>for each vector <span class="math inline">\alpha</span> in <span class="math inline">V</span> there is a unique vector <span class="math inline">-\alpha</span> in <span class="math inline">V</span> such that <span class="math inline">\alpha + (-\alpha) = 0</span>;</p></li>
+</ol></li>
+<li><p>a rule (or operation), called scalar multiplication, which associates with each scalar <span class="math inline">c</span> in <span class="math inline">F</span> and vector <span class="math inline">\alpha</span> in <span class="math inline">V</span> a vector <span class="math inline">c\alpha</span> in <span class="math inline">V</span>, called the product of <span class="math inline">c</span> and <span class="math inline">\alpha</span>, in such a way that</p>
+<ol type="a">
+<li><p><span class="math inline">1\alpha = \alpha</span> for every <span class="math inline">\alpha</span> in <span class="math inline">V</span>;</p></li>
+<li><p><span class="math inline">(c_1c_2)\alpha = c_1(c_2\alpha)</span>;</p></li>
+<li><p><span class="math inline">c(\alpha + \beta) = c \alpha + c \beta</span>;</p></li>
+<li><p><span class="math inline">(c_1 + c_2)\alpha = c_1 \alpha + c_2 \alpha</span>.</p></li>
+</ol></li>
+</ol>
+</div>
+<p>A vector space is a composite object consisting of a field, a set of vectors, and two operations with certain special properties. The same set of vectors may be part of a number of distinct vector spaces.</p>
+<div id="example-2-2" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 2.2
+</div>
+<p><strong>The n-tuple space</strong>, <span class="math inline">F^n</span>. Let <span class="math inline">F</span> be any field, and let <span class="math inline">V</span> be the set of all <span class="math inline">n</span>-tuples <span class="math inline">\alpha = (x_1, x_2, \cdots, x_n)</span> of scalars <span class="math inline">x_i</span> in <span class="math inline">F</span>. If <span class="math inline">\beta = (y_1,y_2, \cdots y_n)</span> with <span class="math inline">y_i</span> in <span class="math inline">F</span>, the sum of <span class="math inline">\alpha</span> and <span class="math inline">\beta</span> is defined by <span class="math display">\alpha + \beta = (x_1 + y_1, x_2 + y_2, \cdots, x_n + y_n).</span> The product of a scalar <span class="math inline">c</span> and vector <span class="math inline">\alpha</span> is defined by <span class="math display">c \alpha = (cx_1,cx_2, \cdots, cx_n).</span></p>
+</div>
+<div id="example-2-3" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 2.3
+</div>
+<p><strong>The space of <span class="math inline">m \times n</span> matrices</strong>, <span class="math inline">F^{m \times n}</span>. Let <span class="math inline">F</span> be any field and let <span class="math inline">m</span> and <span class="math inline">n</span> by positive integers. Let <span class="math inline">F^{m \times n}</span> be the set of all <span class="math inline">m \times n</span> matrices over the field <span class="math inline">F</span>. The sum of two vectors <span class="math inline">A</span> and <span class="math inline">B</span> in <span class="math inline">F^{m \times n}</span> is defined by <span class="math display">(A+B)_{ij} = A_{ij} + B_{ij}.</span> The product of a scalar <span class="math inline">c</span> and the matrix <span class="math inline">A</span> is defined by <span class="math display">(cA)_{ij} = cA_{ij}.</span></p>
+</div>
+<div id="example-2-4" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 2.4
+</div>
+<p><strong>The space of functions from a set to a field.</strong> Let <span class="math inline">F</span> be any field and let <span class="math inline">S</span> be any non-empty set. Let <span class="math inline">V</span> be the set of all functions from the set <span class="math inline">S</span> into <span class="math inline">F</span>. The sum of two vectors <span class="math inline">f</span> and <span class="math inline">g</span> in <span class="math inline">V</span> is the vector <span class="math inline">f+g</span>, i.e., the function from <span class="math inline">S</span> into <span class="math inline">F</span>, defined by <span class="math display">(f+g)(s) = f(s) + g(s).</span> The product of the scalar <span class="math inline">c</span> and the function <span class="math inline">f</span> is the function <span class="math inline">cf</span> defined by <span class="math display">(cf)(s) = cf(s).</span></p>
+</div>
+<div id="example-2-5" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 2.5
+</div>
+<p><strong>The space of polynomial functions over a field <span class="math inline">F</span>.</strong> Let <span class="math inline">F</span> be a field and let <span class="math inline">V</span> be the set of all functions <span class="math inline">f</span> from <span class="math inline">F</span> into <span class="math inline">F</span> which have a rule of the form <span class="math display">f(x) = c_0 + c_1x + \cdots + c_nx^n</span> where <span class="math inline">c_0, c_1, \cdots, c_n</span> are fixed scalars in <span class="math inline">F</span>. A function of this type is called a <strong>polynomial function on <span class="math inline">F</span>.</strong> If <span class="math inline">f</span> and <span class="math inline">g</span> are polynomial functions and <span class="math inline">c</span> is in <span class="math inline">F</span>, then <span class="math inline">f+g</span> and <span class="math inline">cf</span> are again polynomial functions.</p>
+</div>
+<p>If <span class="math inline">c</span> is a scalar and <span class="math inline">0</span> is the zero vector, then <span class="math display">c0 = c(0+0) = c0 + c0.</span> Adding <span class="math inline">-(c0)</span>, we obtain <span class="math display">c0 = 0.</span> Similarly, for the scalar <span class="math inline">0</span> and any vector <span class="math inline">\alpha</span> we find that <span class="math display">0 \alpha = 0.</span> If <span class="math inline">c</span> is a non-zero scalar and <span class="math inline">\alpha</span> is a vector such that <span class="math inline">c\alpha = 0</span>, then, <span class="math inline">c^{-1}(c\alpha)=0</span>. But <span class="math display">c^{-1}(c\alpha) = (c^{-1}c)\alpha = 1 \alpha = \alpha</span> hence, <span class="math inline">\alpha = 0</span>. If <span class="math inline">c</span> is a scalar and <span class="math inline">\alpha</span> a vector such that <span class="math inline">c \alpha = 0</span>, then either <span class="math inline">c</span> is the zero scalar or <span class="math inline">\alpha</span> is the zero vector.</p>
+<p>If <span class="math inline">\alpha</span> is any vector in <span class="math inline">V</span>, then <span class="math display">0 = 0\alpha = (1-1) \alpha = 1 \alpha
+    + (-1)\alpha = \alpha + (-1)\alpha</span> from which it follows that <span class="math display">(-1)\alpha =
+    -\alpha.</span></p>
+<div id="definition-2-6" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 2.6 <span class="callout__title">Linear Combination</span>
+</div>
+<p>A vector <span class="math inline">\beta</span> in <span class="math inline">V</span> is said to be a linear combination of the vectors <span class="math inline">\alpha_1, \cdots, \alpha_n</span> in <span class="math inline">V</span> provided there exists scalars <span class="math inline">c_1, \cdots, c_n</span> in <span class="math inline">F</span> such that <span class="math display">\beta = c_a \alpha_1 + \cdots + c_n \alpha_n = \sum_{i=1}^{n}c_i \alpha_i.</span></p>
+</div>
+<h2 id="subspaces"><span class="secnum">2.2</span> Subspaces</h2>
+<div id="definition-2-7" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 2.7 <span class="callout__title">Subspace</span>
+</div>
+<p>Let <span class="math inline">V</span> be a vector space over the field <span class="math inline">F</span>. A <strong>subspace</strong> of <span class="math inline">V</span> is a subset <span class="math inline">W</span> of <span class="math inline">V</span> which is itself a vector space over <span class="math inline">F</span> with the operations of vector addition and scalar multiplication on <span class="math inline">V</span>.</p>
+</div>
+<p>The subset <span class="math inline">W</span> of <span class="math inline">V</span> is a subspace if for each <span class="math inline">\alpha</span> and <span class="math inline">\beta</span> in <span class="math inline">W</span> the vector <span class="math inline">\alpha + \beta</span> is again in <span class="math inline">W</span>; the <span class="math inline">0</span> vector is in <span class="math inline">W</span>; for each <span class="math inline">\alpha</span> in <span class="math inline">W</span> the vector <span class="math inline">(-\alpha)</span> is in <span class="math inline">W</span>; for each <span class="math inline">\alpha</span> in <span class="math inline">W</span> and each scalar <span class="math inline">c</span> the vector <span class="math inline">c\alpha</span> is in <span class="math inline">W</span>.</p>
+<div id="theorem-2-8" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 2.8
+</div>
+<p>A non-empty subset <span class="math inline">W</span> of <span class="math inline">V</span> is a subspace of <span class="math inline">V</span> if and only if for each pair of vectors <span class="math inline">\alpha, \beta</span> in <span class="math inline">W</span> and each scalar <span class="math inline">c</span> in <span class="math inline">F</span> the vector <span class="math inline">c\alpha + \beta</span> is again in <span class="math inline">W</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Suppose that <span class="math inline">W</span> is a non-empty subset of <span class="math inline">V</span> such that <span class="math inline">c \alpha + \beta</span> belongs to <span class="math inline">W</span> for all vectors <span class="math inline">\alpha, \beta</span> in <span class="math inline">W</span> and all scalars <span class="math inline">c</span> in <span class="math inline">F</span>. Since <span class="math inline">W</span> is non-empty, there is a vector <span class="math inline">\rho</span> in <span class="math inline">W</span>, and hence <span class="math inline">(-1)\rho + \rho = 0</span> is in <span class="math inline">W</span>. Then if <span class="math inline">\alpha</span> is any vector in <span class="math inline">W</span> and <span class="math inline">c</span> any scalar, the vector <span class="math inline">c \alpha = c \alpha + 0</span> is in <span class="math inline">W</span>. In particular, <span class="math inline">(-1)\alpha = -\alpha</span> is in <span class="math inline">W</span>. Finally, if <span class="math inline">\alpha</span> and <span class="math inline">\beta</span> are in <span class="math inline">W</span>, then <span class="math inline">\alpha + \beta = 1\alpha + \beta</span> is in <span class="math inline">W</span>. Thus <span class="math inline">W</span> is a subspace of <span class="math inline">V</span>.</p>
+<p>Conversely, if <span class="math inline">W</span> is a subspace of <span class="math inline">V</span>, <span class="math inline">\alpha</span> and <span class="math inline">\beta</span> are in <span class="math inline">W</span>, and <span class="math inline">c</span> is a scalar, certainly <span class="math inline">c\alpha + \beta</span> is in <span class="math inline">W</span>.</p>
+</div>
+<p>If <span class="math inline">W</span> is a non-empty subset of <span class="math inline">V</span> such that <span class="math inline">c\alpha + \beta</span> is in <span class="math inline">V</span> for all <span class="math inline">\alpha, \beta</span> in <span class="math inline">W</span> and all <span class="math inline">c</span> in <span class="math inline">F</span>, then <span class="math inline">W</span> is a vector space.</p>
+<ul>
+<li><p>If <span class="math inline">V</span> is any vector space, <span class="math inline">V</span> is a subspace of <span class="math inline">V</span>; the subset consisting of the zero vector alone is a subspace of <span class="math inline">V</span>, called the <strong>zero sub-space</strong> of <span class="math inline">V</span>.</p></li>
+<li><p>In <span class="math inline">F^n</span>, the set of <span class="math inline">n</span>-tuples <span class="math inline">(x_1, \cdots,x_n)</span> with <span class="math inline">x_1 = 0</span> is a subspace; however, the set of <span class="math inline">n</span>-tuples with <span class="math inline">x_1 = 1 + x_2</span> is not a subspace <span class="math inline">(n \geq 2).</span></p></li>
+<li><p>The space of polynomial functions over the field <span class="math inline">F</span> is a subspace of the space of all functions from <span class="math inline">F</span> into <span class="math inline">F</span>.</p></li>
+<li><p>An <span class="math inline">n \times n</span> matrix <span class="math inline">A</span> over the field <span class="math inline">F</span> is <strong>symmetric</strong> if <span class="math inline">A_{ij}
+              = A_{ji}</span> for each <span class="math inline">i</span> and <span class="math inline">j</span>. The symmetric matrices form a subspace of the space of all <span class="math inline">n \times n</span> matrices over <span class="math inline">F</span>.</p></li>
+<li><p>An <span class="math inline">n \times n</span> matrix <span class="math inline">A</span> over the field <span class="math inline">\mathbb{C}</span> of complex numbers is <strong>Hermitian</strong> (or <strong>self-adjoint</strong>) if <span class="math display">A_{jk} = \overline{A_{kj}}</span> for each <span class="math inline">j,k,</span> the bar denoting complex conjugation.</p></li>
+</ul>
+<p>A <span class="math inline">2 \times 2</span> matrix is Hermitian if and only if it has the form <span class="math display">\begin{bmatrix}
+        z    &amp;  &amp; x + iy \\
+        x-iy &amp;  &amp; w      \\
+    \end{bmatrix}</span> where <span class="math inline">x,y,z</span> and <span class="math inline">w</span> are real numbers. The set of all Hermitean matrices is not a subspace of the space of all <span class="math inline">n \times n</span> matrices over <span class="math inline">\mathbb{C}</span>.</p>
+<div id="lemma-2-9" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Lemma 2.9
+</div>
+<p>If <span class="math inline">A</span> is an <span class="math inline">m \times n</span> matrix over <span class="math inline">F</span> and <span class="math inline">B,C</span> are <span class="math inline">n \times p</span> matrices over <span class="math inline">F</span> then <span class="math display">A(dB + C) = d(AB) + AC</span> for each scalar <span class="math inline">d</span> in <span class="math inline">F</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p><span class="math display">\begin{aligned}
+        [A(dB+C)]_{ij} &amp; = \sum_k A_{ik}(dB + C)_{kj}                   \\
+                       &amp; = \sum_k (dA_{ik}B_{kj} + A_{ik}C_{kj})        \\
+                       &amp; = d \sum_k A_{ik}B_{kj} + \sum_k A_{ik} C_{kj} \\
+                       &amp; = d(AB)_{ij} + (AC)_{ij}                       \\
+                       &amp; = [d(AB) + AC]_{ij}
+    
+\end{aligned}</span></p>
+</div>
+<div id="theorem-2-10" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 2.10
+</div>
+<p>Let <span class="math inline">V</span> be a vector space over the field <span class="math inline">F</span>. The intersection of any collection of subspaces of <span class="math inline">V</span> is a subspace of <span class="math inline">V</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Let <span class="math inline">\{W_a\}</span> be a collection of subspaces of <span class="math inline">V</span>, and let <span class="math inline">W = \bigcap^{}_{a} W_a</span> be their intersection. We know <span class="math inline">W</span> is defined as the set of all elements belonging to every <span class="math inline">W_a</span>. Since each <span class="math inline">W_a</span> is a subspace, each contains the zero vector. Thus the zero vector is in the intersection <span class="math inline">W</span>, and <span class="math inline">W</span> is non-empty. Let <span class="math inline">\alpha</span> and <span class="math inline">\beta</span> be vectors in <span class="math inline">W</span> and let <span class="math inline">c</span> be a scalar. By definition of <span class="math inline">W</span>, both <span class="math inline">\alpha</span> and <span class="math inline">\beta</span> belong to each <span class="math inline">W_a</span>, and because each <span class="math inline">W_a</span> is a subspace, the vector <span class="math inline">(c\alpha + \beta)</span> is in every <span class="math inline">W_a</span>. Thus <span class="math inline">(c\alpha + \beta)</span> is again in <span class="math inline">W</span>. Therefore, <span class="math inline">W</span> is a subspace of <span class="math inline">V</span>.</p>
+</div>
+<p>From the above theorem it follows that if <span class="math inline">S</span> is any collection of vectors in <span class="math inline">V</span>, then there is a smallest subspace of <span class="math inline">V</span> which contains <span class="math inline">S</span>, that is, a subspace which contains <span class="math inline">S</span> and which is contained in every other subspace containing <span class="math inline">S</span>.</p>
+<div id="definition-2-11" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 2.11 <span class="callout__title">The Subspace Spanned</span>
+</div>
+<p>Let <span class="math inline">S</span> be a set of vectors in a vector space <span class="math inline">V</span>. The subspace spanned by <span class="math inline">S</span> is defined to be the intersection <span class="math inline">W</span> of all subspaces of <span class="math inline">V</span> which contains <span class="math inline">S</span>. When <span class="math inline">S</span> is a finite set of vectors, <span class="math inline">S = \{\alpha_1, \alpha_2, \cdots, \alpha_n\}</span>, we shall simply call <span class="math inline">W</span> the <strong>subspace spanned by the vectors <span class="math inline">\alpha_1,\alpha_2,\cdots,\alpha_n</span>.</strong></p>
+</div>
+<div id="theorem-2-12" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 2.12
+</div>
+<p>The subspace spanned by a non-empty subset <span class="math inline">S</span> of a vector space <span class="math inline">V</span> is the set of all linear combinations of vectors in <span class="math inline">S</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Let <span class="math inline">W</span> be the subspace spanned by <span class="math inline">S</span>. Then each linear combination <span class="math display">\alpha = x_1 \alpha_1 + x_2 \alpha_2 + \cdots + x_m \alpha_m</span> of vectors <span class="math inline">\alpha_1, \alpha_2, \cdots, \alpha_m</span> in <span class="math inline">S</span> is clearly in <span class="math inline">W</span>. Thus <span class="math inline">W</span> contains the set <span class="math inline">L</span> of all linear combinations of vectors in <span class="math inline">S</span>. The set <span class="math inline">L</span>, on the other hand, contains <span class="math inline">S</span> and is non-empty. If <span class="math inline">\alpha,\beta</span> belong to <span class="math inline">L</span> then <span class="math inline">\alpha</span> is a linear combination, <span class="math display">\alpha = x_1 \alpha_1 + x_2 \alpha_2 + \cdots + x_m \alpha_m</span> of vectors <span class="math inline">\alpha_i</span> in <span class="math inline">S</span>, and <span class="math inline">\beta</span> is a linear combination, <span class="math display">\beta = y_1\beta_1 + y_2\beta_2 + \cdots + y_n\beta_n</span> of vectors <span class="math inline">\beta_j</span> in <span class="math inline">S</span>. For each scalar <span class="math inline">c</span>, <span class="math display">c\alpha + \beta = \sum_{i=1}^{m} (cx_i)\alpha_i + \sum_{j=1}^{n} y_i \beta_j.</span> Hence <span class="math inline">c \alpha + \beta</span> belongs to <span class="math inline">L</span>. Thus <span class="math inline">L</span> is a subspace of <span class="math inline">V</span>.</p>
+<p>Now we have shown that <span class="math inline">L</span> is a subspace of <span class="math inline">V</span> which contains <span class="math inline">S</span>, and also that any subspace which contains <span class="math inline">S</span> contains <span class="math inline">L</span>. It follows that <span class="math inline">L</span> is the intersection of all subspaces containing <span class="math inline">S</span>, i.e., that <span class="math inline">L</span> is the subspace spanned by the set <span class="math inline">S</span>.</p>
+</div>
+<div id="definition-2-13" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 2.13 <span class="callout__title">Sum of the Subsets</span>
+</div>
+<p>If <span class="math inline">S_1, S_2, \cdots, S_k</span> are subsets of a vector space <span class="math inline">V</span>, the set of all sums <span class="math display">\alpha_1 + \alpha_2 + \cdots + \alpha_k</span> of vectors <span class="math inline">\alpha_i</span> in <span class="math inline">S_i</span> is called the sum of the subsets <span class="math inline">S_1, S_2, \ldots, S_k</span> and is denoted by <span class="math display">S_1 + S_2 + \cdots + S_k</span> or by <span class="math display">\sum_{i=1}^{k} S_i.</span></p>
+</div>
+<div id="example-2-14" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 2.14
+</div>
+<p>Let <span class="math inline">A</span> be an <span class="math inline">m \times n</span> matrix over a field <span class="math inline">F</span>. The <strong>row vectors</strong> of <span class="math inline">A</span> are the vectors in <span class="math inline">F^n</span> given by <span class="math inline">\alpha_i = (A_{i1}, \ldots, A_{in}), i = 1, \ldots, m</span>. The subspace of <span class="math inline">F^n</span> spanned by the row vectors of <span class="math inline">A</span> is called the <strong>row space</strong> of <span class="math inline">A</span>.</p>
+</div>
+<div id="example-2-15" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 2.15
+</div>
+<p>Let <span class="math inline">V</span> be the space of all polynomial functions over <span class="math inline">F</span>. Let <span class="math inline">S</span> be the subset of <span class="math inline">V</span> consisting of the polynomial functions <span class="math inline">f_0, f_1, f_2, \cdots</span> defined by <span class="math display">f_n(x) = x^n, \hspace{1cm} n = 0, 1 ,2 , \ldots</span> Then <span class="math inline">V</span> is the subspace spanned by the set <span class="math inline">S</span>.</p>
+</div>
+<h2 id="bases-and-dimension"><span class="secnum">2.3</span> Bases and Dimension</h2>
+<div id="definition-2-16" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 2.16 <span class="callout__title">Linearly Dependent</span>
+</div>
+<p>Let <span class="math inline">V</span> be a vector space over <span class="math inline">F</span>. A subset <span class="math inline">S</span> of <span class="math inline">V</span> is said to be linearly dependent if there exist distinct vectors <span class="math inline">\alpha_1,\alpha_2, \ldots, \alpha_n</span> in <span class="math inline">S</span> and scalars <span class="math inline">c_1,c_2, \ldots, c_n</span> in <span class="math inline">F</span>, not all of which are <span class="math inline">0</span>, such that <span class="math display">c_1 \alpha_1 + c_2 \alpha_2 + \cdots + c_n \alpha_n = 0.</span> A set which is not linearly dependent is called linearly independent.</p>
+</div>
+<p>The following are easy consequences of the definition.</p>
+<ol type="i">
+<li><p>Any set which contains a linearly dependent set is linearly dependent.</p></li>
+<li><p>Any subset of a linearly independent set is linearly independent.</p></li>
+<li><p>Any set which contains the <span class="math inline">0</span> vector is linearly independent.</p></li>
+<li><p>A set <span class="math inline">S</span> of vectors is linearly independent if and only if each finite subset of <span class="math inline">S</span> is linearly independent, i.e., if and only if for any distinct vectors <span class="math inline">\alpha_1, \ldots, \alpha_n</span> of <span class="math inline">S</span>, <span class="math inline">c_1 \alpha_1 + \cdots + c_n \alpha_n = 0</span> implies each <span class="math inline">c_i = 0</span>.</p></li>
+</ol>
+<div id="definition-2-17" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 2.17 <span class="callout__title">Basis</span>
+</div>
+<p>Let <span class="math inline">V</span> be a vector space. A basis for <span class="math inline">V</span> is a linearly independent set of vectors in <span class="math inline">V</span> which spans the space <span class="math inline">V</span>. The space <span class="math inline">V</span> is finite-dimensional if it has a finite basis.</p>
+</div>
+<div id="example-2-18" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 2.18
+</div>
+<p>Let <span class="math inline">P</span> be an invertible <span class="math inline">n \times n</span> matrix with entries in the field <span class="math inline">F</span>. Then <span class="math inline">P_1, \ldots, P_n</span>, the columns of <span class="math inline">P</span>, form a basis for the space of column matrices, <span class="math inline">F^{n \times 1}</span>. We see that as follows. If <span class="math inline">X</span> is a column matrix, then <span class="math display">PX = x_1P_1 + \ldots + x_nP_n.</span> Since <span class="math inline">PX = 0</span> has only the trivial solution <span class="math inline">X = 0</span>, it follows that <span class="math inline">\{P_1, \ldots, P_n\}</span> is a linearly independent set. Why does it span <span class="math inline">F^{n \times 1}</span>? Let <span class="math inline">Y</span> be any column matrix. If <span class="math inline">X = P^{-1}Y</span>, then <span class="math inline">Y = PX</span>, that is, <span class="math display">Y = x_1P_1 + \ldots + x_nP_n.</span> So <span class="math inline">\{P_1, \ldots, P_n\}</span> is a basis for <span class="math inline">F^{n \times 1}</span>.</p>
+</div>
+<div id="theorem-2-19" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 2.19
+</div>
+<p>Let <span class="math inline">V</span> be a vector space which is spanned by a finite set of vectors <span class="math inline">\beta_1, \beta_2, \ldots, \beta_m</span>. Then any independent set of vectors in <span class="math inline">V</span> is finite and contains no more than <span class="math inline">m</span> elements.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>To prove the theorem it suffices to show that every subset <span class="math inline">S</span> of <span class="math inline">V</span> which contains more than <span class="math inline">m</span> vectors is linearly dependent. Let <span class="math inline">S</span> be such a set. In <span class="math inline">S</span> there are distinct vectors <span class="math inline">\alpha_1, \alpha_2, \ldots, \alpha_n</span> where <span class="math inline">n &gt; m</span>. Since <span class="math inline">\beta_1, \ldots, \beta_m</span> span <span class="math inline">V</span>, there exist scalars <span class="math inline">A_{ij}</span> in <span class="math inline">F</span> such that <span class="math display">\alpha_j = \sum_{i=1}^{m} A_{ij}\beta_i.</span></p>
+<p>For any <span class="math inline">n</span> scalars <span class="math inline">x_1, x_2, \ldots, x_n</span> we have <span class="math display">\begin{aligned}
+        x_1\alpha_1 + \ldots + x_n\alpha_n &amp; = \sum_{j=1}^{n} x_j\alpha_j                        \\
+                                           &amp; = \sum_{j=1}^{n} x_j \sum_{i=1}^{m} A_{ij}\beta_i   \\
+                                           &amp; = \sum_{j=1}^{n} \sum_{i=1}^{m} (A_{ij}x_j)\beta_i  \\
+                                           &amp; = \sum_{i=1}^{m} (\sum_{j=1}^{n} A_{ij}x_j)\beta_i.
+    
+\end{aligned}</span> Since <span class="math inline">n &gt; m</span>, we know that there exist scalars <span class="math inline">x_1, x_2, \ldots, x_n</span> not all <span class="math inline">0</span> such that <span class="math display">\sum_{j=1}^{n} A_{ij}x_j = 0, \hspace{1cm} 1 \leq i \leq m.</span> Hence <span class="math inline">x_1\alpha_1 + x_2\alpha_2 + \ldots + x_n\alpha_n = 0</span>. This shows that <span class="math inline">S</span> is a linearly dependent set.</p>
+</div>
+<div id="corollary-2-20" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Corollary 2.20
+</div>
+<p>Let <span class="math inline">V</span> be a finite-dimensional vector space and let <span class="math inline">n = \text{dim } V</span>. Then</p>
+<ol type="i">
+<li><p>any subset of <span class="math inline">V</span> which contains more than <span class="math inline">n</span> vectors is linearly dependent;</p></li>
+<li><p>no subset of <span class="math inline">V</span> which contains fewer than <span class="math inline">n</span> vectors can span <span class="math inline">V</span>.</p></li>
+</ol>
+</div>
+<div id="lemma-2-21" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Lemma 2.21
+</div>
+<p>Let <span class="math inline">S</span> be a linearly independent subset of a vector space <span class="math inline">V</span>. Suppose <span class="math inline">\beta</span> is a vector in <span class="math inline">V</span> which is not in the subspace spanned by <span class="math inline">S</span>. Then the set obtained by adjoining <span class="math inline">\beta</span> to <span class="math inline">S</span> is linearly independent.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Suppose <span class="math inline">\alpha_1, \ldots, \alpha_m</span> are distinct vectors in <span class="math inline">S</span> and that <span class="math display">c_1\alpha_1 + \ldots + c_m\alpha_m + b\beta = 0.</span> Then <span class="math inline">b = 0</span>; for otherwise, <span class="math display">\beta = \left(-\frac{c_1}{b}\right)\alpha_1 + \ldots + \left(-\frac{c_m}{b}\right)\alpha_m</span> and <span class="math inline">\beta</span> is in the subspace spanned by <span class="math inline">S</span>. Thus <span class="math inline">c_1\alpha_1 + \ldots + c_m\alpha_m = 0</span>, and since <span class="math inline">S</span> is a linearly independent set each <span class="math inline">c_i = 0</span>.</p>
+</div>
+<div id="theorem-2-22" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 2.22
+</div>
+<p>If <span class="math inline">W</span> is a subspace of a finite-dimensional vector space <span class="math inline">V</span>, every linearly independent subset of <span class="math inline">W</span> is finite and is part of a (finite) basis for <span class="math inline">W</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Suppose <span class="math inline">S_0</span> is a linearly independent subset of <span class="math inline">W</span>. If <span class="math inline">S</span> is a linearly independent subset of <span class="math inline">W</span> containing <span class="math inline">S_0</span>, then <span class="math inline">S</span> is also a linearly independent subset of <span class="math inline">V</span>; since <span class="math inline">V</span> is finite-dimensional, <span class="math inline">S</span> contains no more than <span class="math inline">\text{dim } V</span> elements.</p>
+<p>We extend <span class="math inline">S_0</span> to a basis for <span class="math inline">W</span>, as follows. If <span class="math inline">S_0</span> spans <span class="math inline">W</span>, then <span class="math inline">S_0</span> is a basis for <span class="math inline">W</span> and we are done. If <span class="math inline">S_0</span> does not span <span class="math inline">W</span>, we use the preceding lemma to find a vector <span class="math inline">\beta_1</span> in <span class="math inline">W</span> such that the set <span class="math inline">S_1 = S_0
+        \cup \{\beta_1\}</span> is independent. If <span class="math inline">S_1</span> spans <span class="math inline">W</span>, fine. If not, apply the lemma to obtain a vector <span class="math inline">\beta_2</span> in <span class="math inline">W</span> such that <span class="math inline">S_2 = S_1 \cup
+        \{\beta_2\}</span> is independent. If we continue in this way, then (in not more than <span class="math inline">\text{dim } V</span> steps) we reach a set <span class="math display">S_m = S_0 \cup \{\beta_1, \ldots,
+        \beta_m\}</span> which is a basis for <span class="math inline">W</span>.</p>
+</div>
+<div id="corollary-2-23" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Corollary 2.23
+</div>
+<p>If <span class="math inline">W</span> is a proper subspace of a finite-dimensional vector space <span class="math inline">V</span>, then <span class="math inline">W</span> is finite-dimensional and <span class="math inline">\text{dim } W &lt; \text{dim } V</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>We may suppose <span class="math inline">W</span> contains a vector <span class="math inline">\alpha \neq 0</span>. we know, there is a basis of <span class="math inline">W</span> containing <span class="math inline">\alpha</span> which contains no more than <span class="math inline">\text{dim } V</span> elements. Hence <span class="math inline">W</span> is finite-dimensional, and <span class="math inline">\text{dim } W \leq \text{dim } V</span>. Since <span class="math inline">W</span> is a proper subspace, there is a vector <span class="math inline">\beta</span> in <span class="math inline">V</span> which is not in <span class="math inline">W</span>. Adjoining <span class="math inline">\beta</span> to any basis of <span class="math inline">W</span>, we obtain a linearly independent subset of <span class="math inline">V</span>. Thus <span class="math inline">\text{dim } W &lt; \text{dim } V</span>.</p>
+</div>
+<div id="corollary-2-24" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Corollary 2.24
+</div>
+<p>In a finite-dimensional vector space <span class="math inline">V</span> every non-empty linearly independent set of vectors is part of a basis.</p>
+</div>
+<div id="corollary-2-25" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Corollary 2.25
+</div>
+<p>Let <span class="math inline">A</span> be an <span class="math inline">n \times n</span> matrix over a field <span class="math inline">F</span>, and suppose the row vectors of <span class="math inline">A</span> form a linearly independent set of vectors in <span class="math inline">F^n</span>. Then <span class="math inline">A</span> is invertible.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Let <span class="math inline">\alpha_1, \alpha_2, \ldots, \alpha_n</span> be the row vectors of <span class="math inline">A</span>, and suppose <span class="math inline">W</span> is the subspace of <span class="math inline">F^n</span> spanned by <span class="math inline">\alpha_1, \alpha_2, \ldots, \alpha_n</span>. Since <span class="math inline">\alpha_1, \alpha_2, \ldots, \alpha_n</span> are linearly independent, the dimension of <span class="math inline">W</span> is <span class="math inline">n</span>. Corollary <span class="math inline">2.3.5</span> now shows that <span class="math inline">W = F^n</span>. Hence there exist scalars <span class="math inline">B_{ij}</span> in <span class="math inline">F</span> such that <span class="math display">\epsilon_i = \sum_{j=1}^{n} B_{ij}\alpha_j, \hspace{1cm} 1 \leq i \leq n</span> where <span class="math inline">\{\epsilon_1, \epsilon_2, \ldots, \epsilon_n\}</span> is the standard basis of <span class="math inline">F^n</span>. Thus for the matrix <span class="math inline">B</span> with entries <span class="math inline">B_{ij}</span> we have <span class="math display">BA = I.</span></p>
+</div>
+<div id="theorem-2-26" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 2.26
+</div>
+<p>If <span class="math inline">W_1</span> and <span class="math inline">W_2</span> are finite-dimensional subspaces of a vector space <span class="math inline">V</span>, then <span class="math inline">W_1 + W_2</span> is finite-dimensional and <span class="math display">\text{dim } W_1 + \text{dim } W_2 = \text{dim }(W_1 \cap W_2) + \text{dim }(W_1 + W_2).</span></p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>We know, <span class="math inline">W_1 \cap W_2</span> has a finite basis <span class="math inline">\{\alpha_1, \ldots, \alpha_k\}</span> which is part of a basis <span class="math display">\{\alpha_1, \ldots, \alpha_k, \beta_1, \ldots, \beta_m\} \text{ for } W_1</span> and part of a basis <span class="math display">\{\alpha_1, \ldots, \alpha_k, \gamma_1, \ldots, \gamma_n\} \text{ for } W_2.</span> The subspace <span class="math inline">W_1 + W_2</span> is spanned by the vectors <span class="math display">\alpha_1, \ldots, \alpha_k, \beta_1, \ldots, \beta_m, \gamma_1, \ldots, \gamma_n</span> and these vectors form an independent set. For suppose <span class="math display">\sum x_i\alpha_i + \sum y_j\beta_j + \sum z_r\gamma_r = 0.</span> Then <span class="math display">-\sum z_r\gamma_r = \sum x_i\alpha_i + \sum y_j\beta_j</span> which shows that <span class="math inline">\sum z_r\gamma_r</span> belongs to <span class="math inline">W_1</span>. As <span class="math inline">\sum z_r\gamma_r</span> also belongs to <span class="math inline">W_2</span> it follows that <span class="math display">\sum z_r\gamma_r = \sum c_i\alpha_i</span> for certain scalars <span class="math inline">c_1, \ldots, c_k</span>. Because the set <span class="math display">\{\alpha_1, \ldots, \alpha_k, \gamma_1, \ldots, \gamma_n\}</span> is independent, each of the scalars <span class="math inline">z_r = 0</span>. Thus <span class="math display">\sum x_i\alpha_i + \sum y_j\beta_j = 0</span> and since <span class="math display">\{\alpha_1, \ldots, \alpha_k, \beta_1, \ldots, \beta_m\}</span> is also an independent set, each <span class="math inline">x_i = 0</span> and each <span class="math inline">y_j = 0</span>. Thus, <span class="math display">\{\alpha_1, \ldots, \alpha_k, \beta_1, \ldots, \beta_m, \gamma_1, \ldots, \gamma_n\}</span> is a basis for <span class="math inline">W_1 + W_2</span>. Finally <span class="math display">\begin{aligned}
+        \text{dim } W_1 + \text{dim } W_2 &amp; = (k+m) + (k+n)                                       \\
+                                          &amp; = k + (m+k+n)                                         \\
+                                          &amp; = \text{dim }(W_1 \cap W_2) + \text{dim }(W_1 + W_2).
+    
+\end{aligned}</span></p>
+</div>
+<h2 id="coordinates"><span class="secnum">2.4</span> Coordinates</h2>
+<div id="definition-2-27" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 2.27
+</div>
+<p>If <span class="math inline">V</span> is a finite-dimensional vector space, an <strong>ordered basis</strong> for <span class="math inline">V</span> is a finite sequence of vectors which is linearly independent and spans <span class="math inline">V</span>.</p>
+</div>
+<p>If the sequence <span class="math inline">\alpha_1, \ldots, \alpha_n</span> is an ordered basis for <span class="math inline">V</span>, then the set <span class="math inline">\{\alpha_1,\ldots,\alpha_n\}</span> is a basis for <span class="math inline">V</span>. Lets say that <span class="math display">\mathfrak{B} = \{\alpha_1,\ldots,\alpha_n\}</span> is an ordered basis for <span class="math inline">V</span>.</p>
+<p>Now suppose <span class="math inline">V</span> is a finite-dimensional vector space over the field <span class="math inline">F</span> and that <span class="math display">\mathfrak{B} = \{\alpha_1,\ldots,\alpha_n\}</span> is an ordered basis for <span class="math inline">V</span>. Given <span class="math inline">\alpha</span> in <span class="math inline">V</span>, there is a unique <span class="math inline">n</span>-tuple <span class="math inline">(x_1,\ldots,x_n)</span> of scalars such that <span class="math display">\alpha = \sum_{i=1}^{n}x_i \alpha_i.</span></p>
+<p>The <span class="math inline">n</span>-tuple is unique, because if we also have <span class="math display">\alpha = \sum_{i=1}^{n} z_i
+    \alpha_i</span> then <span class="math display">\sum_{i=1}^{n}(x_i-z_i)\alpha_i = 0</span></p>
+<p>and the linear independence of the <span class="math inline">\alpha_i</span> tells us that <span class="math inline">x_i - z_i = 0</span> for each <span class="math inline">i</span>. We shall call <span class="math inline">x_i</span> the <span class="math inline">i</span>th <strong>coordinate of <span class="math inline">\alpha</span> relative to the ordered basis</strong></p>
+<p><span class="math display">\mathfrak{B} = \{\alpha_1,\ldots,\alpha_n\}.</span></p>
+<p>If <span class="math display">\beta = \sum_{i=1}^{n} y_i \alpha_i</span> then <span class="math display">\alpha + \beta =
+    \sum_{i=1}^{n} (x_i + y_i)\alpha_i</span> so that the <span class="math inline">i</span>th coordinate of <span class="math inline">(\alpha +
+    \beta)</span> in this ordered basis is <span class="math inline">(x_i + y_i)</span>. Similarly, the <span class="math inline">i</span>th coordinate of <span class="math inline">(c\alpha)</span> is <span class="math inline">cx_i</span>. Every <span class="math inline">n</span>-tuple <span class="math inline">(x_1,\ldots,x_n)</span> in <span class="math inline">F^n</span> is the <span class="math inline">n</span>-tuple of coordinates of some vector in <span class="math inline">V</span>, namely the vector <span class="math display">\sum_{i=1}^{n} x_i \alpha_i.</span></p>
+<p>It will be more convenient to use the <strong>coordinate matrix of <span class="math inline">\alpha</span> relative to the ordered basis <span class="math inline">\mathfrak{B}</span>:</strong></p>
+<p><span class="math display">X =
+    \begin{bmatrix}
+        x_1    \\
+        \vdots \\
+        x_n
+    \end{bmatrix}</span></p>
+<p>rather than the <span class="math inline">n</span>-tuple <span class="math inline">(x_1,\ldots,x_n)</span> of coordinates. To indicate the dependence of this coordinate matrix on the basis, we shall use the symbol <span class="math display">[\alpha]_\mathfrak{B}</span> for the coordinate matrix of the vector <span class="math inline">\alpha</span> relative to the ordered basis <span class="math inline">\mathfrak{B}</span>.</p>
+<p>Suppose that <span class="math inline">V</span> is <span class="math inline">n</span>-dimentional and that</p>
+<p><span class="math display">\mathfrak{B} = \{\alpha_1,\ldots,\alpha_n\} \quad \textrm{and} \quad \mathfrak{B}&#39; = \{\alpha_1&#39;, \ldots, \alpha_n&#39;\}</span> are two ordered bases for <span class="math inline">V</span>. There are unique scalars <span class="math inline">P_{ij}</span> such that <span class="math display">\alpha_j&#39; = \sum_{i=1}^{n} P_{ij}\alpha_i, \quad 1 \leq j \leq n.</span></p>
+<div id="theorem-2-28" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 2.28
+</div>
+<p>Let <span class="math inline">V</span> be an <span class="math inline">n</span>-dimensional vector space over the field <span class="math inline">F</span>, and let <span class="math inline">\mathfrak{B}</span> and <span class="math inline">\mathfrak{B}&#39;</span> be two ordered bases of <span class="math inline">V</span>. Then there is a unique, necessarily invertible, <span class="math inline">n \times n</span> matrix <span class="math inline">P</span> with entries in <span class="math inline">F</span> such that</p>
+<ol type="i">
+<li><p><span class="math inline">[\alpha]_\mathfrak{B} = P[\alpha]_{\mathfrak{B}&#39;}</span></p></li>
+<li><p><span class="math inline">[\alpha]_{\mathfrak{B}&#39;} = P^{-1}[\alpha]_\mathfrak{B}</span></p></li>
+</ol>
+<p>for every vector <span class="math inline">\alpha</span> in <span class="math inline">V</span>. The columns of <span class="math inline">P</span> are given by <span class="math display">P_j = [\alpha_j&#39;]_\mathfrak{B}, \quad j = 1, \ldots, n.</span></p>
+</div>
+<div id="theorem-2-29" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 2.29
+</div>
+<p>Suppose <span class="math inline">P</span> is an <span class="math inline">n \times n</span> invertible matrix over <span class="math inline">F</span>. Let <span class="math inline">V</span> be an <span class="math inline">n</span>-dimensional vector space over <span class="math inline">F</span>, and let <span class="math inline">\mathfrak{B}</span> be an ordered basis of <span class="math inline">V</span>. Then there is a unique ordered basis <span class="math inline">\mathfrak{B}&#39;</span> of <span class="math inline">V</span> such that</p>
+<ol type="i">
+<li><p><span class="math inline">[\alpha]_\mathfrak{B} = P[\alpha]_{\mathfrak{B}&#39;}</span></p></li>
+<li><p><span class="math inline">[\alpha]_{\mathfrak{B}&#39;} = P^{-1}[\alpha]_\mathfrak{B}</span></p></li>
+</ol>
+<p>for every vector <span class="math inline">\alpha</span> in <span class="math inline">V</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Let <span class="math inline">\mathfrak{B}</span> consist of the vectors <span class="math inline">\alpha_1, \ldots, \alpha_n</span>. If <span class="math inline">\mathfrak{B}&#39; = \{\alpha_1&#39;, \ldots, \alpha_n&#39;\}</span> is an ordered basis of <span class="math inline">V</span> for which <span class="math inline">1</span> is valid, it is clear that</p>
+<p><span class="math display">\alpha_j&#39; = \sum_{i=1}^{n} = P_{ij}\alpha_i.</span></p>
+<p>Thus we only need to show that the vectors <span class="math inline">\alpha_j&#39;</span>, defined by these equations, form a basis. Let <span class="math inline">Q = P^{-1}</span>. Then <span class="math display">\begin{aligned}
+        \sum_{j} Q_{jk}\alpha_j&#39; &amp; = \sum_{j}Q_{jk} \sum_{i} P_{ij}\alpha_i             \\
+                                 &amp; = \sum_{j} \sum_{i} P_{ij} Q_{jk} \alpha_i           \\
+                                 &amp; = \sum_{i} \left(\sum_{j}P_{ij}Q_{jk}\right)\alpha_i \\
+                                 &amp; = \alpha_k
+    
+\end{aligned}</span></p>
+<p>Thus the subspace spanned by the set <span class="math display">\mathfrak{B}&#39; = \{\alpha_1&#39;, \ldots,
+        \alpha_n&#39;\}</span> contains <span class="math inline">\mathfrak{B}</span> and hence equals <span class="math inline">V</span>. Thus <span class="math inline">\mathfrak{B}&#39;</span> is a basis, and from its definition and Theorem <span class="math inline">2.4.1</span>, it is clear that <span class="math inline">1</span> is valid and hence also <span class="math inline">2</span>.</p>
+</div>
+<h2 id="summary-of-row-equivalence"><span class="secnum">2.5</span> Summary of Row-Equivalence</h2>
+<p>We know that if <span class="math inline">A</span> is an <span class="math inline">m \times n</span> matrix over the field <span class="math inline">F</span> the row vectors of <span class="math inline">A</span> are the vectors <span class="math inline">\alpha_1, \ldots, \alpha_m</span> in <span class="math inline">F^n</span> defined by <span class="math display">\alpha_i = (A_{i1}, \ldots, A_{in})</span> and that the row space of <span class="math inline">A</span> is the subspace of <span class="math inline">F^n</span> spanned by these vectors. The <strong>row rank</strong> of <span class="math inline">A</span> is the dimension of the row space of <span class="math inline">A</span>.</p>
+<div id="theorem-2-30" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 2.30
+</div>
+<p>Let <span class="math inline">R</span> be a non-zero row-reduced echelon matrix. Then the non-zero row vectors of <span class="math inline">R</span> form a basis for the row space of <span class="math inline">R</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Let <span class="math inline">\rho_1,\ldots,\rho_r</span> be the non-zero row vectors of <span class="math inline">R</span>: <span class="math display">\rho_i = (R_{i1}, \ldots, R_{in}).</span></p>
+<p>These vectors span the row space of <span class="math inline">R</span>; we need only prove they are linearly independent. Since <span class="math inline">R</span> is a row-reduced echelon matrix, there are positive integers <span class="math inline">k_1,\ldots,k_r</span> such that, for <span class="math inline">i \leq r</span></p>
+<ol type="i">
+<li><p><span class="math inline">R(i,j) = 0</span> if <span class="math inline">j &lt; k_i</span></p></li>
+<li><p><span class="math inline">R(i,k_j) = \delta_{ij}</span></p></li>
+<li><p><span class="math inline">k_1 &lt; \cdots &lt; k_r.</span></p></li>
+</ol>
+<p>Suppose <span class="math inline">\beta = (b_1, \cdots, b_n)</span> is a vector in the row space of <span class="math inline">R</span>: <span class="math display">\beta = c_1 \rho_1 + \cdots + c_r \rho_r.</span></p>
+<p>Then we claim that <span class="math inline">c_j = b_{k_i}</span>. For, <span class="math display">\begin{aligned}
+        b_{k_i} &amp; = \sum_{i=1}^{r} c_i R(i, k_j)   \\
+                &amp; = \sum_{i=1}^{r} c_i \delta_{ij} \\
+                &amp; = c_j.
+    
+\end{aligned}</span> In particular, if <span class="math inline">\beta = 0</span>, i.e., if <span class="math inline">c_1\rho_1 + \cdots + c_r \rho_r = 0</span>, then <span class="math inline">c_j</span> must be the <span class="math inline">k_j</span>th coordinate of the zero vector so that <span class="math inline">c_j=0, j = 1, \ldots, r</span>. Thus <span class="math inline">\rho_1, \ldots, \rho_r</span> are linearly independent.</p>
+</div>
+<div id="theorem-2-31" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 2.31
+</div>
+<p>Let <span class="math inline">m</span> and <span class="math inline">n</span> be positive integers and let <span class="math inline">F</span> be a field. Suppose <span class="math inline">W</span> is a subspace of <span class="math inline">F^n</span> and <span class="math inline">\dim W \leq m</span>. Then there is precisely one <span class="math inline">m \times n</span> row-reduced echelon matrix over <span class="math inline">F</span> which has <span class="math inline">W</span> as its row space.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>There is atleast one <span class="math inline">m \times n</span> row-reduced echelon matrix with row space <span class="math inline">W</span>. Since <span class="math inline">\dim W \leq m</span>, we can select some <span class="math inline">m</span> vectors <span class="math inline">\alpha_1,\ldots,\alpha_m</span> in <span class="math inline">W</span> which span <span class="math inline">W</span>. Let <span class="math inline">A</span> be the <span class="math inline">m \times n</span> matrix with row vectors <span class="math inline">\alpha_1, \ldots, \alpha_m</span> and let <span class="math inline">R</span> be a row-reduced echelon matrix which is row-equivalent to <span class="math inline">A</span>. Then the row space of <span class="math inline">R</span> is <span class="math inline">W</span>.</p>
+<p>Now let <span class="math inline">R</span> be any row-reduced echelon matrix which has <span class="math inline">W</span> as its row space. Let <span class="math inline">\rho_1, \ldots, \rho_r</span> be the non-zero row vectors of <span class="math inline">R</span> and suppose that the leading non-zero entry of <span class="math inline">\rho_i</span> occurs in column <span class="math inline">k_i, i = 1,
+        \ldots, r</span>. The vectors <span class="math inline">\rho_1,\ldots,\rho_r</span> form a basis for <span class="math inline">W</span>. We know if <span class="math inline">\beta - (b_1,\ldots,b_n)</span> is in <span class="math inline">W</span>, then <span class="math display">\beta = c_1 \rho_1 + \cdots + c_r
+        \rho_r,</span> and <span class="math inline">c_i = b_{k_i}</span>; in other words, the unique expression for <span class="math inline">\beta</span> as a linear combination of <span class="math inline">\rho_1, \ldots, \rho_r</span> is <span class="math display">\beta =
+        \sum_{i=1}^{r}b_{k_i} \rho_i.</span></p>
+<p>Thus any vector <span class="math inline">\beta</span> is determined if one knows the coordinates <span class="math inline">b_{k_i}, i
+        = 1, \ldots, r</span>.</p>
+<p>Suppose <span class="math inline">\beta</span> is in <span class="math inline">W</span> and <span class="math inline">\beta \neq 0</span>. We claim the first non-zero coordinate of <span class="math inline">\beta</span> occurs in one of the columns <span class="math inline">k_s</span>. Since <span class="math display">\beta =
+        \sum_{i=1}^{r}b_{k_i}\rho_i</span> and <span class="math inline">\beta \neq 0</span>, we can write</p>
+<p><span class="math display">\beta = \sum_{i=s}^{r} b_{k_i} \rho_i, \quad b_{k_s} \neq 0.</span></p>
+<p>One has <span class="math inline">R_{ij} = 0</span> if <span class="math inline">i&gt;s</span> and <span class="math inline">j \leq k_s</span>. Thus <span class="math display">\beta = (0, \ldots, 0,
+        \quad b_{k_s}, \ldots b_n), \quad b_{k_s} \neq 0</span> and the first non-zero coordinate of <span class="math inline">\beta</span> occurs in column <span class="math inline">k_s</span>. Note also that for each <span class="math inline">k_s, s =
+        1, \ldots, r,</span> there exists a vector in <span class="math inline">W</span> which has a non-zero <span class="math inline">k_s</span>th coordinate, namely <span class="math inline">\rho_s</span>.</p>
+<p>It is now clear that <span class="math inline">R</span> is uniquely determined by <span class="math inline">W</span>. The description of <span class="math inline">R</span> in terms of <span class="math inline">W</span> is as follows. We consider all vectors <span class="math inline">\beta = (b_1, \ldots,
+        b_n)</span> in <span class="math inline">W</span>. If <span class="math inline">\beta \neq 0</span>, then the first non-zero coordinate of <span class="math inline">\beta</span> must occur in some column <span class="math inline">t</span>: <span class="math display">\beta = (0, \ldots, 0, \quad, b_t, \ldots,
+        b_n), \quad b_t \neq 0.</span></p>
+<p>Let <span class="math inline">k_1, \ldots, k_r</span> be those positive integers <span class="math inline">t</span> such that there is some <span class="math inline">\beta \neq 0</span> in <span class="math inline">W</span>, the first non-zero coordinate of which occurs in column <span class="math inline">t</span>. Arrange <span class="math inline">k_1, \ldots, k_r</span> in the order <span class="math inline">k_1 &lt; k_2 &lt; \cdots &lt; k_r.</span> For each of the positive integers <span class="math inline">k_s</span> there will be one and only one vector <span class="math inline">\rho_s</span> in <span class="math inline">W</span> such that the <span class="math inline">k_s</span>th coordinate of <span class="math inline">\rho_s</span> is <span class="math inline">1</span> and the <span class="math inline">k_i</span>th coordinate of <span class="math inline">\rho_s</span> is <span class="math inline">0</span> for <span class="math inline">i \neq s</span>. Then <span class="math inline">R</span> is the <span class="math inline">m \times
+        n</span> matrix which has the row vectors <span class="math inline">\rho_1, \ldots, \rho_r, 0, \ldots, 0</span>.</p>
+</div>
+<div id="corollary-2-32" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Corollary 2.32
+</div>
+<p>Each <span class="math inline">m \times n</span> matrix <span class="math inline">A</span> is row-equivalent to one and only one row-reduced echelon matrix.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>We know that <span class="math inline">A</span> is row-equivalent to atleast one row-reduced echelon matrix <span class="math inline">R</span>. If <span class="math inline">A</span> is row-equivalent to another such matrix <span class="math inline">R&#39;</span>, then <span class="math inline">R</span> is row-equivalent to <span class="math inline">R&#39;</span>; hence <span class="math inline">R</span> and <span class="math inline">R&#39;</span> have the same row space and must be identical.</p>
+</div>
+<div id="corollary-2-33" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Corollary 2.33
+</div>
+<p>Let <span class="math inline">A</span> and <span class="math inline">B</span> be <span class="math inline">m \times n</span> matrices over the field <span class="math inline">F</span>. Then <span class="math inline">A</span> and <span class="math inline">B</span> are row-equivalent if and only if they have the same row space.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>We know that if <span class="math inline">A</span> and <span class="math inline">B</span> are row-equivalent, then they have the same row space. So suppose that <span class="math inline">A</span> and <span class="math inline">B</span> have the same row space. Now <span class="math inline">A</span> is row-equivalent to a row-reduced echelon matrix <span class="math inline">R</span> and <span class="math inline">B</span> is row-equivalent to a row-reduced echelon matrix <span class="math inline">R&#39;</span>. Since <span class="math inline">A</span> and <span class="math inline">B</span> have the same row space, <span class="math inline">R</span> and <span class="math inline">R&#39;</span> have the same row space. Thus <span class="math inline">R = R&#39;</span> and <span class="math inline">A</span> is row-equivalent to <span class="math inline">B</span>.</p>
+</div>

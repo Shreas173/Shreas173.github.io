@@ -1,0 +1,165 @@
+<h2 id="the-theorems"><span class="secnum">4.1</span> The theorems</h2>
+<div id="thm-ivt-zero" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 4.1
+</div>
+<p>If <span class="math inline">f</span> is continuous at <span class="math inline">[a,b]</span> and <span class="math inline">f(a) &lt; 0 &lt; f(b)</span> then there is some <span class="math inline">x</span> in <span class="math inline">[a,b]</span> such that <span class="math inline">f(x)=0</span>.</p>
+</div>
+<div id="thm-bounded-above" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 4.2
+</div>
+<p>If <span class="math inline">f</span> is continuous at <span class="math inline">[a,b]</span> then <span class="math inline">f</span> is bounded above on <span class="math inline">[a,b]</span>, that there is some number <span class="math inline">N</span> such that <span class="math inline">f(x) \leq N</span> for all <span class="math inline">x \in [a,b]</span>.</p>
+</div>
+<div id="thm-max" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 4.3
+</div>
+<p>If <span class="math inline">f</span> is continuous at <span class="math inline">[a,b]</span>, then there is some number <span class="math inline">y</span> in <span class="math inline">[a,b]</span> such that <span class="math inline">f(y) \geq f(x)</span> for all <span class="math inline">x \in [a,b]</span>.</p>
+</div>
+<h2 id="consequences"><span class="secnum">4.2</span> Consequences</h2>
+<div id="thm-ivt" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 4.4
+</div>
+<p>If <span class="math inline">f</span> is continuous at <span class="math inline">[a,b]</span> and <span class="math inline">f(a) &lt; c &lt; f(b)</span> then there is some <span class="math inline">x \in [a,b]</span> such that <span class="math inline">f(x)=c</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Let us define <span class="math inline">g=f-c</span>. <span class="math inline">g</span> is continuous at <span class="math inline">[a,b]</span>. <span class="math display">[g(a)=f(a)-c] &lt; 0 &lt; [f(b)-c=g(b)]</span> <span class="math display">g(a) &lt; 0 &lt; g(b)</span> Then according to <a href="#thm-ivt-zero">Theorem 4.1</a> there exist an <span class="math inline">x \in [a,b]</span> such that <span class="math inline">g(x)=0</span>. <span class="math display">g(x)=0</span> <span class="math display">f(x)-c=0</span> <span class="math display">f(x)=c</span></p>
+</div>
+<div id="thm-ivt-down" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 4.5
+</div>
+<p>If <span class="math inline">f</span> is continuous at <span class="math inline">[a,b]</span> and <span class="math inline">f(a)&gt;c&gt;f(b)</span> then there is some <span class="math inline">x \in [a,b]</span> such that <span class="math inline">f(x)=c</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>If <span class="math inline">f</span> is continuous then <span class="math inline">-f</span> is continuous. <span class="math display">-f(a) &lt; -c &lt; -f(b)</span> By <a href="#thm-ivt">Theorem 4.4</a> we know <span class="math inline">\exists \: x \in [a,b]</span> such that: <span class="math display">-f(x)=-c</span> <span class="math display">f(x)=c</span></p>
+</div>
+<div id="thm-bounded-below" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 4.6
+</div>
+<p>If <span class="math inline">f</span> is continuous on <span class="math inline">[a,b]</span>, then <span class="math inline">f</span> is bounded below on <span class="math inline">[a,b]</span>. That is, there is some number <span class="math inline">L</span> such that <span class="math inline">f(x)\geq L</span> for all <span class="math inline">x \in [a,b]</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>If <span class="math inline">f</span> is continuous then <span class="math inline">-f</span> is continuous.</p>
+<p>According to <a href="#thm-bounded-above">Theorem 4.2</a> we know there exists an <span class="math inline">N</span> such that <span class="math inline">-f(x) \leq N \: \forall \: x \in [a,b]</span>. <span class="math display">-f(x) \leq N</span> <span class="math display">f(x) \geq -N</span> Let us define <span class="math inline">L = -N</span>. Then: <span class="math display">f(x) \geq L \: \forall \: x \in [a,b]</span></p>
+</div>
+<div id="thm-min" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 4.7
+</div>
+<p>If <span class="math inline">f</span> is continuous at <span class="math inline">[a,b]</span> then there is some <span class="math inline">y \in [a,b]</span> such that <span class="math inline">f(y) \leq f(x) \: \forall \: x \in [a,b]</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>If <span class="math inline">f</span> is continuous then <span class="math inline">-f</span> is continuous.</p>
+<p>According to <a href="#thm-max">Theorem 4.3</a>: <span class="math display">\exists \: y \in [a,b]: -f(y) \geq -f(x) \: \forall \: x \in [a,b]</span> <span class="math display">f(y) \leq f(x) \: \forall \: x \in [a,b]</span></p>
+</div>
+<div id="thm-sqrt" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 4.8
+</div>
+<p>There exist a square root for all +ve real numbers.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Consider the function <span class="math inline">f(x)=x^2</span>. Let us choose <span class="math inline">\alpha &gt; 0</span></p>
+<p><span class="math inline">f(b) &gt; \alpha</span> for a positive real number.</p>
+<p>For <span class="math inline">\alpha &gt; 1</span> we can take <span class="math inline">a=b</span>. <span class="math display">f(0) &lt; \alpha &lt; f(b)</span> <span class="math display">f : [0,b] \to \mathbb{R}</span> We know from <a href="#thm-ivt">Theorem 4.4</a>: <span class="math display">\exists \: x \in [0,b] : f(x) = \mathbb{R}</span></p>
+</div>
+<h2 id="least-upper-bounds"><span class="secnum">4.3</span> Least upper bounds</h2>
+<p><span class="math display">f(x) &gt; 0 \: \exists \: \delta &gt;0 : f(x) &gt; 0 \: \forall \: x-\delta &lt; x &lt; x + \delta</span></p>
+<div id="def-upper-bound" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 4.9 <span class="callout__title">Upper bound of a set</span>
+</div>
+<p>A number <span class="math inline">m</span> is an upper bound of a set <span class="math inline">A</span> if <span class="math inline">x \leq m \: \forall \: x \in A</span>.</p>
+</div>
+<div id="def-sup" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 4.10 <span class="callout__title">Least upper bound (supremum)</span>
+</div>
+<p>Supremum of a set <span class="math inline">A</span> is a number <span class="math inline">s</span> if:</p>
+<ol type="i">
+<li><p><span class="math inline">s</span> is an upper bound.</p></li>
+<li><p>if <span class="math inline">b</span> is any other upper bound then <span class="math inline">s\leq b</span>.</p></li>
+</ol>
+</div>
+<div id="rem-sup" class="callout callout--note" role="note">
+<div class="callout__label">
+Remark 4.11
+</div>
+<p>If <span class="math inline">s</span> is a least upper bound for <span class="math inline">A</span> then: <span class="math display">\forall \epsilon &gt; 0 \: \exists \: x\in A : s - \epsilon &lt; x</span></p>
+</div>
+<p>Every non-empty bounded above set of <span class="math inline">\mathbb{R}</span> has a least upper bound.</p>
+<div id="thm-ivt-lub" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 4.12
+</div>
+<p>If <span class="math inline">f</span> is continuous on <span class="math inline">[a,b]</span> and <span class="math inline">f(a) &lt; 0 &lt; f(b)</span> then there is some number <span class="math inline">x \in [a,b] : f(x) = 0</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p><span class="math display">A = \{x : a \leq x \leq b \: \text{and}\: f &lt; 0 \: \text{on} \: [a,x]\}</span> <span class="math inline">A</span> is bounded above by <span class="math inline">b</span> and has at least one member <span class="math inline">a</span>. Hence it has a least upper bound (<span class="math inline">\alpha</span>).</p>
+<p>(i) We know <span class="math inline">f(\alpha) &lt; 0 \implies \: \exists \: \delta &gt; 0 : f(x) &lt; 0 \: \forall \: a-\delta &lt; x &lt; a+\delta</span></p>
+<p>(ii) Now <span class="math inline">\alpha</span> is the least upper bound of <span class="math inline">A</span>. <span class="math display">\forall \: \epsilon &gt; 0 \: \exists \: x_0 \in A : \alpha - \epsilon &lt; x_0</span> From (i) we assume <span class="math inline">-\delta &lt; \alpha &lt; x &lt; +\delta</span>.</p>
+<p>But from (ii) we know <span class="math inline">x \leq \alpha</span>.</p>
+<p><strong><span class="math inline">\therefore</span> a contradiction arises. <span class="math inline">f(\alpha)</span> cannot be less than <span class="math inline">0</span>.</strong></p>
+</div>
+<div id="ax-completeness" class="callout callout--definition" role="note">
+<div class="callout__label">
+Axiom 4.13 <span class="callout__title">Completeness</span>
+</div>
+<p>Every non-empty subset of real numbers that is bounded above has a least upper bound.</p>
+</div>
+<div id="thm-locally-bounded" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 4.14
+</div>
+<p>If <span class="math inline">f</span> is continuous at <span class="math inline">a</span>, then <span class="math inline">\exists \: \delta &gt;0 : f</span> is bounded above on the interval <span class="math inline">[a-\delta,a+\delta]</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>From the definition of continuity we know: <span class="math display">\forall \: \epsilon &gt; 0 \: \exists \: \delta&gt;0: |x-a| &lt; \delta \implies |f(x)-f(a)| &lt; \epsilon</span> Let <span class="math inline">\epsilon = 1</span>. <span class="math display">\begin{aligned}
+    |x-a| &lt; \delta            &amp; \implies |f(x)-f(a)| &lt; 1     \\
+                              &amp; \implies -1 &lt; f(x)-f(a) &lt; 1  \\
+                              &amp; \implies f(x) &lt; 1 + f(a) = M \\
+    -\delta &lt; x-a &lt; \delta    &amp; \implies f(x) &lt; M            \\
+    a-\delta &lt; x &lt; a + \delta &amp; \implies f(x) &lt; M 
+\end{aligned}</span></p>
+</div>
+<div id="thm-bounded" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 4.15
+</div>
+<p>If <span class="math inline">f</span> is continuous on <span class="math inline">[a,b]</span> then f is bounded.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>If <span class="math inline">f</span> is continuous at <span class="math inline">a</span> then <span class="math inline">\exists \: \delta &gt; 0: f</span> is bounded on <span class="math inline">[a-\delta,a+\delta]</span>. <span class="math display">A = \left\{x \in [a,b]: f \text{ is bounded on } [a,x]\right\}</span> <span class="math inline">A</span> is non-empty so it has a least upper bound.</p>
+<p>Let <span class="math inline">\alpha = \sup A</span>.</p>
+<p>Task 1: Show that <span class="math inline">\alpha = b</span>.</p>
+<p>For the sake of contradiction let <span class="math inline">\alpha &lt; b</span>. <span class="math display">\exists \: \delta &gt; 0 : \alpha - \delta &lt; x &lt; \alpha + \delta</span> <span class="math display">\alpha &lt; y &lt; \alpha + \delta.</span> <span class="math display">\therefore \alpha = b.</span> We know <span class="math inline">f</span> is continuous on <span class="math inline">[a,b]</span>. There exists a <span class="math inline">\delta &gt; 0</span> such that <span class="math inline">f</span> is bounded for all <span class="math inline">x&#39;</span> such that <span class="math inline">-b-\delta &lt; x&#39; \leq b</span>.</p>
+<p><span class="math inline">f</span> is bounded on <span class="math inline">[a,x]</span> and <span class="math inline">f</span> is bounded on <span class="math inline">[x,b]</span>.</p>
+</div>

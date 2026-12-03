@@ -1,0 +1,175 @@
+{
+  "kicker": "MAT123 Lecture Notes",
+  "title": "Calculus I",
+  "subtitle": "Limits, continuity, derivatives and integrals",
+  "author": "Shreas Labib",
+  "date": "Fall 2024",
+  "pages": [
+    {
+      "key": "course-contents",
+      "number": "",
+      "title": "Course Contents",
+      "tagline": "",
+      "file": "01-course-contents.html",
+      "sections": [],
+      "minutes": 1
+    },
+    {
+      "key": "1",
+      "number": "1",
+      "title": "Functions",
+      "tagline": "In which a function is pinned down as a kind of relation, and twenty-odd of them are drawn.",
+      "file": "02-functions.html",
+      "sections": [
+        {
+          "id": "introduction",
+          "html": "<span class=\"secnum\">1.1</span> Introduction"
+        },
+        {
+          "id": "injective-functions",
+          "html": "<span class=\"secnum\">1.2</span> Injective functions"
+        },
+        {
+          "id": "surjective-functions",
+          "html": "<span class=\"secnum\">1.3</span> Surjective functions"
+        },
+        {
+          "id": "bijective-functions",
+          "html": "<span class=\"secnum\">1.4</span> Bijective functions"
+        },
+        {
+          "id": "inverse-function",
+          "html": "<span class=\"secnum\">1.5</span> Inverse function"
+        },
+        {
+          "id": "graphs-of-functions",
+          "html": "<span class=\"secnum\">1.6</span> Graphs of functions"
+        }
+      ],
+      "minutes": 2
+    },
+    {
+      "key": "2",
+      "number": "2",
+      "title": "Limits",
+      "tagline": "In which “close to” is given an <span class=\"math inline\">\\epsilon</span> and a <span class=\"math inline\">\\delta</span>, and limits are shown to add, multiply and divide.",
+      "file": "03-limits.html",
+      "sections": [
+        {
+          "id": "the-definition",
+          "html": "<span class=\"secnum\">2.1</span> The definition"
+        },
+        {
+          "id": "three-limits-from-the-definition",
+          "html": "<span class=\"secnum\">2.2</span> Three limits from the definition"
+        },
+        {
+          "id": "limits-of-sums-products-and-quotients",
+          "html": "<span class=\"secnum\">2.3</span> Limits of sums, products and quotients"
+        }
+      ],
+      "minutes": 3
+    },
+    {
+      "key": "3",
+      "number": "3",
+      "title": "Continuity",
+      "tagline": "In which a function keeps its promise at a point, and sums, products and compositions keep it too.",
+      "file": "04-continuity.html",
+      "sections": [
+        {
+          "id": "the-definition",
+          "html": "<span class=\"secnum\">3.1</span> The definition"
+        },
+        {
+          "id": "building-continuous-functions",
+          "html": "<span class=\"secnum\">3.2</span> Building continuous functions"
+        }
+      ],
+      "minutes": 2
+    },
+    {
+      "key": "4",
+      "number": "4",
+      "title": "Three Hard Theorems",
+      "tagline": "In which a continuous function on <span class=\"math inline\">[a,b]</span> crosses every level, stays bounded, and reaches its maximum.",
+      "file": "05-three-hard-theorems.html",
+      "sections": [
+        {
+          "id": "the-theorems",
+          "html": "<span class=\"secnum\">4.1</span> The theorems"
+        },
+        {
+          "id": "consequences",
+          "html": "<span class=\"secnum\">4.2</span> Consequences"
+        },
+        {
+          "id": "least-upper-bounds",
+          "html": "<span class=\"secnum\">4.3</span> Least upper bounds"
+        }
+      ],
+      "minutes": 5
+    },
+    {
+      "key": "5",
+      "number": "5",
+      "title": "Derivatives",
+      "tagline": "In which slopes are taken as limits, flat tangents mark the peaks, and the Mean Value Theorem pays for everything after it.",
+      "file": "06-derivatives.html",
+      "sections": [
+        {
+          "id": "the-derivative",
+          "html": "<span class=\"secnum\">5.1</span> The derivative"
+        },
+        {
+          "id": "the-chain-rule",
+          "html": "<span class=\"secnum\">5.2</span> The chain rule"
+        },
+        {
+          "id": "maxima-and-minima",
+          "html": "<span class=\"secnum\">5.3</span> Maxima and minima"
+        },
+        {
+          "id": "the-mean-value-theorem",
+          "html": "<span class=\"secnum\">5.4</span> The Mean Value Theorem"
+        },
+        {
+          "id": "cauchys-mean-value-theorem-and-lhôpitals-rule",
+          "html": "<span class=\"secnum\">5.5</span> Cauchy’s Mean Value Theorem and L’Hôpital’s Rule"
+        },
+        {
+          "id": "convexity",
+          "html": "<span class=\"secnum\">5.6</span> Convexity"
+        }
+      ],
+      "minutes": 7
+    },
+    {
+      "key": "6",
+      "number": "6",
+      "title": "Inverse Functions",
+      "tagline": "In which a function is run backwards, and keeps its continuity on the way.",
+      "file": "07-inverse-functions.html",
+      "sections": [],
+      "minutes": 1
+    },
+    {
+      "key": "7",
+      "number": "7",
+      "title": "Integrals",
+      "tagline": "In which an area is trapped between lower and upper sums, and a function is integrable when the trap closes.",
+      "file": "08-integrals.html",
+      "sections": [
+        {
+          "id": "partitions-and-sums",
+          "html": "<span class=\"secnum\">7.1</span> Partitions and sums"
+        },
+        {
+          "id": "the-integral",
+          "html": "<span class=\"secnum\">7.2</span> The integral"
+        }
+      ],
+      "minutes": 2
+    }
+  ]
+}

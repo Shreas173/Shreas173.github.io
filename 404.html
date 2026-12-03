@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | Shreas's Notes</title>
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>document.documentElement.classList.add("js");try{if(localStorage.getItem("motion")==="paused")document.documentElement.classList.add("motion-paused")}catch(e){}</script>
+  <script type="module">
+    import { drawFocusLines, spiritSVG, onResize } from "/assets/js/fx.js";
+    import { gutterWebs } from "/assets/js/webs.js";
+    const panel = document.querySelector(".lost");
+    const lines = panel.querySelector(".hero__lines");
+    const draw = () => {
+      const r = panel.getBoundingClientRect();
+      drawFocusLines(lines, { width: r.width, height: r.height, cx: r.width / 2, cy: r.height / 2, count: 140, inner: 0.42, spread: 0.3, seed: 404 });
+    };
+    draw();
+    onResize(panel, draw);
+    panel.querySelector(".lost__spirit").innerHTML = spiritSVG({ mood: "lost" });
+    gutterWebs(panel, { seed: 404 });
+  </script>
+</head>
+<body>
+  <svg class="fx-defs" aria-hidden="true" focusable="false">
+    <filter id="paper-halo" x="-4%" y="-12%" width="108%" height="124%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="6" result="grown"/>
+      <feFlood flood-color="#ffffff"/>
+      <feComposite in2="grown" operator="in" result="halo"/>
+      <feMerge><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </svg>
+  <header class="masthead">
+    <a class="wordmark" href="/">Shreas's Notes</a>
+    <nav aria-label="Main">
+      <a href="/?subject=math#library">Math</a>
+      <a href="/?subject=cs#library">CS</a>
+      <a href="https://github.com/Shreas173/Shreas173.github.io">GitHub</a>
+    </nav>
+  </header>
+
+  <main class="lost">
+    <svg class="hero__lines" aria-hidden="true" focusable="false"></svg>
+    <div class="lost__inner">
+      <div class="lost__spirit"></div>
+      <div class="meter" data-level="unknown" aria-hidden="true">
+        <span class="meter__value" aria-hidden="true">0%</span>
+        <span class="meter__label">presence detected</span>
+      </div>
+      <h1>This page isn't here</h1>
+      <p class="caption">The link may be old. Notes moved into Math and CS folders when the library was rebuilt, so try finding it there.</p>
+      <a class="btn btn--ink" href="/#library">Go to the library</a>
+    </div>
+  </main>
+</body>
+</html>

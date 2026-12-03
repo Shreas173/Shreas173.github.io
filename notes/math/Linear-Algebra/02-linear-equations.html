@@ -1,0 +1,494 @@
+<h2 id="fields"><span class="secnum">1.1</span> Fields</h2>
+<p>We let <span class="math inline">F</span> denote either the set of real numbers or the set of complex numbers.</p>
+<ol type="i">
+<li><p>Addition is commutative, <span class="math display">x + y = y + x</span> for all <span class="math inline">x</span> and <span class="math inline">y</span> in <span class="math inline">F</span>.</p></li>
+<li><p>Addition is associative, <span class="math display">x + (y+z) = (x+y) + z</span> for all <span class="math inline">x,y,</span> and <span class="math inline">z</span> in <span class="math inline">F</span>.</p></li>
+<li><p>There is a unique element <span class="math inline">0</span> (zero) in <span class="math inline">F</span> such that <span class="math inline">x+0=x</span>, for every <span class="math inline">x</span> in <span class="math inline">F</span>.</p></li>
+<li><p>To each <span class="math inline">x</span> in <span class="math inline">F</span> there corresponds a unique element <span class="math inline">(-x)</span> in <span class="math inline">F</span> such that <span class="math inline">x+(-x)=0</span>.</p></li>
+<li><p>Multiplication is commutative, <span class="math display">xy = yx</span> for all <span class="math inline">x</span> and <span class="math inline">y</span> in <span class="math inline">F</span>.</p></li>
+<li><p>Multiplication is associative, <span class="math display">x(yz) = (xy)z</span> for al <span class="math inline">x,y,</span> and <span class="math inline">z</span> in <span class="math inline">F</span>.</p></li>
+<li><p>There is a unique non-zero element <span class="math inline">1</span> (one) in <span class="math inline">F</span> such that <span class="math inline">x1=x</span>, for every <span class="math inline">x</span> in <span class="math inline">F</span>.</p></li>
+<li><p>To each non-zero <span class="math inline">x</span> in <span class="math inline">F</span> there corresponds a unique element <span class="math inline">x^{-1}</span> (or <span class="math inline">\frac{1}{x}</span>) in <span class="math inline">F</span> such that <span class="math inline">xx^{-1} = 1</span>.</p></li>
+<li><p>Multiplication distributes over addition; that is, <span class="math inline">x(y+z) = xy + xz</span>, for all <span class="math inline">x,y,</span> and <span class="math inline">z</span> in <span class="math inline">F</span>.</p></li>
+</ol>
+<p>Suppose one has a set <span class="math inline">F</span> of objects <span class="math inline">x,y,z, \ldots</span> and two operations on the elements of <span class="math inline">F</span> as follows. The first operation, called addition, associates with each pair of elements <span class="math inline">x,y</span> in <span class="math inline">F</span> an element <span class="math inline">(x+y)</span> in <span class="math inline">F</span>; the second operation, called multiplication, associates with each pair <span class="math inline">x,y</span> an element <span class="math inline">xy</span> in <span class="math inline">F</span>; and these two operations satisfy conditions <span class="math inline">(1)-(9)</span> above. The set <span class="math inline">F</span>, together with these two operations, is then called a <strong>field</strong>. The set <span class="math inline">\mathbb{C}</span> of complex numbers is a field, as is the set <span class="math inline">\mathbb{R}</span> of real numbers.</p>
+<div id="example-1-1" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 1.1
+</div>
+<p>The set of positive integers: <span class="math inline">1,2,3,\ldots</span>, is not a subfield of <span class="math inline">\mathbb{C}</span>, for a variety of reasons. For example, <span class="math inline">0</span> is not a positive integer; for not positive integer <span class="math inline">n</span> is <span class="math inline">-n</span> a positive integer; for no positive integer <span class="math inline">n</span> except <span class="math inline">1</span> is <span class="math inline">1/n</span> a positive integer.</p>
+</div>
+<div id="example-1-2" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 1.2
+</div>
+<p>The set of integers: <span class="math inline">\ldots,-2,-1,0,1,2,\ldots</span>, is not a subfield of <span class="math inline">\mathbb{C}</span>, because for an integer <span class="math inline">n</span>, <span class="math inline">1/n</span> is not an integer unless <span class="math inline">n</span> is <span class="math inline">1</span> or <span class="math inline">-1</span>. With the usual operations of addition and multiplication, the set of integers satisfies all of the conditions <span class="math inline">(1)-(9)</span> except condition <span class="math inline">(8)</span>.</p>
+</div>
+<h2 id="systems-of-linear-equations"><span class="secnum">1.2</span> Systems of Linear Equations</h2>
+<p>Suppose <span class="math inline">F</span> is a field. We consider the problem of finding <span class="math inline">n</span> scalars <span class="math inline">x_1,\ldots,x_n</span> which satisfy the conditions <span class="math display">\begin{array}{ccccccccc}
+        A_{11}x_1 &amp; + &amp; A_{12}x_2 &amp; + &amp; \cdots &amp; + &amp; A_{1n}x_n &amp; = &amp; y_1    \\
+        A_{21}x_1 &amp; + &amp; A_{22}x_2 &amp; + &amp; \cdots &amp; + &amp; A_{2n}x_n &amp; = &amp; y_2    \\
+        \vdots    &amp;   &amp; \vdots    &amp;   &amp; \ddots &amp;   &amp; \vdots    &amp;   &amp; \vdots \\
+        A_{m1}x_1 &amp; + &amp; A_{m2}x_2 &amp; + &amp; \cdots &amp; + &amp; A_{mn}x_n &amp; = &amp; y_m    \\
+    \end{array}
+    \tag{1-1}</span> where <span class="math inline">y_1,\ldots,y_m</span> and <span class="math inline">A_{ij}</span>, <span class="math inline">1 \leq i \leq m, 1 \leq j \leq n</span>, are given elements of <span class="math inline">F</span>. We call <span class="math inline">(1-1)</span> a <strong>system of <span class="math inline">m</span> linear equations in <span class="math inline">n</span> unknowns</strong>. Any <span class="math inline">n</span>-tuple <span class="math inline">(x_1,\ldots,x_n)</span> of elements of <span class="math inline">F</span> which satisfies each of the equations in <span class="math inline">(1-1)</span> is called a solution of the system. If <span class="math inline">y_1 = \ldots = y_m = 0</span>, we say that the system is <strong>homogeneous</strong>, or that each of the equations is homogeneous. The most fundamental technique for finding the solutions of a system of linear equations is the technique of elimination.</p>
+<p><span class="math display">\begin{array}{ccccccc}
+        2x_1 &amp; - &amp; 1x_2 &amp; + &amp; 1x_3 &amp; = &amp; 0  \\
+        1x_1 &amp; + &amp; 3x_2 &amp; + &amp; 4x_3 &amp; = &amp; 0. \\
+    \end{array} \tag{1.1}</span> If we add <span class="math inline">(-2)</span> times the second equation to the first equation, we obtain <span class="math display">-7x_2-7x_3=0</span> or, <span class="math inline">x_2 = -x_3</span>. If we add <span class="math inline">3</span> times the first equation to the second equation, we obtain <span class="math display">7x_1 + 7x_3 = 0</span> or,<span class="math inline">x_1 = -x_3</span>. So we conclude that if <span class="math inline">(x_1,x_2,x_3)</span> is a solution then <span class="math inline">x_1= x_2 = -x_3</span>. The set of solutions consists of all triples <span class="math inline">(-a,-a,a)</span>.</p>
+<p>For the general system (1-1), suppose we select <span class="math inline">m</span> scalars <span class="math inline">c_1,\ldots,c_m</span>, multiply the <span class="math inline">j</span>th equation by <span class="math inline">c_j</span> and then add. We obtainn the equation <span class="math display">(c_1A_{11} + \ldots + c_mA_{m1})x_1 + \ldots + (c_1A_{1n} + \ldots +
+    c_mA_{mn})x_n = c_1y_1 + \ldots + c_my_m.</span> Such an equation is called a <strong>Linear Combination</strong> of the equations in <span class="math inline">(1-1)</span>. Any solution of the entire system of equations <span class="math inline">(1-1)</span> will also be a solution of this new equation. This is the fundamental idea of the elimination process. If we have another system of linear equations <span class="math display">\begin{array}{ccccccc}
+        B_{11}x_1 &amp; + &amp; \cdots &amp; + &amp; B_{1n}x_n &amp; = &amp; z_1    \\
+        \vdots    &amp;   &amp; \vdots &amp;   &amp; \vdots    &amp;   &amp; \vdots \\
+        B_{k1}x_1 &amp; + &amp; \cdots &amp; + &amp; B_{kn}x_n &amp; = &amp; z_k    \\
+    \end{array}
+    \tag{1-2}</span> in which each of the <span class="math inline">k</span> equations is a linear combination of the equations in <span class="math inline">(1-1)</span>, then every solution of <span class="math inline">(1-1)</span> is a solution of this new system. Some solutions of <span class="math inline">(1-2)</span> may not be solutions of <span class="math inline">(1-1)</span>. Two systems of linear equations are <strong>equivalent</strong> if each equation in each system is a linear combination of the equations in the other system. We can then formally state our observations as follows.</p>
+<div id="theorem-1-3" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 1.3
+</div>
+<p>Equivalent systems of linear equations have exactly the same solutions.</p>
+</div>
+<h2 id="matrices-and-elementary-row-operations"><span class="secnum">1.3</span> Matrices and Elementary Row Operations</h2>
+<p>We shall now abbreviate the system (1-1) by <span class="math display">AX = Y</span> <span class="math display">\text{where} \quad
+    A = \begin{bmatrix}
+        A_{11} &amp; \cdots &amp; A_{1n} \\
+        \vdots &amp; \ddots &amp; \vdots \\
+        A_{m1} &amp; \cdots &amp; A_{mn}
+    \end{bmatrix}, \quad
+    X = \begin{bmatrix}
+        x_1    \\
+        \vdots \\
+        x_n
+    \end{bmatrix}, \quad \text{and} \quad
+    Y = \begin{bmatrix}
+        y_1    \\
+        \vdots \\
+        y_m
+    \end{bmatrix}.</span> We call <span class="math inline">A</span> the <strong>matrix of coefficients</strong> of the system. The rectangular array displayed above is not a matrix, bt is a representation of a matrix. An <span class="math inline">m \times n</span> <strong>matrix over the field</strong> <span class="math inline">F</span> is a function <span class="math inline">A</span> from the set of pairs of integers <span class="math inline">(i,j), 1 \leq i \leq m, 1 \leq j \leq n,</span> into the field <span class="math inline">F</span>. The <strong>entries</strong> of the matrix <span class="math inline">A</span> are the scalars <span class="math inline">A(i,j) = A_{ij}</span>. Above, <span class="math inline">X</span> is, or defines an <span class="math inline">n \times 1</span> matrix and <span class="math inline">Y</span> is an <span class="math inline">m \times 1</span> matrix.</p>
+<p>We wish now to consider operations on the rows of the matrix <span class="math inline">A</span> which correspond to forming inear combinations of the equations in the system <span class="math inline">AX=Y</span>. We restrict our attention to three <strong>elementary row operations</strong> on an <span class="math inline">m
+    \times n</span> matrix <span class="math inline">A</span> over the field <span class="math inline">F</span>:</p>
+<ol type="i">
+<li><p>multiplication of one row of <span class="math inline">A</span> by a non-zero scalar <span class="math inline">c</span>;</p></li>
+<li><p>replacement of the <span class="math inline">r</span>th row of <span class="math inline">A</span> by row <span class="math inline">r</span> plus <span class="math inline">c</span> times row <span class="math inline">s</span>, <span class="math inline">c</span> any scalar and <span class="math inline">r \neq s</span>;</p></li>
+<li><p>interchange of two rows of <span class="math inline">A</span>.</p></li>
+</ol>
+<p>An elementary row operation iis a special type of function (rule) which associated with each <span class="math inline">m \times n</span> matrix <span class="math inline">A</span> an <span class="math inline">m \times n</span> matrix <span class="math inline">e(A)</span>. One can precisely describe <span class="math inline">e</span> in the three cases as follows:</p>
+<ol type="i">
+<li><p><span class="math inline">e(A)_{ij} = A_{ij}</span> if <span class="math inline">i \neq r, e(A)_{rj} = cA_{rj}</span>.</p></li>
+<li><p><span class="math inline">e(A)_{ij} = A_{ij}</span> if <span class="math inline">i \neq r, e(A)_{rj} = A_{rj} + cA_{sj}</span>.</p></li>
+<li><p><span class="math inline">e(A)_{ij} = A_{ij}</span> if <span class="math inline">i</span> is different from both <span class="math inline">r</span> and <span class="math inline">s</span>, <span class="math inline">e(A)_{rj} = A_{sj}, e(A)_{sj} = A_{rj}</span>.</p></li>
+</ol>
+<p>In defining <span class="math inline">e(A)</span> the number of columns is not important, but the number of rows of <span class="math inline">A</span> is crucial. An elementary row operation <span class="math inline">e</span> is defined on the class of all <span class="math inline">m \times n</span> matrices over <span class="math inline">F</span>, for some fixed <span class="math inline">m</span> but any <span class="math inline">n</span>. In other words, a particular <span class="math inline">e</span> is defined on the class of all <span class="math inline">m</span>-rowed matrices over <span class="math inline">F</span>.</p>
+<div id="theorem-1-4" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 1.4
+</div>
+<p>To each elementary row operation <span class="math inline">e</span> there corresponds an elementary row operation <span class="math inline">e_1</span>, of the same type as <span class="math inline">e</span>, such that <span class="math inline">e_1(e(A))= e(e_1(A)) = A</span> for each <span class="math inline">A</span>. In other words, the inverse operation of an elementary row operation exists and is an elementary row operation of the same type.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p><span class="math inline">(1)</span> Suppose <span class="math inline">e</span> is the operation which multiplies the <span class="math inline">r</span>th row of a matrix by the non-zero scalar <span class="math inline">c</span>. Let <span class="math inline">e_1</span> be the operation which multiplies row <span class="math inline">r</span> by <span class="math inline">c^{-1}</span>. <span class="math inline">(2)</span> Suppose <span class="math inline">e</span> is the operation which replaces row <span class="math inline">r</span> by row <span class="math inline">r</span> plus <span class="math inline">c</span> times row <span class="math inline">s</span>, <span class="math inline">r \neq s</span>. Let <span class="math inline">e_1</span> be the operation which replaces row <span class="math inline">r</span> by <span class="math inline">r</span> plus <span class="math inline">(-c)</span> times row <span class="math inline">s</span>. <span class="math inline">(3)</span> If <span class="math inline">e</span> interchanges row <span class="math inline">r</span> and <span class="math inline">s</span>, let <span class="math inline">e_1 = e</span>. In each of these three cases we clearly have <span class="math inline">e_1(e(A)) = e(e_1(A)) = A</span> for each <span class="math inline">A</span>.</p>
+</div>
+<div id="definition-1-5" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 1.5 <span class="callout__title">Row Equivalence</span>
+</div>
+<p>If <span class="math inline">A</span> and <span class="math inline">B</span> are <span class="math inline">m \times n</span> matrices over the field <span class="math inline">F</span>, we say that <span class="math inline">B</span> is <strong>row-equivalent to</strong> <span class="math inline">A</span> if <span class="math inline">B</span> can be obtained from <span class="math inline">A</span> by a finite sequence of elementary row operations.</p>
+</div>
+<p>Each matrix is row-equivalent to itself; if <span class="math inline">B</span> is row-equivalent to <span class="math inline">A</span>, then <span class="math inline">A</span> is row-equivalent to <span class="math inline">B</span>; if <span class="math inline">B</span> is row-equivalent to <span class="math inline">A</span> and <span class="math inline">C</span> is row-equivalent to <span class="math inline">B</span>, then <span class="math inline">C</span> is row-equivalent to <span class="math inline">A</span>. In other words, row-equivalence is an equivalence relation.</p>
+<div id="theorem-1-6" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 1.6
+</div>
+<p>If <span class="math inline">A</span> and <span class="math inline">B</span> are row-equivalent <span class="math inline">m \times n</span> matrices, the homogeneous systems of linear equations <span class="math inline">AX=0</span> and <span class="math inline">BX=0</span> have exactly the same solutions.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Suppose we pass from <span class="math inline">A</span> to <span class="math inline">B</span> by a finite sequence of elementary row operations: <span class="math display">A = A_0 \to A_1 \to \ldots \to A_k = B.</span> It is enough to prove that the systems <span class="math inline">A_jX = 0</span> and <span class="math inline">A_{j+1}X = 0</span> have the same solutions, i.e., that one elementary row operation does not disturb the set of solutions.</p>
+<p>Suppose that <span class="math inline">B</span> is obtained from <span class="math inline">A</span> by a single elementary row operation. No matter which of the three types of operations is, (1), (2), or (3), each equation in the system <span class="math inline">BX=0</span> will be a linear combination of the equations in the system <span class="math inline">AX=0</span>. Since the inverse of an elementary row operation is an elementary row operation, each equation in <span class="math inline">AX=0</span> will also be a linear combination of the equations in <span class="math inline">BX=0</span>. Hence these two systems are equivalent, and by Theorem 1.2.1 they have the same solutions.</p>
+</div>
+<div id="example-1-7" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 1.7
+</div>
+<p>Suppose F is the field of rational numbers, and <span class="math display">A = \begin{bmatrix}
+            2 &amp; -1 &amp; 3  &amp; 2  \\
+            1 &amp; 4  &amp; 0  &amp; -1 \\
+            2 &amp; 6  &amp; -1 &amp; 5
+        \end{bmatrix}.</span> We shall perform a finite sequence of elementary row operations on <span class="math inline">A</span>, indicating by numbers in parantheses the type of operation performed.</p>
+<p><span class="math display">\begin{array}{cccc}
+            \begin{bmatrix}
+                2 &amp; -1 &amp; 3  &amp; 2  \\
+                1 &amp; 4  &amp; 0  &amp; -1 \\
+                2 &amp; 6  &amp; -1 &amp; 5
+            \end{bmatrix}
+             &amp; \xrightarrow{\text{(2)}} &amp;
+            \begin{bmatrix}
+                0 &amp; -9 &amp; 3  &amp; 4  \\
+                1 &amp; 4  &amp; 0  &amp; -1 \\
+                2 &amp; 6  &amp; -1 &amp; 5
+            \end{bmatrix}
+             &amp; \xrightarrow{\text{(2)}}   \\[3em]
+
+            \begin{bmatrix}
+                0 &amp; -9 &amp; 3  &amp; 4  \\
+                1 &amp; 4  &amp; 0  &amp; -1 \\
+                0 &amp; -2 &amp; -1 &amp; 7
+            \end{bmatrix}
+             &amp; \xrightarrow{\text{(1)}} &amp;
+            \begin{bmatrix}
+                0 &amp; -9 &amp; 3           &amp; 4            \\
+                1 &amp; 4  &amp; 0           &amp; -1           \\
+                0 &amp; 1  &amp; \frac{1}{2} &amp; -\frac{7}{2}
+            \end{bmatrix}
+             &amp; \xrightarrow{\text{(2)}}   \\[3em]
+
+            \begin{bmatrix}
+                0 &amp; -9 &amp; 3           &amp; 4            \\
+                1 &amp; 0  &amp; -2          &amp; 13           \\
+                0 &amp; 1  &amp; \frac{1}{2} &amp; -\frac{7}{2}
+            \end{bmatrix}
+             &amp; \xrightarrow{\text{(2)}} &amp;
+            \begin{bmatrix}
+                0 &amp; 0 &amp; \frac{15}{2} &amp; -\frac{55}{2} \\
+                1 &amp; 0 &amp; -2           &amp; 13            \\
+                0 &amp; 1 &amp; \frac{1}{2}  &amp; -\frac{7}{2}
+            \end{bmatrix}
+             &amp; \xrightarrow{\text{(1)}}   \\[3em]
+
+            \begin{bmatrix}
+                0 &amp; 0 &amp; 1           &amp; -\frac{11}{3} \\
+                1 &amp; 0 &amp; -2          &amp; 13            \\
+                0 &amp; 1 &amp; \frac{1}{2} &amp; -\frac{7}{2}
+            \end{bmatrix}
+             &amp; \xrightarrow{\text{(2)}} &amp;
+            \begin{bmatrix}
+                0 &amp; 0 &amp; 1           &amp; -\frac{11}{3} \\
+                1 &amp; 0 &amp; 0           &amp; \frac{17}{3}  \\
+                0 &amp; 1 &amp; \frac{1}{2} &amp; -\frac{7}{2}
+            \end{bmatrix}
+             &amp; \xrightarrow{\text{(2)}}   \\[3em]
+
+            &amp; 
+                \begin{bmatrix}
+                    0 &amp; 0 &amp; 1 &amp; -\frac{11}{3} \\
+                    1 &amp; 0 &amp; 0 &amp; \frac{17}{3}  \\
+                    0 &amp; 1 &amp; 0 &amp; -\frac{5}{3}
+                \end{bmatrix}
+             &amp;&amp;
+        \end{array}</span> The row-equivalence of <span class="math inline">A</span> with the final matrix in the above sequence tells us in particular that the solutions of <span class="math display">\begin{array}{ccccccccc}
+            2x_1 &amp; - &amp; x_2  &amp; + &amp; 3x_3 &amp; + &amp; 2x_4 &amp; = &amp; 0 \\
+            x_1  &amp; + &amp; 4x_2 &amp;   &amp;      &amp; - &amp; x_4  &amp; = &amp; 0 \\
+            2x_1 &amp; + &amp; 6x_2 &amp; - &amp; x_3  &amp; + &amp; 5x_4 &amp; = &amp; 0 \\
+        \end{array} \tag{1.2}</span> and <span class="math display">\begin{array}{ccccccccc}
+                &amp;  &amp;     &amp;  &amp; x_3 &amp; - &amp; \frac{11}{3}x_4 &amp; = &amp; 0 \\
+            x_1 &amp;  &amp;     &amp;  &amp;     &amp; + &amp; \frac{17}{3}x_4 &amp; = &amp; 0 \\
+                &amp;  &amp; x_2 &amp;  &amp;     &amp; - &amp; \frac{5}{3}x_4  &amp; = &amp; 0 \\
+        \end{array} \tag{1.3}</span> are exactly the same. In the second system it is apparent that if we assign any rational value to <span class="math inline">c</span> to <span class="math inline">x_4</span> we obtain a solution <span class="math inline">(-\frac{17}{3}c, \frac{5}{3},\frac{11}{3}c,c)</span>, and also that every solution is of this form.</p>
+</div>
+<div id="definition-1-8" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 1.8 <span class="callout__title">Row-Reduced Matrix</span>
+</div>
+<p>An <span class="math inline">m \times n</span> matrix <span class="math inline">R</span> is called row-reduced if:</p>
+<ul>
+<li><p>the first non-zero entry in each non-zero row of <span class="math inline">R</span> is equal to <span class="math inline">1</span>;</p></li>
+<li><p>each column of <span class="math inline">R</span> which contains the leading non-zero entry of some row has all its other entries 0.</p></li>
+</ul>
+</div>
+<div id="example-1-9" class="callout callout--example" role="note">
+<div class="callout__label">
+Example 1.9
+</div>
+<p>One example of a row-reduced matrix is the <span class="math inline">n \times n</span> (square) <strong>identity matrix</strong> <span class="math inline">I</span>. This is the <span class="math inline">n \times n</span> matrix defined by <span class="math display">I_{ij} = \delta_{ij} =
+        \begin{cases}
+            1, &amp; \text{if } i = j     \\
+            0, &amp; \text{if } i \neq j.
+        \end{cases}</span> This is the first of many occasions on which we shall use the <strong>Kronecker delta</strong>.</p>
+</div>
+<div id="theorem-1-10" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 1.10
+</div>
+<p>Every <span class="math inline">m \times n</span> matrix over the field <span class="math inline">F</span> is row-equivalent to a row-reduced matrix.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Let <span class="math inline">A</span> be an <span class="math inline">m \times n</span> matrix over <span class="math inline">F</span>. If every entry in the first row of <span class="math inline">A</span> is <span class="math inline">0</span>, then condition (a) is satisfied in so far as row <span class="math inline">1</span> is concerned. If row <span class="math inline">1</span> has a non-zero entry, let <span class="math inline">k</span> be the smallest positive integer <span class="math inline">j</span> for which <span class="math inline">A_{1j} \neq 0</span>. Multiply row <span class="math inline">1</span> by <span class="math inline">{A_{1k}}^{-1}</span>, and then condition (a) is satisfied with regard to row <span class="math inline">1</span>. Now for each <span class="math inline">i \geq 2</span>, add <span class="math inline">(-A_{ik})</span> times row <span class="math inline">1</span> to row <span class="math inline">i</span>. Now the leading non-zero entry of row <span class="math inline">1</span> occurs in column <span class="math inline">k</span>, that entry is <span class="math inline">1</span>, and every other entry in column <span class="math inline">k</span> is <span class="math inline">0</span>.</p>
+<p>Now consider the matrix which has resulted from above. If every entry in row <span class="math inline">2</span> is <span class="math inline">0</span>, we do nothing to row <span class="math inline">2</span>. If some entry in row <span class="math inline">2</span> is different from <span class="math inline">0</span>, we multiply row <span class="math inline">2</span> by a scalar so that the leading non-zero entry is <span class="math inline">1</span>. In the event that row <span class="math inline">1</span> had a leading non-zero entry in column <span class="math inline">k</span>, this leading non-zero entry of row <span class="math inline">2</span> cannot occur in column <span class="math inline">k</span>; say it occurs in column <span class="math inline">k_r \neq k</span>. By adding suitable multiples of row <span class="math inline">2</span> to the various rows, we can arrange that al entries in column <span class="math inline">k&#39;</span> are <span class="math inline">0</span>, except the <span class="math inline">1</span> in row <span class="math inline">2</span>. The important thing to notice is this: In carrying out these last operations, we will not change the entries of row <span class="math inline">1</span> in columns <span class="math inline">1,\ldots,k</span>; nor will we change any entry of column <span class="math inline">k</span>. Of course, if row <span class="math inline">1</span> was identically <span class="math inline">0</span>, the operations with row <span class="math inline">2</span> will not affect row <span class="math inline">1</span>.</p>
+<p>Working with one row at a timein the above manner, it is clear that in a finite number of steps we will arrive at a row-reduced matrix.</p>
+</div>
+<h2 id="row-reduced-echelon-matrices"><span class="secnum">1.4</span> Row-Reduced Echelon Matrices</h2>
+<div id="definition-1-11" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 1.11 <span class="callout__title">Row-Reduced Echelon Matrix</span>
+</div>
+<p>An <span class="math inline">m \times n</span> matrix <span class="math inline">R</span> is called a <strong>row-reduced echelon matrix</strong> if:</p>
+<ol type="a">
+<li><p><span class="math inline">R</span> is row-reduced;</p></li>
+<li><p>every row of <span class="math inline">R</span> which has all its entries <span class="math inline">0</span> occurs below every row which has a non-zero entry.</p></li>
+<li><p>if rows <span class="math inline">1,\ldots,r</span> are the non-zero rows of <span class="math inline">R</span>, and if the leading non-zero entry of row <span class="math inline">i</span> occurs n column <span class="math inline">k_i</span>, <span class="math inline">i = 1, \ldots r</span>, then <span class="math inline">k_1 &lt; k_2 &lt;
+                  \ldots &lt; k_r</span>.</p></li>
+</ol>
+</div>
+<div id="theorem-1-12" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 1.12
+</div>
+<p>Every <span class="math inline">m \times n</span> matrix <span class="math inline">A</span> is row-equivalent to a row-reduced echelon matrix.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>We know that <span class="math inline">A</span> is row-equivalent to a row-reduced matrix. All that we need to observe is that by performinng a finite number of row interchanges on a row-reduced matrix we can bring it to row-reduced echelon form.</p>
+</div>
+<p>Let us now discuss briefly the system <span class="math inline">RX=0</span>, when <span class="math inline">R</span> is a row-reduced echelon matrix. Let rows <span class="math inline">1,\ldots,r</span> be the non-zero rows of <span class="math inline">R</span>, and supposet that the leading non-zero entry of row <span class="math inline">i</span> occurus in column <span class="math inline">k_i</span>. The system <span class="math inline">RX=0</span> then consists of <span class="math inline">r</span> non-trivia equations. Also the unknown <span class="math inline">x_{k_i}</span> will occur (with non-zero coefficient) only in the <span class="math inline">i</span>th equation. If we let <span class="math inline">u_1,\ldots,u_{n-r}</span> denote the <span class="math inline">(n-r)</span> unknowns which are different from <span class="math inline">x_{k_1}, \ldots, x_{k_r},</span> then the <span class="math inline">r</span> non-trivial equations in <span class="math inline">RX=0</span> are of the form <span class="math display">\begin{aligned}
+         &amp; x_{k_1} + \sum_{j=1}^{n-r} C_{1j} u_j = 0  \\
+         &amp; \quad\vdots \hspace{3cm} \vdots            \\
+         &amp; x_{k_r} + \sum_{j=1}^{n-r} C_{rj} u_j = 0.
+    \end{aligned}
+    \tag{1-3}</span> All the solutions to the system of equations <span class="math inline">RX=0</span> are obtained by assigning any values whatsoever to <span class="math inline">u_1,\ldots,u_{n-r}</span> and then computing the corresponding values of <span class="math inline">x_{k_1},\ldots, x_{k_r}</span> from (1-3).</p>
+<p>If the number <span class="math inline">r</span> of non-zero rows in <span class="math inline">R</span> is less than <span class="math inline">n</span>, then the system <span class="math inline">RX=0</span> has a non-trivial solution, that is, a solution <span class="math inline">(x_1,\ldots,x_n)</span> in which not every <span class="math inline">x_j</span> is <span class="math inline">0</span>. For, since <span class="math inline">r&lt;n</span>, we can choose some <span class="math inline">x_j</span> which is not among the <span class="math inline">r</span> unknowns <span class="math inline">x_{k_1},\ldots, x_{k_r}</span>, and we can then construct a solution as above in which this <span class="math inline">x_j</span> is <span class="math inline">1</span>. This observation leads us to one of the most fundamental facts concerning systems of homegeneous linear equations.</p>
+<div id="theorem-1-13" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 1.13
+</div>
+<p>If <span class="math inline">A</span> is an <span class="math inline">m \times n</span> matrix and <span class="math inline">m&lt;n</span>, then the homogeneous system of linear equations <span class="math inline">AX=0</span> has a non-trivial solution.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Let <span class="math inline">R</span> be a row-reduced echelon matrix which is row-equivalent to <span class="math inline">A</span>. Then the systems <span class="math inline">AX=0</span> and <span class="math inline">RX=0</span> have the same solutions. If <span class="math inline">r</span> is the number of non-zero rows in <span class="math inline">R</span>, then certainly <span class="math inline">r \leq m</span>, and since <span class="math inline">m&lt;n</span>, we have <span class="math inline">r&lt;n</span>. It follows immediately from our remarks above that <span class="math inline">AX=0</span> has a non-trivial solution.</p>
+</div>
+<div id="theorem-1-14" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 1.14
+</div>
+<p>If <span class="math inline">A</span> is an <span class="math inline">n \times n</span> (square) matrix, then <span class="math inline">A</span> is row-equivalent to the <span class="math inline">n \times n</span> identity matrix if and only if the system of equations <span class="math inline">AX=0</span> has only the trivial solution.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>If <span class="math inline">A</span> is row-equivalent to <span class="math inline">I</span>, then <span class="math inline">AX=0</span> and <span class="math inline">IX=0</span> have the same solutions. Conversely, suppose <span class="math inline">AX=0</span> has only the trivial solution <span class="math inline">X=0</span>. Let <span class="math inline">R</span> be an <span class="math inline">n \times n</span> row-reduced echelon matrix which is row-equivalent to <span class="math inline">A</span>, and let <span class="math inline">r</span> be the number of non-zero rows of <span class="math inline">R</span>. Then <span class="math inline">RX=0</span> has no non-trivial solution. Thus <span class="math inline">r\geq n</span>. But since <span class="math inline">R</span> has <span class="math inline">n</span> rows, certainly <span class="math inline">r \leq n</span>, and we have <span class="math inline">r=n</span>. Since this means that <span class="math inline">R</span> actually has a leading non-zero entry of <span class="math inline">1</span> in each of its <span class="math inline">n</span> rows, and since these <span class="math inline">1</span>’s occur each in a different one of the <span class="math inline">n</span> columns, <span class="math inline">R</span> must be the <span class="math inline">n \times n</span> identity matrix.</p>
+</div>
+<p>The homogeneous system always has the trivial solution <span class="math inline">x_1 = \ldots = x_n =
+    0</span>, an inhomogeneous system need have no solution at all.</p>
+<p>We form the <strong>augmented matrix</strong> <span class="math inline">A&#39;</span> of the system <span class="math inline">AX=Y</span>. This is the <span class="math inline">m
+    \times (n+1)</span> matrix whose first <span class="math inline">n+1</span> columns are the columns of <span class="math inline">A</span> and whose last column is <span class="math inline">Y</span>. More precisely, <span class="math display">{A_{ij}&#39;} = A_{ij}, \text{ if } j \leq
+    n</span> <span class="math display">{A_{i(n+1)}&#39;} = y_i.</span> Suppose we form a sequence of elementary row operations on <span class="math inline">A</span>, arriving at a row-reduced echelon matrix <span class="math inline">R</span>. If we perform this same sequence of row operations on the augmented matrix <span class="math inline">A&#39;</span>, we will arrive at a matrix <span class="math inline">R&#39;</span> whose first <span class="math inline">n</span> columns are the columns of <span class="math inline">R</span> and whose last column contains scalars <span class="math inline">z_1,\ldots,z_m</span>. The scalars <span class="math inline">z_i</span> are the entries of the <span class="math inline">m \times 1</span> matrix <span class="math display">Z = \begin{bmatrix}
+        z_1    \\
+        \vdots \\
+        z_m    \\
+    \end{bmatrix}</span> which results from applying the sequence of row operations to the matrix <span class="math inline">Y</span>. The systems <span class="math inline">AX=Y</span> and <span class="math inline">RX=Z</span> are equivalent and hence have the same solutions. If <span class="math inline">R</span> has <span class="math inline">r</span> non-zero rows, with the leading non-zero entry of row <span class="math inline">i</span> occurring in column <span class="math inline">k_i</span>, <span class="math inline">i=1, \ldots, r</span>, then the first <span class="math inline">r</span> equations of <span class="math inline">RX=Z</span> effectively express <span class="math inline">x_{k_1}, \ldots, x_{k_r}</span> in terms of the <span class="math inline">(n-r)</span> remaining <span class="math inline">x_j</span> annd the scalars <span class="math inline">z_1, \ldots, z_r</span>. The last <span class="math inline">(m-r)</span> equations are <span class="math display">\begin{alignedat}{2}
+         &amp; 0 \quad &amp; = \quad &amp; z_{r+1} \\
+         &amp; \vdots  &amp; \quad   &amp; \vdots  \\
+         &amp; 0 \quad &amp; = \quad &amp; z_{m}
+    \end{alignedat}</span> and accordingly for the system to have a solution is <span class="math inline">z_i=0</span> for <span class="math inline">i &gt; r</span>. If this condition is satisfied, all solutions to the system are found just as in the homogeneous case, by assigning arbitrary values to <span class="math inline">(n-r</span> of the <span class="math inline">x_j</span> and then computing <span class="math inline">x_{k_i}</span> from the <span class="math inline">i</span>th equation.</p>
+<h2 id="matrix-multiplication"><span class="secnum">1.5</span> Matrix Multiplication</h2>
+<p>Suppose <span class="math inline">B</span> is an <span class="math inline">n \times p</span> matrix over a field <span class="math inline">F</span> with rows <span class="math inline">\beta_1,
+    \ldots, \beta_n</span> and that from <span class="math inline">B</span> we construct a matrix <span class="math inline">C</span> with rows <span class="math inline">\gamma_1, \ldots, \gamma_m</span> by forming certain linear combinations.</p>
+<p><span class="math display">\gamma_i = A_{i1} \beta_1 + A_{i2}\beta_2 + \ldots + A_{in}\beta_n.</span> The rows of <span class="math inline">C</span> are determined by the <span class="math inline">mn</span> scalars <span class="math inline">A_{ij}</span> which are themselves the entries of an <span class="math inline">m \times n</span> matrix <span class="math inline">A</span>. If (1-4) is expanded to</p>
+<p><span class="math display">(C_{i1} \ldots C_{ip}) = \sum_{r=1}^{n} (A_{ir}B_{r1} \ldots A_{ir}B_{rp})</span> we see that the entries of <span class="math inline">C</span> are given by</p>
+<p><span class="math display">C_{ij} = \sum_{r=1}^{n}A_{ir}B_{rj}.</span></p>
+<div id="definition-1-15" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 1.15 <span class="callout__title">Matrix Product</span>
+</div>
+<p>Let <span class="math inline">A</span> be an <span class="math inline">m \times n</span> matrix over the field <span class="math inline">F</span> and let <span class="math inline">B</span> be an <span class="math inline">n \times p</span> matrix over <span class="math inline">F</span>. The <strong>product</strong> <span class="math inline">AB</span> is the <span class="math inline">m \times p</span> matrix <span class="math inline">C</span> whose <span class="math inline">i, j</span> entry is <span class="math display">C_{ij} = \sum_{r=1}^{n} A_{ir}B_{rj}.</span></p>
+</div>
+<p>The product of two matrices need not be defined; the product is defined if and only if the number of columns in the first matrix coincides with the number of rows in the second matrix. Even with the products <span class="math inline">AB</span> and <span class="math inline">BA</span> are both defined it need not be true that <span class="math inline">AB = BA</span>; in other words, matrix multiplication is not commutative.</p>
+<div id="theorem-1-16" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 1.16
+</div>
+<p>If <span class="math inline">A,B,C</span> are matrices over the field <span class="math inline">F</span> such that the products <span class="math inline">BC</span> and <span class="math inline">A(BC)</span> are defined, then so are the products <span class="math inline">AB,(AB)C</span> and <span class="math display">A(BC) = (AB)C.</span></p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Suppose <span class="math inline">B</span> is an <span class="math inline">n \times p</span> matrix. Since <span class="math inline">BC</span> is defined, <span class="math inline">C</span> is a matrix with <span class="math inline">p</span> rows, and <span class="math inline">BC</span> has <span class="math inline">n</span> rows. Because <span class="math inline">A(BC)</span> is defined we may assume <span class="math inline">A</span> is an <span class="math inline">m \times n</span> matrix. Thus the product <span class="math inline">AB</span> exists and is an <span class="math inline">m \times p</span> matrix, from which it follows that the product <span class="math inline">(AB)C</span> exists. To show that <span class="math inline">A(BC)=  (AB)C</span> means to show that <span class="math display">[A(BC)]_{ij}  =[(AB)C]_{ij}</span> for each <span class="math inline">i,j</span>. By definition</p>
+<p><span class="math display">\begin{aligned}
+        [A(BC)]_{ij} &amp; = \sum_r A_{ir}(BC)_{rj}                          \\
+                     &amp; = \sum_r A_{ir} \sum_s B_{rs}C_{sj}               \\
+                     &amp; = \sum_r \sum_s A_{ir} B_{rs}C_{sj}               \\
+                     &amp; = \sum_s \sum_r A_{ir} B_{rs} C_{sj}              \\
+                     &amp; = \sum_s \left(\sum_r A_{ir} B_{rs}\right) C_{sj} \\
+                     &amp; = \sum_s (AB)_{is}C_{sj}                          \\
+                     &amp; = [(AB)C]_{ij}
+    
+\end{aligned}</span></p>
+</div>
+<p>When <span class="math inline">A</span> is an <span class="math inline">n \times n</span> matrix, the product <span class="math inline">AA\cdots A</span> (<span class="math inline">k</span> times) is unambiguously defined, and we shall denote this product by <span class="math inline">A^k</span>.</p>
+<p>The relation <span class="math inline">A(BC) = (AB)C</span> implies that linear combinations of linear combinations of the rows of <span class="math inline">C</span> are again linear combinations of the rows of <span class="math inline">C</span>. If <span class="math inline">B</span> is a given matrix and <span class="math inline">C</span> is obtained from <span class="math inline">B</span> by means of an elementary row operation, then each row of <span class="math inline">C</span> is a linear combination of the rows of <span class="math inline">C</span>, and hence there is a matrix <span class="math inline">A</span> such that <span class="math inline">AB=C</span>.</p>
+<div id="definition-1-17" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 1.17 <span class="callout__title">Elementary Matrix</span>
+</div>
+<p>An <span class="math inline">m \times n</span> matrix is said to be an elementary matrix if it can be obtained from the <span class="math inline">m \times m</span> identity matrix by means of a single elementary row operation.</p>
+</div>
+<div id="theorem-1-18" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 1.18
+</div>
+<p>Let <span class="math inline">e</span> be an elementary row operation and let <span class="math inline">E</span> be the <span class="math inline">m \times m</span> elementary matrix <span class="math inline">E = e(I)</span>. Then, for every <span class="math inline">m \times n</span> matrix <span class="math inline">A</span>, <span class="math display">e(A) = EA.</span></p>
+</div>
+<div id="corollary-1-19" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Corollary 1.19
+</div>
+<p>Let <span class="math inline">A</span> and <span class="math inline">B</span> be <span class="math inline">m \times n</span> matrices over the field <span class="math inline">F</span>. Then <span class="math inline">B</span> is row-equivalent to <span class="math inline">A</span> if and only if <span class="math inline">B=PA</span>, where <span class="math inline">P</span> is a product of <span class="math inline">m \times m</span> elementary matrices.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Suppose <span class="math inline">B=PA</span> where <span class="math inline">P=E_s \cdots E_2E_1</span> and the <span class="math inline">E_i</span> are <span class="math inline">m \times m</span> elementary matrices. Then <span class="math inline">E_1A</span> is row-equivalent to <span class="math inline">A</span>, and <span class="math inline">E_2(E_1A)</span> is row-equivalent to <span class="math inline">E_1A</span>. So <span class="math inline">E_2E_1A</span> is row-equivalent to <span class="math inline">A</span>; and continuing this way we see that <span class="math inline">(E_s \cdots E_1)A</span> is row-equivalent to <span class="math inline">A</span>.</p>
+<p>Now suppose that <span class="math inline">B</span> is row-equivalent to <span class="math inline">A</span>. Let <span class="math inline">E_1,E_2,\ldots,E_s</span> be the elementary matrices corresponding to some sequence of elementary row operations which carries <span class="math inline">A</span> into <span class="math inline">B</span>. Then <span class="math inline">B = (E_s \cdots E_1)A</span>.</p>
+</div>
+<h2 id="invertible-matrices"><span class="secnum">1.6</span> Invertible Matrices</h2>
+<div id="definition-1-20" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 1.20 <span class="callout__title">Invertible Matrices</span>
+</div>
+<p>Let <span class="math inline">A</span> be an <span class="math inline">n \times n</span> (square) matrix over the field <span class="math inline">F</span>. An <span class="math inline">n \times n</span> matrix <span class="math inline">B</span> such that <span class="math inline">BA=I</span> is called a <strong>left inverse</strong> of <span class="math inline">A</span>; an <span class="math inline">n \times n</span> matrix <span class="math inline">B</span> such that <span class="math inline">AB=I</span> is called a <strong>right inverse</strong> of <span class="math inline">A</span>. If <span class="math inline">AB = BA = I</span>, then <span class="math inline">B</span> is called a <strong>two-sided inverse</strong> of <span class="math inline">A</span> and <span class="math inline">A</span> is said to be invertible.</p>
+</div>
+<div id="lemma-1-21" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Lemma 1.21
+</div>
+<p>If <span class="math inline">A</span> has a left inverse <span class="math inline">B</span> and a right inverse <span class="math inline">C</span>, then <span class="math inline">B=C</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Suppose <span class="math inline">BA=I</span> and <span class="math inline">AC=I</span>. Then <span class="math display">B = BI = B(AC) = (BA)C = IC = C.</span></p>
+</div>
+<p>If <span class="math inline">A</span> has a left and a right inverse, <span class="math inline">A</span> is invertible and has a unique two-sided inverse, which we shall denote by <span class="math inline">A^{-1}</span> and simply call <strong>the inverse</strong> of <span class="math inline">A</span>.</p>
+<div id="theorem-1-22" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 1.22
+</div>
+<p>Let <span class="math inline">A</span> and <span class="math inline">B</span> be <span class="math inline">n \times n</span> matrices over <span class="math inline">F</span>.</p>
+<ol type="i">
+<li><p>If <span class="math inline">A</span> is invertible, so is <span class="math inline">A^{-1}</span> and <span class="math inline">(A^{-1})^{-1} = A.</span></p></li>
+<li><p>If both <span class="math inline">A</span> and <span class="math inline">B</span> are invertible, so is <span class="math inline">AB</span>, and <span class="math inline">(AB)^{-1}=B^{-1}A^{-1}.</span></p></li>
+</ol>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>The first statement is evident from the symmetry of the definition. The second follows upon verification of the relations <span class="math display">(AB)(B^{-1}A^{-1}) = (B^{-1}A^{-1})(AB) = I.</span></p>
+</div>
+<div id="corollary-1-23" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Corollary 1.23
+</div>
+<p>A product of invertible matrices is invertible.</p>
+</div>
+<div id="theorem-1-24" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 1.24
+</div>
+<p>An elementary matrix is invertible.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Let <span class="math inline">E</span> be an elementary matrix corresponding to the elementary row operation <span class="math inline">e</span>. If <span class="math inline">e_1</span> is the inverse operation of <span class="math inline">e</span> and <span class="math inline">E_1 = e_1(I)</span>, then <span class="math display">EE_1 = e(E_1) = e(e_1(I)) = I</span> and <span class="math display">E_1E = e_1(E) = e_1(e(I)) = I</span> so that <span class="math inline">E</span> is invertible and <span class="math inline">E_1 = E^{-1}</span></p>
+</div>
+<div id="theorem-1-25" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 1.25
+</div>
+<p>If <span class="math inline">A</span> is an <span class="math inline">n \times n</span> matrix, the following are equivalent.</p>
+<ol type="i">
+<li><p><span class="math inline">A</span> is invertible.</p></li>
+<li><p><span class="math inline">A</span> is row-equivalent to the <span class="math inline">n \times n</span> identity matrix.</p></li>
+<li><p><span class="math inline">A</span> is a product of elementary matrices.</p></li>
+</ol>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Let <span class="math inline">R</span> be a row-reduced echelon matrix which is row-equivalent to <span class="math inline">A</span>. We know <span class="math display">R = E_k \cdots E_2 E_1 A</span> where <span class="math inline">E_1, \ldots, E_k</span> are elementary matrices. Each <span class="math inline">E_j</span> is invertible, and so <span class="math display">A = E_1^{-1} \cdots E_k^{-1} R.</span></p>
+<p>Since products of invertible matrices are invertible, we see that <span class="math inline">A</span> is invertible if and only if <span class="math inline">R</span> is invertible. Since <span class="math inline">R</span> is a square row-reduced echelon matrix, <span class="math inline">R</span> is invertible if and only if each row of <span class="math inline">R</span> contains a non-zero entry, that is, if and only if <span class="math inline">R=I</span>. We have now shown that <span class="math inline">A</span> is invertible if and only if <span class="math inline">R=I</span>, and if <span class="math inline">R=I</span> then <span class="math inline">A = E_k^{-1} \cdots
+        E_1^{-1}</span>. It should be now apparent that 1, 2 and 3 are equivalent statements about <span class="math inline">A</span>.</p>
+</div>
+<div id="corollary-1-26" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Corollary 1.26
+</div>
+<p>If <span class="math inline">A</span> is an invertible <span class="math inline">n \times n</span> matrix and if a sequence of elementary row operations reduces <span class="math inline">A</span> to the identity, then that same sequence of operations when applied to <span class="math inline">I</span> yields <span class="math inline">A^{-1}</span>.</p>
+</div>
+<div id="corollary-1-27" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Corollary 1.27
+</div>
+<p>Let <span class="math inline">A</span> and <span class="math inline">B</span> be <span class="math inline">m \times n</span> matrices. Then <span class="math inline">B</span> is row-equivalent to <span class="math inline">A</span> if and only if <span class="math inline">B=PA</span> where <span class="math inline">P</span> is an invertible <span class="math inline">m \times m</span> matrix.</p>
+</div>
+<div id="theorem-1-28" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 1.28
+</div>
+<p>For an <span class="math inline">n \times n</span> matrix <span class="math inline">A</span>, the following are equivalent.</p>
+<ol type="i">
+<li><p><span class="math inline">A</span> is invertible.</p></li>
+<li><p>The homogenous system <span class="math inline">AX=0</span> has only the trivial solution <span class="math inline">X=0</span>.</p></li>
+<li><p>The system of equations <span class="math inline">AX=Y</span> has a solution <span class="math inline">X</span> for each <span class="math inline">n \times 1</span> matrix <span class="math inline">Y</span>.</p></li>
+</ol>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Condition 2 is equivalent to the fact that <span class="math inline">A</span> is row-equivalent to the identity matrix. Therefore, 1 and 2 are equivalent. If <span class="math inline">A</span> is invertible, the solution of <span class="math inline">AX=Y</span> is <span class="math inline">X = A^{-1}Y</span>. Conversely, suppose <span class="math inline">AX=Y</span> has a solution for each given <span class="math inline">Y</span>. Let <span class="math inline">R</span> be a row-reduced echelon matrix which is row-equivalent to <span class="math inline">A</span>. We wish to show that <span class="math inline">R=I</span>. That amounts to showing that the last row of <span class="math inline">R</span> is not (identically) <span class="math inline">0</span>. Let <span class="math display">E = \begin{bmatrix}
+            0      \\
+            0      \\
+            \vdots \\
+            0      \\
+            1
+        \end{bmatrix}.</span> If the system <span class="math inline">RX=E</span> can be solved for <span class="math inline">X</span>, the last row of <span class="math inline">R</span> cannot be <span class="math inline">0</span>. We know that <span class="math inline">R=PA</span>, where <span class="math inline">P</span> is invertible. Thus <span class="math inline">RX=E</span> if and only if <span class="math inline">AX =
+        P^{-1}E</span>. According to 3, the latter system has a solution.</p>
+</div>
+<div id="corollary-1-29" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Corollary 1.29
+</div>
+<p>A square matrix with either a left or right inverse is invertible.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Let <span class="math inline">A</span> be an <span class="math inline">n \times n</span> matrix. Suppose <span class="math inline">A</span> has a left inverse, i.e., a matrix <span class="math inline">B</span> such that <span class="math inline">BA=I</span>. Then <span class="math inline">AX=0</span> has only the trivial solution, because <span class="math inline">X = IX = B(AX)</span>. Therefore <span class="math inline">A</span> is invertible. On the other hand, suppose <span class="math inline">A</span> has a right inverse, i.e., a matrix <span class="math inline">C</span> such that <span class="math inline">AC=I</span>. Then <span class="math inline">C</span> has a left inverse and is therefore invertible. It then follows that <span class="math inline">A=C^{-1}</span> and so <span class="math inline">A</span> is invertible with inverse <span class="math inline">C</span>.</p>
+</div>
+<div id="corollary-1-30" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Corollary 1.30
+</div>
+<p>Let <span class="math inline">A = A_1 A_2 \cdots A_k</span> where <span class="math inline">A_1, \cdots , A_k</span> are <span class="math inline">n \times n</span> (square) matrices. Then <span class="math inline">A</span> is invertible if and only if each <span class="math inline">A_j</span> is invertible.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>We know the product of two invertible matrices is invertible. From this one sees easily that if each <span class="math inline">A_j</span> is invertible then <span class="math inline">A</span> is invertible.</p>
+<p>Suppose now that <span class="math inline">A</span> is invertible. We first prove that <span class="math inline">A_k</span> is invertible. Suppose <span class="math inline">X</span> is an <span class="math inline">n \times 1</span> matrix and <span class="math inline">A_k X = 0</span>. Then <span class="math inline">AX = (A_1 \cdots
+        A_{k-1})A_kX = 0</span>. Since <span class="math inline">A</span> is invertible we must have <span class="math inline">X=0</span>. The system of equations <span class="math inline">A_kX=0</span> thus has no trivial solution, so <span class="math inline">A_k</span> is invertible. But now <span class="math inline">A_1 \cdots A_{k-1} = AA_k^{-1}</span> is invertible. By the preceding argument, <span class="math inline">A_{k-1}</span> is invertible. Continuing this way, we conclude that each <span class="math inline">A_j</span> is invertible.</p>
+</div>
+<p>Suppose <span class="math inline">A</span> is an <span class="math inline">m \times n</span> matrix and we wish to solve the system of equations <span class="math inline">AX=Y</span>. If <span class="math inline">R</span> is a row-reduced echelon matrix which is row-equivalent to <span class="math inline">A</span>, then <span class="math inline">R=PA</span> where <span class="math inline">P</span> is an <span class="math inline">m \times m</span> invertible matrix. The solutions of the system <span class="math inline">AX=Y</span> are exactly the same as the solutions of the system <span class="math inline">RX = PY</span> <span class="math inline">(= Z)</span>.</p>

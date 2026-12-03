@@ -1,0 +1,204 @@
+<h2 id="the-derivative"><span class="secnum">5.1</span> The derivative</h2>
+<div id="def-derivative" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 5.1 <span class="callout__title">Derivative</span>
+</div>
+<p><span class="math display">f&#39;(x_1) = \lim_{h \to 0} \frac{f(x_1+h)-f(x_1)}{h}</span> <span class="math display">f&#39;(x) = \lim_{x \to a} \frac{f(x)-f(a)}{x-a}</span></p>
+</div>
+<div id="thm-diff-cont" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 5.2
+</div>
+<p>If <span class="math inline">f</span> is differentiable at <span class="math inline">a</span>, then <span class="math inline">f</span> is continuous at <span class="math inline">a</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p><span class="math display">\begin{aligned}
+    f&#39;(a)                          &amp; = \lim_{x \to a} \frac{f(x)-f(a)}{x-a}                      \\
+    (x-a) f&#39;(a)                    &amp; = (x-a) \lim_{x \to a} \frac{f(x)-f(a)}{x-a}                \\
+    \lim_{x \to a} (x-a) f&#39;(a)     &amp; = \lim_{x \to a} (x-a) \lim_{x \to a} \frac{f(x)-f(a)}{x-a} \\
+                                   &amp; = \lim_{x \to a } (x-a) \frac{f(x)-f(a)}{x-a}               \\
+    0 \times f&#39;(a)                 &amp; = \lim_{x \to a} f(x)-f(a)                                  \\
+    0                              &amp; = \lim_{x \to a} f(x) - \lim_{x \to a} f(a)                 \\
+    \therefore \lim_{x \to a} f(x) &amp; = f(a) 
+\end{aligned}</span></p>
+</div>
+<h2 id="the-chain-rule"><span class="secnum">5.2</span> The chain rule</h2>
+<div id="thm-chain" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 5.3 <span class="callout__title">Chain rule</span>
+</div>
+<p>Let <span class="math inline">g</span> is differentiable at <span class="math inline">a</span> and <span class="math inline">f</span> is differentiable at <span class="math inline">g(a)</span> then <span class="math inline">(f\circ g)</span> is differentiable at <span class="math inline">a</span> and is given by: <span class="math display">(f \circ g)&#39;(a) = f&#39;(g(a)) \cdot g&#39;(a)</span></p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p><span class="math display">\Phi(h) = \begin{cases}
+        \frac{f(g(a+h))-f(g(a))}{g(a+h)-g(a)} &amp; \text{if } g(a+h)-g(a) \neq 0 \\
+        f&#39;(g(a))                              &amp; \text{if } g(a+h)-g(a) = -1
+    \end{cases}</span> We know <span class="math inline">f</span> is differentiable at <span class="math inline">g(a)</span>. This means that: <span class="math display">\lim_{k \to 0} \frac{f(g(a)+k)-f(g(a))}{k} = f&#39;(g(a))</span> Thus, if <span class="math inline">\epsilon &gt; 0</span> there is some number <span class="math inline">\delta &#39; &gt; 0</span> such that, for all <span class="math inline">k</span>: <span class="math display">0 &lt; |k| &lt; \delta &#39; \implies \mid \frac{f(g(a)+k)-f(g(a))}{k} - f&#39;(g(a)) \mid &lt; \epsilon</span> Now <span class="math inline">g</span> is differentiable at <span class="math inline">a</span>, hence continuous at <span class="math inline">a</span> (<a href="#thm-diff-cont">Theorem 5.2</a>), so there is a <span class="math inline">\delta &gt; 0</span> such that for all <span class="math inline">h</span>: <span class="math display">|h| &lt; \delta \implies |g(a+h)-g(a)| &lt; \delta&#39;</span> Consider now any <span class="math inline">h</span> with <span class="math inline">|h| &lt; \delta</span>. If <span class="math inline">k = g(a+h)-g(a) \neq 0</span> then: <span class="math display">\Phi(h) = \frac{f(g(a+h))- f(g(a)))}{g(a+h)-g(a)} = \frac{f(g(a)+k)-f(g(a))}{k}</span> It follows that <span class="math inline">|k| &lt; \delta &#39;</span>. Hence: <span class="math display">|\Phi(h)-f&#39;(g(a))| &lt; \epsilon</span> On the other hand, if <span class="math inline">g(a+h)-g(a)=0</span>, then <span class="math inline">\Phi(h) = f&#39;(g(a))</span>, so it is surely true that: <span class="math display">|\Phi(h)-f&#39;(g(a))| &lt; \epsilon</span> We have therefore proved that: <span class="math display">\lim_{h \to 0} \Phi(h) = f&#39;(g(a))</span> If <span class="math inline">h \neq 0</span>, then we have: <span class="math display">\frac{f(g(a+h))-f(g(a))}{h} = \Phi(h) \cdot \frac{g(a+h)-g(a)}{h}</span> <span class="math display">\begin{aligned}
+    \therefore (f \circ g)&#39;(a) &amp; = \lim_{h \to 0} \frac{f(g(a+h))-f(g(a))}{h} = \lim_{h \to 0} \Phi(h) \cdot \lim_{h \to 0} \frac{g(a+h)-g(a)}{h} \\
+                               &amp; = f&#39;(g(a)) \cdot g&#39;(a) 
+\end{aligned}</span></p>
+</div>
+<h2 id="maxima-and-minima"><span class="secnum">5.3</span> Maxima and minima</h2>
+<div id="def-max" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 5.4 <span class="callout__title">Maximum and minimum</span>
+</div>
+<p>A function <span class="math inline">f</span> has a maximum at <span class="math inline">x \in A</span> on <span class="math inline">A</span> if <span class="math inline">f(x)\geq f(y) \: \forall \: y \in A</span>. Similarly a function <span class="math inline">f</span> has a minimum at <span class="math inline">x \in A</span> if <span class="math inline">f(x) \leq f(h) \: \forall \: y \in A</span>.</p>
+</div>
+<div id="thm-max-flat" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 5.5
+</div>
+<p>Let <span class="math inline">f</span> be any function defined on <span class="math inline">[a,b]</span>. If <span class="math inline">x</span> is a maximum point for <span class="math inline">f</span> on <span class="math inline">(a,b)</span> and <span class="math inline">f</span> is differentiable at <span class="math inline">x</span>, then <span class="math inline">f&#39;(x)=0</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Choose <span class="math inline">h</span> such that <span class="math inline">x+h \in (a,b)</span>. <span class="math display">f(x) \geq f(x+h)</span> <span class="math display">\Rightarrow f(x+h)-f(x) \leq 0</span> If <span class="math inline">h &gt;0</span> then: <span class="math display">\frac{f(x+h)-f(x)}{h} \leq 0</span> <span class="math display">\Rightarrow \lim_{h \to 0^+} \frac{f(x+h)-f(x)}{h} \leq 0</span> <span class="math display">\Rightarrow f&#39;(x) \leq 0</span> Again, if <span class="math inline">h &lt; 0</span> <span class="math display">\frac{f(x+h)-f(x)}{h} \geq 0</span> <span class="math display">\Rightarrow \lim_{h \to 0^-} \frac{f(x+h)-f(x)}{h} \geq 0</span> <span class="math display">\Rightarrow f&#39;(x) \geq 0</span> Hence, <span class="math inline">f&#39;(x)=0</span>.</p>
+</div>
+<div id="def-local-max" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 5.6 <span class="callout__title">Local maximum</span>
+</div>
+<p>A function <span class="math inline">f</span> has a local maximum at <span class="math inline">x</span> on the set <span class="math inline">A</span> if <span class="math inline">\exists \delta &gt; 0 : f(x) \geq f(y) \forall y \in [x-\delta,x+\delta]</span>.</p>
+</div>
+<div id="thm-local-flat" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 5.7
+</div>
+<p>If <span class="math inline">f</span> is defined on <span class="math inline">(a,b)</span> and has a local maximum or minimum at <span class="math inline">x</span> and <span class="math inline">f</span> is differentiable at <span class="math inline">x</span> then <span class="math inline">f&#39;(x)=0</span>.</p>
+</div>
+<div id="def-critical" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 5.8 <span class="callout__title">Critical point</span>
+</div>
+<p>A critical point of a function <span class="math inline">f</span> is a number <span class="math inline">x</span> such that <span class="math inline">f&#39;(x)=0</span>. The number <span class="math inline">f(x)</span> itself is called the critical value of <span class="math inline">f</span>.</p>
+</div>
+<p>To find the maximum or minimum of a function <span class="math inline">f</span> we need to consider 3 different points:</p>
+<ol type="i">
+<li><p>Critical points of <span class="math inline">f \in [a,b]</span>.</p></li>
+<li><p>The endpoints of <span class="math inline">[a,b]</span>.</p></li>
+<li><p>Points <span class="math inline">x \in [a,b]</span> such that <span class="math inline">f</span> is not differentiable at <span class="math inline">x</span>.</p></li>
+</ol>
+<h2 id="the-mean-value-theorem"><span class="secnum">5.4</span> The Mean Value Theorem</h2>
+<div id="thm-rolle" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 5.9 <span class="callout__title">Rolle’s Theorem</span>
+</div>
+<p>If <span class="math inline">f</span> is continuous on <span class="math inline">[a,b]</span> and differentiable on <span class="math inline">(a,b)</span> then there is a number <span class="math inline">x \in [a,b]</span> such that <span class="math inline">f&#39;(x)=0</span> given <span class="math inline">f(a)=f(b) \mid a \neq b</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>It follows from the continuity of <span class="math inline">f</span> on <span class="math inline">[a,b]</span> that <span class="math inline">f</span> has a maximum and minimum value on <span class="math inline">[a,b]</span>.</p>
+</div>
+<div id="thm-mvt" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 5.10 <span class="callout__title">Mean Value Theorem</span>
+</div>
+<p>If <span class="math inline">f</span> is continuous on <span class="math inline">[a,b]</span> and differentiable on <span class="math inline">(a,b)</span>. Then there is an <span class="math inline">x \in (a,b)</span> such that: <span class="math display">f&#39;(x) = \frac{f(b)-f(a)}{b-a}</span></p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Let: <span class="math display">h(x) = f(x) - \left[\frac{f(b)-f(a)}{b-a}\right](x-a)</span> Clearly <span class="math inline">h</span> is continuous on <span class="math inline">[a,b]</span> and differentiable on <span class="math inline">(a,b)</span>, and: <span class="math display">h(a) = f(a)</span> <span class="math display">h(b) = f(b) - \left[\frac{f(b)-f(a)}{b-a}\right](b-a) = f(a)</span> Consequently, we may apply <a href="#thm-rolle">Theorem 5.9</a> to <span class="math inline">h</span> and conclude that there is some <span class="math inline">x \in (a,b)</span> such that: <span class="math display">0 = h&#39;(x) = f&#39;(x) - \frac{f(b)-f(a)}{b-a}</span> <span class="math display">\Rightarrow f&#39;(x) = \frac{f(b)-f(a)}{b-a}</span></p>
+</div>
+<div id="cor-constant" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Corollary 5.11
+</div>
+<p>If <span class="math inline">f</span> is differentiable on <span class="math inline">(a,b)</span> and <span class="math inline">f</span> is defined on <span class="math inline">[a,b]</span>. If <span class="math inline">f&#39;(x)=0</span> for all <span class="math inline">x \in [a,b]</span> then <span class="math inline">f</span> is a constant function.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p><span class="math display">f&#39;(x) = \frac{f(b)-f(a)}{b-a}</span> <span class="math display">\Rightarrow 0 = \frac{f(b)-f(a)}{b-a}</span> <span class="math display">\Rightarrow f(b)-f(a)=0</span> <span class="math display">\Rightarrow f(a) = f(b)</span></p>
+</div>
+<div id="cor-same-derivative" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Corollary 5.12
+</div>
+<p>If <span class="math inline">f&#39;(x)=g&#39;(x) \: \forall x \in [a,b]</span> then <span class="math inline">f(x)=g(x)+c</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p><span class="math display">h(x) = f(x)-g(x)</span> <span class="math display">\Rightarrow h&#39;(x) = f&#39;(x) - g&#39;(x) = 0</span> <span class="math display">\Rightarrow h(x) = c</span> <span class="math display">\Rightarrow f(x)-g(x) = c</span> <span class="math display">\Rightarrow f(x) = g(x) + c</span></p>
+</div>
+<div id="def-increasing" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 5.13 <span class="callout__title">Increasing and decreasing</span>
+</div>
+<p>A function is increasing if <span class="math inline">y \geq x \implies f(y) \geq f(x)</span>. A function is decreasing if <span class="math inline">y \geq x \implies f(y) \leq f(x)</span>.</p>
+</div>
+<div id="thm-increasing" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 5.14
+</div>
+<p>A function is increasing if <span class="math inline">f&#39;(x) \geq 0</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p><span class="math display">f&#39;(x) = \frac{f(b)-f(a)}{b-a}</span> <span class="math display">\Rightarrow \frac{f(b)-f(a)}{b-a} \geq 0</span> <span class="math display">\Rightarrow f(b) \geq f(a)</span></p>
+</div>
+<div id="thm-second-derivative" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 5.15
+</div>
+<p>Suppose <span class="math inline">f&#39;(a)=0</span>. If <span class="math inline">f&#39;&#39;(a)&gt;0</span> then <span class="math inline">f</span> has a local minimum at <span class="math inline">a</span>.</p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p><span class="math display">f&#39;&#39;(a) = \lim_{h \to 0} \frac{f&#39;(a+h)-f&#39;(a)}{h} = \lim_{h \to 0}\frac{f&#39;(a+h)}{h}</span> <span class="math display">\Rightarrow \lim_{h \to 0} \frac{f&#39;(a+h)}{h} \geq 0</span> If <span class="math inline">h&gt;0</span> then <span class="math inline">f&#39;(a+h) \geq 0</span>.</p>
+<p>If <span class="math inline">h&lt;0</span> then <span class="math inline">f&#39;(a+h) \leq 0</span>.</p>
+</div>
+<h2 id="cauchys-mean-value-theorem-and-lhôpitals-rule"><span class="secnum">5.5</span> Cauchy’s Mean Value Theorem and L’Hôpital’s Rule</h2>
+<div id="thm-cauchy-mvt" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 5.16 <span class="callout__title">Cauchy Mean Value Theorem</span>
+</div>
+<p>If <span class="math inline">f</span> and <span class="math inline">g</span> are continuous functions on <span class="math inline">[a,b]</span> and differentiable on <span class="math inline">(a,b)</span> then there is a number <span class="math inline">x</span> in <span class="math inline">[a,b]</span> such that: <span class="math display">\frac{f(b)-f(a)}{g(b)-g(a)} = \frac{f&#39;(x)}{g&#39;(x)}</span></p>
+</div>
+<div id="thm-lhopital" class="callout callout--theorem" role="note">
+<div class="callout__label">
+Theorem 5.17 <span class="callout__title">L’Hôpital’s Rule</span>
+</div>
+<p>Suppose: <span class="math display">\lim_{x \to a} f(x) = 0 \mid \lim_{x \to a} g(x)=0</span> and suppose that <span class="math display">\lim_{x \to a} \frac{f&#39;(x)}{g&#39;(x)}</span> exists. Then, <span class="math display">\lim_{x \to a} \frac{f(x)}{g(x)}</span> exists and <span class="math display">\lim_{x \to a} \frac{f(x)}{g(x)} = \lim_{x \to a} \frac{f&#39;(x)}{g&#39;(x)}</span></p>
+</div>
+<div class="callout callout--proof" role="note">
+<div class="callout__label">
+Proof
+</div>
+<p>Given <span class="math display">\lim_{x \to a} \frac{f&#39;(x)}{g&#39;(x)}</span> exists. Then,</p>
+<ol type="i">
+<li><p>there is an interval <span class="math inline">(a-\delta,a+\delta)</span> such that <span class="math inline">f&#39;(x)</span> and <span class="math inline">g&#39;(x)</span> exist for all <span class="math inline">x \in (a-\delta,a+\delta)</span> except perhaps for <span class="math inline">x=a</span>.</p></li>
+<li><p>in this interval <span class="math inline">g&#39;(x) \neq 0</span> except for <span class="math inline">x=a</span>.</p></li>
+</ol>
+<p><span class="math display">(a,a+\delta) : a &lt; x &lt; a + \delta</span> <span class="math display">[a,x] \text{ and apply mean value theorem on } g</span> <span class="math display">g&#39;(x_1) = \frac{g(x)-g(a)}{x-a}</span> <span class="math display">\frac{f(x)-f(a)}{g(x)-g(a)} = \frac{f&#39;(x)}{g&#39;(x)}</span> <span class="math display">\Rightarrow \frac{f(x)}{g(x)} = \frac{f&#39;(x)}{g&#39;(x)}</span> <span class="math display">\Rightarrow \lim_{x \to a} \frac{f(x)}{g(x)} = \lim_{x \to a} \frac{f&#39;(x)}{g&#39;(x)}</span></p>
+</div>
+<h2 id="convexity"><span class="secnum">5.6</span> Convexity</h2>
+<div id="def-convex" class="callout callout--definition" role="note">
+<div class="callout__label">
+Definition 5.18 <span class="callout__title">Convex and concave</span>
+</div>
+<p>A function <span class="math inline">f</span> is convex on an interval if for <span class="math inline">a,x,b</span> in the interval with <span class="math inline">a&lt;x&lt;b</span> we have: <span class="math display">\frac{f(x)-f(a)}{x-a} &lt; \frac{f(b)-f(a)}{b-a} \quad [\text{convex}]</span> <span class="math display">\frac{f(x)-f(a)}{x-a} &gt; \frac{f(b)-f(a)}{b-a} \quad [\text{concave}]</span></p>
+</div>
+<ol type="i">
+<li><p>The graph of <span class="math inline">f</span> lies above the line at <span class="math inline">(a,f(a))</span> except the point <span class="math inline">(a,f(a))</span>. <span class="math inline">(a,f(a))</span> is called the contact point.</p></li>
+<li><p>If <span class="math inline">a&lt;b</span>, then the slope of the tangent line at <span class="math inline">(a,f(a))</span> is less than the slope of the tangent line at <span class="math inline">(b,f(b))</span>, that <span class="math inline">f&#39;</span> is increasing.</p></li>
+</ol>
